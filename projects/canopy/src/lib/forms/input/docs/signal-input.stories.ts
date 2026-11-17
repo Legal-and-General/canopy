@@ -25,23 +25,25 @@ const template = `
       @if (optional()) { <span class="lg-label--optional">(optional)</span> }
       @if (hint()) { <lg-hint>{{ hint() }}</lg-hint> }
       @if (showError()) { <lg-validation>Enter at least 3 characters</lg-validation> }
-      @if (showTextPrefix()) { <span lgPrefix>{{ prefix() }}</span> }
+      @if (!textarea() && showTextPrefix()) { <span lgPrefix>{{ prefix() }}</span> }
       @if (textarea()) {
         <textarea lgSignalInput [formField]="fields.value" rows="4"></textarea>
       } @else {
         <input lgSignalInput [formField]="fields.value" [size]="size()" />
       }
-      @if (showButtonFirstSuffix()) {
+      @if (!textarea() && showButtonFirstSuffix()) {
         <button lg-button lgSuffix type="button" [iconButton]="true" priority="add-on">
           Close <lg-icon name="close-spot-outline" />
         </button>
       }
-      @if (showExternalButton()) {
+      @if (!textarea() && showExternalButton()) {
         <button lg-button lgInputFieldExternalButton type="button" [iconButton]="true" priority="primary">
           Search <lg-icon name="search" />
         </button>
       }
-      @if (showTextSuffix()) { <span lgSuffix>{{ suffix() }}</span> }
+      @if (!textarea() && showTextSuffix() && !showButtonFirstSuffix()) {
+        <span lgSuffix>{{ suffix() }}</span>
+      }
     </lg-signal-input-field>
     <button lg-button type="submit">Continue</button>
   </form>
@@ -123,7 +125,17 @@ export default {
     suffix: '%',
     textarea: false,
   },
-  parameters: { docs: { source: { code: template } } },
+  parameters: {
+    controls: {
+      include: [ 'block', 'disabled', 'hint', 'label', 'optional', 'showLabel', 'size' ],
+    },
+    docs: {
+      description: {
+        component: 'Each example includes a submit button to demonstrate validation.',
+      },
+      source: { code: template },
+    },
+  },
 };
 
 function render(args: object) {
@@ -141,7 +153,7 @@ function render(args: object) {
   };
 }
 
-export const Standard = { name: 'Standard', render };
+export const Standard = { name: 'Standard with validation', render };
 export const WithButtonSuffix = {
   name: 'With button suffix',
   render,

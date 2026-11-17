@@ -81,12 +81,12 @@ type ExampleKind =
         }
         @case ('segment') {
           <lg-segment-group formControlName="value"
-            >Delivery preference
+            >Colour
             @if (showError(formDirective.submitted)) {
-              <lg-validation>Select a delivery preference</lg-validation>
+              <lg-validation>Select a colour</lg-validation>
             }
-            <lg-segment-button value="digital">Digital</lg-segment-button>
-            <lg-segment-button value="post">Post</lg-segment-button>
+            <lg-segment-button value="red">Red</lg-segment-button>
+            <lg-segment-button value="blue">Blue</lg-segment-button>
           </lg-segment-group>
         }
         @case ('filter-single') {

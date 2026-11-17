@@ -11,11 +11,6 @@ import { LgHintComponent } from '../../../hint';
 import { LgToggleComponent } from '../../toggle.component';
 import { ReactiveValidationExampleComponent } from '../../../validation/docs/reactive-validation-example';
 
-export const ReactiveValidation = {
-  decorators: [ moduleMetadata({ imports: [ ReactiveValidationExampleComponent ] }) ],
-  render: () => ({ template: '<lg-reactive-validation-example kind="checkbox" />' }),
-};
-
 const formTemplate = `
 <form [formGroup]="form">
   <lg-checkbox-group [inline]="inline" [focus]="focus" formControlName="colors">
@@ -256,4 +251,9 @@ export const CheckboxGroup = {
       },
     },
   },
+};
+
+export const ReactiveValidation = {
+  decorators: [ moduleMetadata({ imports: [ ReactiveValidationExampleComponent ] }) ],
+  render: () => ({ template: '<lg-reactive-validation-example kind="checkbox" />' }),
 };

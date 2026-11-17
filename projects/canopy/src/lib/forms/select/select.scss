@@ -56,6 +56,8 @@
       0 0 0 var(--select-rest-border-width) var(--select-error-border-colour),
       0 0 0 var(--select-error-focus-border-width) var(--select-focus-background-colour);
     outline: 0;
+
+    @include mixins.lg-focus-outline;
   }
 
   &--block {

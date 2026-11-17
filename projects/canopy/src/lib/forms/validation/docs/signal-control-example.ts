@@ -1,4 +1,13 @@
-import { Component, afterRenderEffect, input, signal, untracked } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  inject,
+  input,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import {
   FormField,
   apply,
@@ -75,10 +84,10 @@ type ExampleKind =
               <lg-hint>{{ hint() }}</lg-hint>
             }
             @if (showError(fields.choice())) {
-              <lg-validation>Select an option</lg-validation>
+              <lg-validation>Select a colour</lg-validation>
             }
             <select lgSignalSelect [formField]="fields.choice">
-              <option value="">Select an option</option>
+              <option value="">Select a colour</option>
               @for (option of options(); track option) {
                 <option [value]="option">{{ option }}</option>
               }
@@ -99,7 +108,7 @@ type ExampleKind =
               <lg-hint>{{ hint() }}</lg-hint>
             }
             @if (showError(fields.choice())) {
-              <lg-validation>Select an option</lg-validation>
+              <lg-validation>Select a colour</lg-validation>
             }
             <lg-signal-radio-button value="red" [size]="size()"
               >Red</lg-signal-radio-button
@@ -123,7 +132,7 @@ type ExampleKind =
               <lg-hint>{{ hint() }}</lg-hint>
             }
             @if (showError(fields.choice())) {
-              <lg-validation>Select an option</lg-validation>
+              <lg-validation>Select a colour</lg-validation>
             }
             <lg-signal-segment-button value="red">Red</lg-signal-segment-button>
             <lg-signal-segment-button value="yellow">Yellow</lg-signal-segment-button>
@@ -157,7 +166,7 @@ type ExampleKind =
               <lg-hint>{{ hint() }}</lg-hint>
             }
             @if (showError(fields.choices())) {
-              <lg-validation>Select at least one option</lg-validation>
+              <lg-validation>Select at least one colour</lg-validation>
             }
             <lg-signal-toggle value="red" [size]="size()">Red</lg-signal-toggle>
             <lg-signal-toggle value="yellow" [size]="size()">Yellow</lg-signal-toggle>
@@ -167,7 +176,7 @@ type ExampleKind =
           <lg-signal-filter-group [formField]="fields.choice" [submitted]="submitted()">
             {{ label() }}
             @if (showError(fields.choice())) {
-              <lg-validation>Select an option</lg-validation>
+              <lg-validation>Select a colour</lg-validation>
             }
             <lg-signal-filter-button value="red">Red</lg-signal-filter-button>
             <lg-signal-filter-button value="yellow">Yellow</lg-signal-filter-button>
@@ -185,7 +194,7 @@ type ExampleKind =
               <lg-hint>{{ hint() }}</lg-hint>
             }
             @if (showError(fields.choices())) {
-              <lg-validation>Select at least one option</lg-validation>
+              <lg-validation>Select at least one colour</lg-validation>
             }
             <lg-signal-filter-checkbox value="red">Red</lg-signal-filter-checkbox>
             <lg-signal-filter-checkbox value="yellow">Yellow</lg-signal-filter-checkbox>
@@ -219,6 +228,10 @@ type ExampleKind =
   `,
 })
 export class SignalControlExampleComponent {
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly radioGroup = viewChild(LgSignalRadioGroupComponent);
+  private readonly checkboxGroup = viewChild(LgSignalCheckboxGroupComponent);
+  private readonly dateField = viewChild(LgSignalDateFieldComponent);
   readonly kind = input.required<ExampleKind>();
   readonly label = input('');
   readonly hint = input('');
@@ -253,6 +266,22 @@ export class SignalControlExampleComponent {
 
   constructor() {
     afterRenderEffect(() => {
+      const group = this.radioGroup() ?? this.checkboxGroup() ?? this.dateField();
+      const fieldset = group
+        ? this.element.nativeElement.querySelector('fieldset')
+        : null;
+
+      if (fieldset) {
+        if (this.focus()) {
+          fieldset.tabIndex = -1;
+          fieldset.focus();
+        } else {
+          fieldset.removeAttribute('tabindex');
+        }
+
+        return;
+      }
+
       if (this.focus()) {
         untracked(() => this.activeField().focusBoundControl());
       }

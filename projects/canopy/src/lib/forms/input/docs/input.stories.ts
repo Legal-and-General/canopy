@@ -16,11 +16,6 @@ import { LgIconComponent } from '../../../icon';
 import { LgInputFieldExternalButtonDirective } from '../../input-field-external-button';
 import { ReactiveValidationExampleComponent } from '../../validation/docs/reactive-validation-example';
 
-export const ReactiveValidation = {
-  decorators: [ moduleMetadata({ imports: [ ReactiveValidationExampleComponent ] }) ],
-  render: () => ({ template: '<lg-reactive-validation-example kind="input" />' }),
-};
-
 interface Config {
   block?: boolean;
   buttonText?: boolean;
@@ -137,7 +132,7 @@ const inputTemplate = `
       }
     </button>
   }
-  @if (showTextSuffix) {
+  @if (showTextSuffix && !showButtonFirstSuffix) {
     <span lgSuffix>{{ suffix }}</span>
   }
 </lg-input-field>
@@ -415,4 +410,9 @@ export const ResizableTextarea = {
       },
     },
   },
+};
+
+export const ReactiveValidation = {
+  decorators: [ moduleMetadata({ imports: [ ReactiveValidationExampleComponent ] }) ],
+  render: () => ({ template: '<lg-reactive-validation-example kind="input" />' }),
 };
