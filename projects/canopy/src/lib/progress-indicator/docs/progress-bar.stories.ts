@@ -4,8 +4,11 @@ import { LgProgressBarComponent } from '../progress-bar/progress-bar.component';
 
 export default {
   title: 'Components/Progress indicator/Examples',
-  tags: [ 'pending' ],
+  tags: [ 'updated' ],
   component: LgProgressBarComponent,
+  globals: {
+    backgrounds: { value: 'off-white' },
+  },
   argTypes: {
     max: {
       description: 'The total count of steps in the progress bar.',
@@ -37,7 +40,7 @@ const template = `
 `;
 
 export const ProgressBar = {
-  name: 'Progress bar',
+  name: 'Progress bar - steps',
   render: (args: LgProgressBarComponent) => ({
     props: args,
     template,
@@ -52,5 +55,14 @@ export const ProgressBar = {
         code: template,
       },
     },
+  },
+};
+
+export const Percentage = {
+  ...ProgressBar,
+  name: 'Progress bar - percentage',
+  args: {
+    max: 100,
+    value: 50,
   },
 };

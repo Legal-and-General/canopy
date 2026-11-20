@@ -1,7 +1,9 @@
 @use '../../../styles/mixins.scss';
 
 .lg-progress-header {
-  @include mixins.lg-font-size(4);
+  @include mixins.lg-font-size(4, '500', 'expressive');
 
-  padding-top: var(--space-4);
+  letter-spacing: var(--letter-spacing-normal-productive);
+  color: var(--progress-header-colour);
+  padding-top: var(--progress-journey-gap);
 }

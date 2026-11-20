@@ -1,6 +1,8 @@
 <div
   role="progressbar"
   class="lg-progress-bar"
+  [class.lg-progress-bar--empty]="progress === 0"
+  [class.lg-progress-bar--complete]="progress === 100"
   aria-valuemin="0"
   [attr.aria-label]="ariaLabel"
   [attr.aria-labelledby]="ariaLabelledBy"
@@ -9,4 +11,9 @@
   [attr.aria-live]="isAriaLiveRegion ? 'polite' : 'off'"
 >
   <div class="lg-progress-bar__bar" [style.width.%]="progress"></div>
+  <div
+    class="lg-progress-bar__track"
+    [style.width.%]="100 - progress"
+    aria-hidden="true"
+  ></div>
 </div>

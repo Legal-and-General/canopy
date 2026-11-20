@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { MockComponents } from 'ng-mocks';
+import { MockComponents, MockRender } from 'ng-mocks';
 
+import { LgProgressHeaderComponent } from './progress-header/progress-header.component';
 import { LgProgressBarComponent } from './progress-bar/progress-bar.component';
 import { LgProgressJourneyComponent } from './progress-journey/progress-journey.component';
 import { LgProgressIndicatorComponent } from './progress-indicator.component';
@@ -54,6 +55,10 @@ describe('LgProgressIndicatorComponent', () => {
       expect(component.stepsPrefix).toBe('Step');
     });
 
+    it('should set percentageSuffix to "Complete" by default', () => {
+      expect(component.percentageSuffix).toBe('Complete');
+    });
+
     it('should accept custom max value', () => {
       component.max = 5;
       expect(component.max).toBe(5);
@@ -72,6 +77,11 @@ describe('LgProgressIndicatorComponent', () => {
     it('should accept custom stepsPrefix', () => {
       component.stepsPrefix = 'Phase';
       expect(component.stepsPrefix).toBe('Phase');
+    });
+
+    it('should accept custom percentageSuffix', () => {
+      component.percentageSuffix = 'Finished';
+      expect(component.percentageSuffix).toBe('Finished');
     });
 
     it('should accept showProgressBar false', () => {
@@ -277,3 +287,91 @@ describe('LgProgressIndicatorComponent', () => {
   });
 });
 /* eslint-enable no-underscore-dangle */
+
+describe('LgProgressIndicatorComponent content projection', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ LgProgressHeaderComponent, LgProgressIndicatorComponent ],
+    }).compileComponents();
+  });
+
+  it('should render journey title, progress bar, and step heading separately', () => {
+    const fixture = MockRender(
+      `<lg-progress-indicator [max]="max" [value]="value" [displayAs]="displayAs">
+        <span>{{ journeyTitle }}</span>
+        <lg-progress-header>{{ stepHeading }}</lg-progress-header>
+      </lg-progress-indicator>`,
+      {
+        max: 5,
+        value: 1,
+        displayAs: 'step' as const,
+        journeyTitle: 'Application journey',
+        stepHeading: 'Your details',
+      },
+    );
+
+    const journeyTitle = fixture.nativeElement.querySelector(
+      '.lg-progress-journey__title',
+    );
+    const progressBar = fixture.nativeElement.querySelector('[role="progressbar"]');
+    const stepHeading = fixture.nativeElement.querySelector('lg-progress-header');
+
+    expect(journeyTitle.textContent).toContain('Application journey');
+    expect(progressBar).toBeTruthy();
+    expect(stepHeading.textContent).toContain('Your details');
+    expect(journeyTitle.contains(stepHeading)).toBe(false);
+  });
+
+  it('should keep the journey title while the active step heading changes', () => {
+    const fixture = MockRender(
+      `<lg-progress-indicator [max]="max" [value]="value" [displayAs]="displayAs">
+        <span>{{ journeyTitle }}</span>
+        <lg-progress-header>{{ stepHeading }}</lg-progress-header>
+      </lg-progress-indicator>`,
+      {
+        max: 5,
+        value: 1,
+        displayAs: 'step' as const,
+        journeyTitle: 'Application journey',
+        stepHeading: 'Your details',
+      },
+    );
+
+    fixture.componentInstance.value = 2;
+    fixture.componentInstance.stepHeading = 'Your address';
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('.lg-progress-journey__title').textContent,
+    ).toContain('Application journey');
+
+    expect(
+      fixture.nativeElement.querySelector('.lg-progress-journey__stepper').textContent,
+    ).toContain('Step 2 of 5');
+
+    expect(
+      fixture.nativeElement.querySelector('lg-progress-header').textContent,
+    ).toContain('Your address');
+  });
+
+  it('should wrap a long journey title without losing its content', () => {
+    const longTitle = 'A very long journey title that must wrap to fit the container';
+    const fixture = MockRender(
+      `<lg-progress-indicator [max]="max" [value]="value" [displayAs]="displayAs">
+        <span>{{ journeyTitle }}</span>
+        <lg-progress-header>{{ stepHeading }}</lg-progress-header>
+      </lg-progress-indicator>`,
+      {
+        max: 5,
+        value: 1,
+        displayAs: 'step' as const,
+        journeyTitle: longTitle,
+        stepHeading: 'Your details',
+      },
+    );
+
+    expect(
+      fixture.nativeElement.querySelector('.lg-progress-journey__title').textContent,
+    ).toContain(longTitle);
+  });
+});
