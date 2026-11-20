@@ -27,6 +27,7 @@ export class LgProgressIndicatorComponent {
   @Input() showProgressBar = true;
   @Input() displayAs: ProgressDisplayAs = 'step';
   @Input() stepsPrefix = 'Step';
+  @Input() percentageSuffix = 'Complete';
 
   _id = randomUniqueId();
   _ariaLabelledByIds: string;
