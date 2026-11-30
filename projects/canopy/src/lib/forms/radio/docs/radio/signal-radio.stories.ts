@@ -8,6 +8,7 @@ import {
 
 export default {
   title: 'Components/Forms/Radio/Signal Forms',
+  tags: [ 'pending' ],
   decorators: [ moduleMetadata({ imports: [ SignalControlExampleComponent ] }) ],
 };
 

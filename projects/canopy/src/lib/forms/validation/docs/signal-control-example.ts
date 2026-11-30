@@ -8,24 +8,14 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import {
-  FormField,
-  apply,
-  applyWhen,
-  disabled,
-  form,
-  required,
-  submit,
-} from '@angular/forms/signals';
+import { FormField, apply, disabled, form } from '@angular/forms/signals';
 
-import { LgButtonComponent } from '../../../button';
 import { LgHintComponent } from '../../hint';
 import { RadioSize, RadioStackBreakpoint } from '../../radio';
 import {
   LgSignalCheckboxComponent,
   LgSignalCheckboxGroupComponent,
   LgSignalCheckboxOptionComponent,
-  lgRequiredCheckboxGroup,
 } from '../../signal-checkbox';
 import { LgSignalDateFieldComponent } from '../../signal-date';
 import { LgSignalInputDirective, LgSignalInputFieldComponent } from '../../signal-input';
@@ -39,7 +29,6 @@ import {
 } from '../../signal-select';
 import { LgSignalSortCodeDirective, lgSortCodeSchema } from '../../signal-sort-code';
 import { CheckboxSize } from '../../toggle';
-import { LgValidationComponent } from '../validation.component';
 
 type ExampleKind =
   | 'select'
@@ -56,7 +45,6 @@ type ExampleKind =
   selector: 'lg-signal-control-example',
   imports: [
     FormField,
-    LgButtonComponent,
     LgHintComponent,
     LgSignalCheckboxComponent,
     LgSignalCheckboxGroupComponent,
@@ -69,162 +57,109 @@ type ExampleKind =
     LgSignalSelectDirective,
     LgSignalSelectFieldComponent,
     LgSignalSortCodeDirective,
-    LgValidationComponent,
   ],
   template: `
-    <form novalidate (submit)="onSubmit($event)">
-      @switch (kind()) {
-        @case ('select') {
-          <lg-signal-select-field [block]="block()" [submitted]="submitted()">
-            {{ label() }}
-            @if (optional()) {
-              <span class="lg-label--optional">(optional)</span>
+    @switch (kind()) {
+      @case ('select') {
+        <lg-signal-select-field [block]="block()">
+          {{ label() }}
+          @if (optional()) {
+            <span class="lg-label--optional">(optional)</span>
+          }
+          @if (hint()) {
+            <lg-hint>{{ hint() }}</lg-hint>
+          }
+          <select lgSignalSelect [formField]="fields.choice">
+            @for (option of options(); track option) {
+              <option [value]="option">{{ option }}</option>
             }
-            @if (hint()) {
-              <lg-hint>{{ hint() }}</lg-hint>
-            }
-            @if (showError(fields.choice())) {
-              <lg-validation>Select a colour</lg-validation>
-            }
-            <select lgSignalSelect [formField]="fields.choice">
-              <option value="">Select a colour</option>
-              @for (option of options(); track option) {
-                <option [value]="option">{{ option }}</option>
-              }
-            </select>
-          </lg-signal-select-field>
-        }
-        @case ('radio') {
-          <lg-signal-radio-group
-            [formField]="fields.choice"
-            [submitted]="submitted()"
-            [inline]="inline()"
-          >
-            {{ label() }}
-            @if (optional()) {
-              <span class="lg-label--optional">(optional)</span>
-            }
-            @if (hint()) {
-              <lg-hint>{{ hint() }}</lg-hint>
-            }
-            @if (showError(fields.choice())) {
-              <lg-validation>Select a colour</lg-validation>
-            }
-            <lg-signal-radio-button value="red" [size]="size()"
-              >Red</lg-signal-radio-button
-            >
-            <lg-signal-radio-button value="yellow" [size]="size()"
-              >Yellow <lg-hint>Internal custom text</lg-hint></lg-signal-radio-button
-            >
-          </lg-signal-radio-group>
-        }
-        @case ('segment') {
-          <lg-signal-segment-group
-            [formField]="fields.choice"
-            [submitted]="submitted()"
-            [stack]="stack()"
-          >
-            {{ label() }}
-            @if (optional()) {
-              <span class="lg-label--optional">(optional)</span>
-            }
-            @if (hint()) {
-              <lg-hint>{{ hint() }}</lg-hint>
-            }
-            @if (showError(fields.choice())) {
-              <lg-validation>Select a colour</lg-validation>
-            }
-            <lg-signal-segment-button value="red">Red</lg-signal-segment-button>
-            <lg-signal-segment-button value="yellow">Yellow</lg-signal-segment-button>
-            <lg-signal-segment-button value="green">Green</lg-signal-segment-button>
-            <lg-signal-segment-button value="blue">Blue</lg-signal-segment-button>
-          </lg-signal-segment-group>
-        }
-        @case ('checkbox') {
-          <lg-signal-checkbox
-            [formField]="fields.checked"
-            [submitted]="submitted()"
-            [size]="size()"
-          >
-            {{ label() }}
-            @if (showError(fields.checked())) {
-              <lg-validation>Select the checkbox</lg-validation>
-            }
-          </lg-signal-checkbox>
-        }
-        @case ('checkbox-group') {
-          <lg-signal-checkbox-group
-            [formField]="fields.choices"
-            [submitted]="submitted()"
-            [inline]="inline()"
-          >
-            {{ label() }}
-            @if (optional()) {
-              <span class="lg-label--optional">(optional)</span>
-            }
-            @if (hint()) {
-              <lg-hint>{{ hint() }}</lg-hint>
-            }
-            @if (showError(fields.choices())) {
-              <lg-validation>Select at least one colour</lg-validation>
-            }
-            <lg-signal-toggle value="red" [size]="size()">Red</lg-signal-toggle>
-            <lg-signal-toggle value="yellow" [size]="size()">Yellow</lg-signal-toggle>
-          </lg-signal-checkbox-group>
-        }
-        @case ('filter-single') {
-          <lg-signal-filter-group [formField]="fields.choice" [submitted]="submitted()">
-            {{ label() }}
-            @if (showError(fields.choice())) {
-              <lg-validation>Select a colour</lg-validation>
-            }
-            <lg-signal-filter-button value="red">Red</lg-signal-filter-button>
-            <lg-signal-filter-button value="yellow">Yellow</lg-signal-filter-button>
-            <lg-signal-filter-button value="green">Green</lg-signal-filter-button>
-            <lg-signal-filter-button value="blue">Blue</lg-signal-filter-button>
-          </lg-signal-filter-group>
-        }
-        @case ('filter-multiple') {
-          <lg-signal-filter-multiple-group
-            [formField]="fields.choices"
-            [submitted]="submitted()"
-          >
-            {{ label() }}
-            @if (hint()) {
-              <lg-hint>{{ hint() }}</lg-hint>
-            }
-            @if (showError(fields.choices())) {
-              <lg-validation>Select at least one colour</lg-validation>
-            }
-            <lg-signal-filter-checkbox value="red">Red</lg-signal-filter-checkbox>
-            <lg-signal-filter-checkbox value="yellow">Yellow</lg-signal-filter-checkbox>
-            <lg-signal-filter-checkbox value="green">Green</lg-signal-filter-checkbox>
-            <lg-signal-filter-checkbox value="blue">Blue</lg-signal-filter-checkbox>
-          </lg-signal-filter-multiple-group>
-        }
-        @case ('date') {
-          <lg-signal-date-field [formField]="fields.date" [submitted]="submitted()">
-            {{ label() }}
-            @if (showError(fields.date())) {
-              <lg-validation>Enter a valid date</lg-validation>
-            }
-          </lg-signal-date-field>
-        }
-        @case ('sort-code') {
-          <lg-signal-input-field [submitted]="submitted()">
-            {{ label() }}
-            @if (hint()) {
-              <lg-hint>{{ hint() }}</lg-hint>
-            }
-            @if (showError(fields.sortCode())) {
-              <lg-validation>Enter a valid sort code</lg-validation>
-            }
-            <input lgSignalInput lgSignalSortCode [formField]="fields.sortCode" />
-          </lg-signal-input-field>
-        }
+          </select>
+        </lg-signal-select-field>
       }
-      <button lg-button type="submit">Continue</button>
-    </form>
+      @case ('radio') {
+        <lg-signal-radio-group [formField]="fields.radioChoice" [inline]="inline()">
+          {{ label() }}
+          @if (optional()) {
+            <span class="lg-label--optional">(optional)</span>
+          }
+          @if (hint()) {
+            <lg-hint>{{ hint() }}</lg-hint>
+          }
+          <lg-signal-radio-button value="red" [size]="size()">Red</lg-signal-radio-button>
+          <lg-signal-radio-button value="yellow" [size]="size()"
+            >Yellow <lg-hint>Internal custom text</lg-hint></lg-signal-radio-button
+          >
+        </lg-signal-radio-group>
+      }
+      @case ('segment') {
+        <lg-signal-segment-group [formField]="fields.choice" [stack]="stack()">
+          {{ label() }}
+          @if (optional()) {
+            <span class="lg-label--optional">(optional)</span>
+          }
+          @if (hint()) {
+            <lg-hint>{{ hint() }}</lg-hint>
+          }
+          <lg-signal-segment-button value="red">Red</lg-signal-segment-button>
+          <lg-signal-segment-button value="yellow">Yellow</lg-signal-segment-button>
+          <lg-signal-segment-button value="green">Green</lg-signal-segment-button>
+          <lg-signal-segment-button value="blue">Blue</lg-signal-segment-button>
+        </lg-signal-segment-group>
+      }
+      @case ('checkbox') {
+        <lg-signal-checkbox [formField]="fields.checked" [size]="size()">
+          {{ label() }}
+        </lg-signal-checkbox>
+      }
+      @case ('checkbox-group') {
+        <lg-signal-checkbox-group [formField]="fields.choices" [inline]="inline()">
+          {{ label() }}
+          @if (optional()) {
+            <span class="lg-label--optional">(optional)</span>
+          }
+          @if (hint()) {
+            <lg-hint>{{ hint() }}</lg-hint>
+          }
+          <lg-signal-toggle value="red" [size]="size()">Red</lg-signal-toggle>
+          <lg-signal-toggle value="yellow" [size]="size()">Yellow</lg-signal-toggle>
+        </lg-signal-checkbox-group>
+      }
+      @case ('filter-single') {
+        <lg-signal-filter-group [formField]="fields.choice">
+          {{ label() }}
+          <lg-signal-filter-button value="red">Red</lg-signal-filter-button>
+          <lg-signal-filter-button value="yellow">Yellow</lg-signal-filter-button>
+          <lg-signal-filter-button value="green">Green</lg-signal-filter-button>
+          <lg-signal-filter-button value="blue">Blue</lg-signal-filter-button>
+        </lg-signal-filter-group>
+      }
+      @case ('filter-multiple') {
+        <lg-signal-filter-multiple-group [formField]="fields.choices">
+          {{ label() }}
+          @if (hint()) {
+            <lg-hint>{{ hint() }}</lg-hint>
+          }
+          <lg-signal-filter-checkbox value="red">Red</lg-signal-filter-checkbox>
+          <lg-signal-filter-checkbox value="yellow">Yellow</lg-signal-filter-checkbox>
+          <lg-signal-filter-checkbox value="green">Green</lg-signal-filter-checkbox>
+          <lg-signal-filter-checkbox value="blue">Blue</lg-signal-filter-checkbox>
+        </lg-signal-filter-multiple-group>
+      }
+      @case ('date') {
+        <lg-signal-date-field [formField]="fields.date">
+          {{ label() }}
+        </lg-signal-date-field>
+      }
+      @case ('sort-code') {
+        <lg-signal-input-field>
+          {{ label() }}
+          @if (hint()) {
+            <lg-hint>{{ hint() }}</lg-hint>
+          }
+          <input lgSignalInput lgSignalSortCode [formField]="fields.sortCode" />
+        </lg-signal-input-field>
+      }
+    }
   `,
 })
 export class SignalControlExampleComponent {
@@ -245,22 +180,19 @@ export class SignalControlExampleComponent {
   readonly options = input<Array<string>>([ 'Red', 'Blue', 'Green', 'Yellow' ]);
   readonly model = signal({
     choice: '',
-    choices: [] as Array<string>,
+    radioChoice: 'red',
+    choices: [ 'red' ],
     checked: false,
     date: '',
     sortCode: '',
   });
-  readonly submitted = signal(false);
   readonly fields = form(this.model, path => {
     disabled(path.choice, () => this.disabled() || !this.usesChoice());
+    disabled(path.radioChoice, () => this.disabled() || this.kind() !== 'radio');
     disabled(path.choices, () => this.disabled() || !this.usesChoices());
     disabled(path.checked, () => this.disabled() || this.kind() !== 'checkbox');
     disabled(path.date, () => this.disabled() || this.kind() !== 'date');
     disabled(path.sortCode, () => this.disabled() || this.kind() !== 'sort-code');
-    required(path.choice, { when: () => !this.optional() });
-    applyWhen(path.choices, () => !this.optional(), lgRequiredCheckboxGroup);
-    required(path.checked);
-    required(path.date);
     apply(path.sortCode, lgSortCodeSchema);
   });
 
@@ -288,29 +220,8 @@ export class SignalControlExampleComponent {
     });
   }
 
-  showError(state: {
-    invalid: () => boolean;
-    dirty: () => boolean;
-    touched: () => boolean;
-  }): boolean {
-    return state.invalid() && ((state.dirty() && state.touched()) || this.submitted());
-  }
-
-  onSubmit(event: Event): void {
-    event.preventDefault();
-    this.submitted.set(true);
-
-    const field = this.activeField();
-
-    if (field.invalid()) {
-      field.focusBoundControl();
-    }
-
-    void submit(this.fields, async () => {});
-  }
-
   private usesChoice(): boolean {
-    return [ 'select', 'radio', 'segment', 'filter-single' ].includes(this.kind());
+    return [ 'select', 'segment', 'filter-single' ].includes(this.kind());
   }
 
   private usesChoices(): boolean {

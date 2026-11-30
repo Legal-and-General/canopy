@@ -8,6 +8,7 @@ import {
 
 export default {
   title: 'Components/Forms/Checkbox/Signal Forms',
+  tags: [ 'pending' ],
   decorators: [ moduleMetadata({ imports: [ SignalControlExampleComponent ] }) ],
 };
 

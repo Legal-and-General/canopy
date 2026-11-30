@@ -1,10 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  afterRenderEffect,
   computed,
   contentChild,
   contentChildren,
-  effect,
   forwardRef,
   input,
   signal,
@@ -110,13 +110,14 @@ export class LgSignalInputFieldComponent {
   });
 
   constructor() {
-    effect(() => {
+    afterRenderEffect(() => {
       const control = this.control();
+      const buttons = this.buttons();
 
-      if (control) {
+      if (control && buttons.length) {
         const disabled = control.field.state().disabled();
 
-        this.buttons().forEach(button => {
+        buttons.forEach(button => {
           button.disabled = disabled;
         });
       }

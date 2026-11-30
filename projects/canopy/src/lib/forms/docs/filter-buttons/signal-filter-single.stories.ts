@@ -8,6 +8,7 @@ import {
 
 export default {
   title: 'Components/Filter buttons/Signal Forms',
+  tags: [ 'pending' ],
   decorators: [ moduleMetadata({ imports: [ SignalControlExampleComponent ] }) ],
 };
 

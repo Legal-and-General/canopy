@@ -8,7 +8,6 @@ import { moduleMetadata } from '@storybook/angular';
 
 import { LgRadioButtonComponent } from '../../radio';
 import { LgRadioGroupComponent } from '../../radio';
-import { ReactiveValidationExampleComponent } from '../../validation/docs/reactive-validation-example';
 
 const formTemplate = `
 <form [formGroup]="form">
@@ -241,9 +240,4 @@ export const FilterButtons = {
       },
     },
   },
-};
-
-export const ReactiveValidationSingle = {
-  decorators: [ moduleMetadata({ imports: [ ReactiveValidationExampleComponent ] }) ],
-  render: () => ({ template: '<lg-reactive-validation-example kind="filter-single" />' }),
 };

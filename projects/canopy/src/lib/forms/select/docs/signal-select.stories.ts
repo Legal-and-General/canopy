@@ -8,6 +8,7 @@ import {
 
 export default {
   title: 'Components/Forms/Select/Signal Forms',
+  tags: [ 'updated' ],
   decorators: [ moduleMetadata({ imports: [ SignalControlExampleComponent ] }) ],
 };
 
