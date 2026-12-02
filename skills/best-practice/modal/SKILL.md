@@ -119,6 +119,7 @@ Include `<lg-modal-body-timer>` inside `<lg-modal-body>` to show a countdown:
 2. **Do** keep content brief and concise.
 3. **Do** use for important warnings, as a way to prevent or correct critical errors.
 4. **Do** use descriptive button labels (e.g. Accept, Delete, Save — not Yes/No/OK).
+5. **Do** include at least one primary call-to-action button in the modal footer. Supply it as a `<button lg-button>` directly or inside an `<lg-button-group>`.
 
 ### Don't
 
@@ -127,6 +128,7 @@ Include `<lg-modal-body-timer>` inside `<lg-modal-body>` to show a countdown:
 3. **Don't** use for high-stakes processes such as application journeys.
 4. **Don't** use if the content can be presented within a regular page — modals are a last resort.
 5. **Don't** remove or disable the "X" close button or ESC key dismissal.
+6. **Don't** use links or non-button elements for footer actions; the modal footer projects Canopy buttons and button groups.
 
 ---
 

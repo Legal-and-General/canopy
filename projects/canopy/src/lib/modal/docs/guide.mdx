@@ -3,15 +3,15 @@ import Feedback from '../../docs/common/feedback.md?raw';
 import * as ModalStories from './modal.stories';
 import { CustomBadge } from 'storybook-addon-tag-badges/manager-helpers'
 
-<Meta title="Components/Modal/Guide" tags={['pending']}/>
+<Meta title="Components/Modal/Guide" tags={['updated']}/>
 
 # Modal
 
-<CustomBadge text="Pending" style={{ backgroundColor: '#005dba', borderColor: '#005dba', color: '#fff' }} /> <span class="small-text">Due for brand modernisation</span>
+<span style={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.25rem' }}><CustomBadge text="Updated" style={{ backgroundColor: '#caeedd', borderColor: '#caeedd' }} /><span class="small-text">for brand modernisation in Canopy{' '}<a href="https://github.com/Legal-and-General/canopy/releases/tag/v48.0.0" target="_blank" rel="noopener noreferrer">v48</a>.</span></span>
 
 <p class="standfirst">A Modal is a type of window that appears on top of the page content to provide critical information and ask for a decision. This component disables the page content until the customer explicitly interacts with the dialogue.</p>
 
-![example](docs/modal/example.png)
+*Design guidance for this component is currently being rewritten. Please contact the Canopy team if you need more information on how to use this component.*
 
 **Because they're designed to interrupt the flow, modals should be used sparingly to limit disruption to users.**
 
@@ -24,10 +24,7 @@ It is used for critical information that requires a specific user task, decision
 Import the modal components in your application:
 
 ```js
-@NgModule({
-  ...
-  imports: [ ..., LgModalComponent, etc. ],
-});
+  import { LgModalComponent } from '@legal-and-general/canopy';
 ```
 
 Opening and closing the modal is possible by using the `ModalService`. Import the service:
@@ -75,15 +72,13 @@ A primary button confirms or submits the main function of the modal. A secondary
 
 Use an explicit button label that states exactly what will happen when the customer clicks it. Use descriptive verbs such as Accept, Create, Delete, Save or Update. Don't use vague terms such as Yes, No or OK.
 
-The modal comes with a "X" button in the upper right corner to dismiss the dialogue, performing the same action as Cancel. To ensure accessibility, the modal can also be dismissed when the user presses the ESC key. Neither of these features should be removed or disabled.
+The modal header provides an "X" button to dismiss the dialogue, performing the same action as Cancel. The modal can also be dismissed when the user presses the ESC key; this behaviour is always enabled. Overlay dismissal is enabled by default and can be disabled with `closeOnOverlayClick` when the surrounding workflow requires it.
 
-Closing a modal dialogue on mobile can vary between each OS but in general tapping "Back" button should close the dialogue in addition to tapping a primary button, secondary button (if present) and a close "X" icon.
+Primary and secondary action buttons are supplied by the application and do not dismiss the modal automatically. Connect their actions to the appropriate outcome, such as closing the modal with `LgModalService` after a successful submission or cancellation.
 
 ## Dos and Don'ts
 
 ### Do
-
-![do](docs/modal/do.png)
 
 1. **Do** use when you require the customer's full and immediate attention.
 2. **Do** keep content brief and concise.
@@ -91,8 +86,6 @@ Closing a modal dialogue on mobile can vary between each OS but in general tappi
 4. **Do** use descriptive buttons.
 
 ### Don't
-
-![dont](docs/modal/dont.png)
 
 1. **Don't** use Modal Dialogues as an Interaction Confirmation. Consider using Alert message or Pop-up message instead.
 2. **Don't** fill with too much content or allow content to overflow and scroll.
@@ -132,7 +125,7 @@ Closing a modal dialogue on mobile can vary between each OS but in general tappi
 
 | Name     | Description                                    | Type                 | Default | Required |
 |----------|------------------------------------------------|----------------------|---------|----------|
-| `closed` | Event emitted when the close button is clicked | `EventEmitter<void>` | n/a     | No       |
+| `closed` | Event emitted when the header close button is clicked | `EventEmitter<void>` | n/a | No |
 
 ### LgModalBodyTimerComponent
 
@@ -140,7 +133,7 @@ Closing a modal dialogue on mobile can vary between each OS but in general tappi
 
 | Name    | Description                                                                                              | Type     | Default | Required |
 |---------|----------------------------------------------------------------------------------------------------------|----------|---------|----------|
-| `timer` | The timer value (in seconds) to apply the styles and formatting to e.g. '90' will be formatted as '1:30' | `number` | n/a     | Yes      |
+| `timer` | The timer value in seconds; for example, `90` is formatted as `1:30` | `number \| string` | n/a | Yes |
 
 ### LgModalTriggerDirective
 
@@ -154,7 +147,7 @@ Closing a modal dialogue on mobile can vary between each OS but in general tappi
 
 | Name      | Description                                      | Type                 | Default | Required |
 |-----------|--------------------------------------------------|----------------------|---------|----------|
-| `clicked` | Event emitted when the trigger button is clicked | `EventEmitter<void>` | n/a     | No       |
+| `clicked` | Event emitted when the trigger is clicked and the modal is opened | `EventEmitter<void>` | n/a | No |
 
 ***
 

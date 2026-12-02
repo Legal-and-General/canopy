@@ -1,7 +1,8 @@
 @use '../../styles/mixins';
 
 .lg-modal-overlay {
-  background-color: var(--overlay-color);
+  background-color: var(--modal-overlay-background-colour);
+  opacity: var(--modal-overlay-opacity);
   height: 100%;
   left: 0;
   overflow: auto;
@@ -26,10 +27,13 @@
   max-height: 100%;
   overflow-y: auto;
   position: fixed;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 90%;
+  top: var(--space-10);
+  transform: translateX(-50%);
+  min-width: var(--modal-min-width);
+  max-width: var(--modal-max-width);
   z-index: var(--z-index-modal);
+  border-radius: var(--modal-border-radius);
+  background: var(--modal-background-colour);
 
   .lg-card-content {
     padding: 0;
@@ -39,7 +43,7 @@
     left: 50%;
     max-width: 37rem;
     position: fixed;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
   }
 
   &:focus-visible {
