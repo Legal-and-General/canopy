@@ -27,6 +27,7 @@
   max-height: calc(100% - var(--space-10));
   overflow-y: auto;
   position: fixed;
+  width: 90%;
   top: var(--space-10);
   transform: translateX(-50%);
   min-width: var(--modal-min-width);
