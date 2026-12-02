@@ -24,7 +24,7 @@
   animation-duration: var(--animation-duration);
   animation-name: opacity;
   left: 50%;
-  max-height: 100%;
+  max-height: calc(100% - var(--space-10));
   overflow-y: auto;
   position: fixed;
   top: var(--space-10);
@@ -41,7 +41,6 @@
 
   @include mixins.lg-breakpoint(md) {
     left: 50%;
-    max-width: 37rem;
     position: fixed;
     transform: translateX(-50%);
   }
