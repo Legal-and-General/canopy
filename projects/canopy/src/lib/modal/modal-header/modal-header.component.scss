@@ -23,7 +23,8 @@
     background-color: transparent;
     border: 0;
     display: flex;
-    padding: 0 0 0 var(--modal-gap);
+    margin: 0 0 0 var(--modal-gap);
+    padding: 0;
 
     > .lg-icon {
       height: var(--content-icon-size-md);
@@ -35,11 +36,11 @@
     }
 
     &:focus-visible {
-      outline: 0;
-
-      > .lg-icon {
-        @include mixins.lg-focus-outline();
-      }
+      border-radius: var(--link-primary-focus-border-radius);
+      color: var(--link-primary-focus-colour);
+      outline: var(--link-primary-focus-border-width) solid
+        var(--link-primary-focus-colour);
+      outline-offset: 0;
     }
   }
 }

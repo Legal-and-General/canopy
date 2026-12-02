@@ -1,5 +1,5 @@
 import { Meta, moduleMetadata } from '@storybook/angular';
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 
 import { LgModalComponent } from '../modal.component';
 import { LgModalTriggerDirective } from '../modal-trigger/modal-trigger.directive';
@@ -7,6 +7,7 @@ import { LgModalHeaderComponent } from '../modal-header/modal-header.component';
 import { LgModalBodyComponent } from '../modal-body/modal-body.component';
 import { LgModalFooterComponent } from '../modal-footer/modal-footer.component';
 import { LgModalBodyTimerComponent } from '../modal-body-timer/modal-body-timer.component';
+import { LgModalService } from '../modal.service';
 import { LgButtonComponent, LgButtonGroupComponent } from '../../button';
 
 const template = `
@@ -19,8 +20,8 @@ const template = `
   </lg-modal-body>
   <lg-modal-footer>
     <lg-button-group>
-      <button lg-button lgMarginBottom="none" priority="primary" type="button">Button</button>
-      <button lg-button lgMarginBottom="none" priority="secondary" type="button">Close</button>
+      <button lg-button lgMarginBottom="none" priority="primary" type="button" (click)="closeModal()">Button</button>
+      <button lg-button lgMarginBottom="none" priority="secondary" type="button" (click)="closeModal()">Close</button>
     </lg-button-group>
   </lg-modal-footer>
 </lg-modal>
@@ -42,8 +43,14 @@ const template = `
   ],
 })
 class ModalWrapperComponent {
+  private modalService = inject(LgModalService);
+
   @Input() headingLevel = 2;
   @Input() closeOnOverlayClick = true;
+
+  closeModal(): void {
+    this.modalService.close('modal-story');
+  }
 }
 
 export default {
