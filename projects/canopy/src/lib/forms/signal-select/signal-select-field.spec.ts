@@ -183,7 +183,7 @@ describe('LgSignalSelectFieldComponent', () => {
     const debugElement = fixture.debugElement.query(
       By.directive(LgSignalSelectDirective),
     );
-    const focusSpy = jest.spyOn(after, 'focus');
+    const focusSpy = vi.spyOn(after, 'focus');
 
     debugElement.triggerEventHandler(
       'keydown',

@@ -1,11 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  Renderer2,
   afterRenderEffect,
   computed,
   contentChild,
   contentChildren,
   forwardRef,
+  inject,
   input,
   signal,
   ViewEncapsulation,
@@ -73,6 +76,8 @@ import { LG_SIGNAL_INPUT_CONTEXT, LgSignalInputDirective } from './signal-input'
   `,
 })
 export class LgSignalInputFieldComponent {
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly renderer = inject(Renderer2);
   readonly id = input(`lg-input-${randomUniqueId()}`);
   readonly block = input(false);
   readonly showLabel = input(true);
@@ -116,9 +121,16 @@ export class LgSignalInputFieldComponent {
 
       if (control && buttons.length) {
         const disabled = control.field.state().disabled();
+        const buttonElements =
+          this.element.nativeElement.querySelectorAll<HTMLElement>('[lg-button]');
 
-        buttons.forEach(button => {
+        buttons.forEach((button, index) => {
           button.disabled = disabled;
+          const buttonElement = buttonElements.item(index);
+
+          if (buttonElement) {
+            this.renderer.setProperty(buttonElement, 'disabled', disabled);
+          }
         });
       }
     });

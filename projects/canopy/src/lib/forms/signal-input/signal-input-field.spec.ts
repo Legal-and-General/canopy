@@ -137,12 +137,14 @@ describe('LgSignalInputFieldComponent', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true');
   });
 
-  it('propagates signal-form disabled state to the input and projected buttons', () => {
+  it('propagates signal-form disabled state to the input and projected buttons', async () => {
     const fixture = TestBed.createComponent(TestHostComponent);
 
     fixture.detectChanges();
+    await fixture.whenStable();
     fixture.componentInstance.data.update(data => ({ ...data, locked: true }));
     fixture.detectChanges();
+    await fixture.whenStable();
 
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     const button = fixture.nativeElement.querySelector(
@@ -158,6 +160,7 @@ describe('LgSignalInputFieldComponent', () => {
 
     fixture.componentInstance.data.update(data => ({ ...data, locked: false }));
     fixture.detectChanges();
+    await fixture.whenStable();
 
     expect(input.disabled).toBe(false);
     expect(button.disabled).toBe(false);
