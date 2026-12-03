@@ -131,7 +131,7 @@ const inputTemplate = `
       }
     </button>
   }
-  @if (showTextSuffix) {
+  @if (showTextSuffix && !showButtonFirstSuffix) {
     <span lgSuffix>{{ suffix }}</span>
   }
 </lg-input-field>
