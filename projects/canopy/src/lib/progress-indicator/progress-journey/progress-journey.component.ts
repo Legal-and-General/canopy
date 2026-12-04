@@ -23,6 +23,7 @@ export class LgProgressJourneyComponent {
   @Input() value = 0;
   @Input() displayAs: ProgressDisplayAs = 'step';
   @Input() stepsPrefix = 'Step';
+  @Input() percentageSuffix = 'Complete';
   @Input() journeyTitleId: string;
   @Input() stepsTextId: string;
 

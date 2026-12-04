@@ -86,8 +86,8 @@ export default {
     '../projects/canopy/src/lib/tabs/docs/tab-nav-bar.stories.ts',
     '../projects/canopy/src/lib/tabs/docs/tabs.stories.ts',
     '../projects/canopy/src/lib/progress-indicator/docs/guide.mdx',
-    '../projects/canopy/src/lib/progress-indicator/docs/progress-bar.stories.ts',
     '../projects/canopy/src/lib/progress-indicator/docs/progress-indicator.stories.ts',
+    '../projects/canopy/src/lib/progress-indicator/docs/progress-bar.stories.ts',
     // Patterns
     '../projects/canopy/src/lib/card/docs/promotions/guide.mdx',
     '../projects/canopy/src/lib/card/docs/promotions/promotions.stories.ts',

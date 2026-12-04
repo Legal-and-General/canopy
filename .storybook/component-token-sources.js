@@ -1,5 +1,10 @@
 const tokenSources = [
   {
+    label: 'Accordion',
+    titlePrefix: 'Components/Accordion',
+    categories: ['Accordion', 'Accordion Group'],
+  },
+  {
     label: 'Inline Message',
     titlePrefix: 'Components/Inline message (Alert)',
     categories: ['Inline Message'],
@@ -98,6 +103,11 @@ const tokenSources = [
     label: 'Pagination',
     titlePrefix: 'Components/Pagination',
     categories: ['Pagination', 'Pagination Page'],
+  },
+  {
+    label: 'Progress Indicator',
+    titlePrefix: 'Components/Progress indicator',
+    categories: ['Progress Indicator', 'Progress Bar', 'Progress Header', 'Progress Journey'],
   },
   {
     label: 'Link',
