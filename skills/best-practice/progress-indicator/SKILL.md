@@ -66,6 +66,7 @@ supply the journey title as projected content.
 - Use `displayAs` with `percentage` for a percentage display.
 - Use `showProgressBar` to toggle the progress bar; its default is `true`.
 - Use `stepsPrefix` to change the step counter's prefix, such as 'Step' in 'Step 1 of 3'.
+- Use `percentageSuffix` to change the text after the percentage; its default is 'Complete'.
 
 ## Progress Values and Layout
 
@@ -148,10 +149,10 @@ inherit its colour tokens from the containing area.
 
 | Custom property | Controls |
 | --------------- | -------- |
-| `--progress-indicator-gap` | Space before the step heading. |
+| `--progress-indicator-gap` | Space between the journey title and progress text. |
 | `--progress-header-colour` | Active step heading colour. |
 | `--progress-journey-colour` | Journey title and progress text colour. |
-| `--progress-journey-gap` | Space between the journey title and progress text. |
+| `--progress-journey-gap` | Space above the step heading. |
 | `--progress-bar-background-colour` | Progress bar track colour. |
 | `--progress-bar-colour` | Progress bar fill colour. |
 | `--progress-bar-gap` | Space between journey details and the progress bar, and between its filled and unfilled portions. |
@@ -181,6 +182,7 @@ inherit its colour tokens from the containing area.
 | `displayAs` | Displays a step counter or the percentage calculated from `value / max`, clamped to 0–100 and rounded down. | `'percentage' \| 'step'` | `'step'` | No |
 | `showProgressBar` | Controls whether the progress bar is displayed. | `boolean` | `true` | No |
 | `stepsPrefix` | Prefix for step text, for example 'Step 1 of 3'. | `string` | `'Step'` | No |
+| `percentageSuffix` | Text displayed after the percentage. | `string` | `'Complete'` | No |
 
 ### LgProgressJourneyComponent
 
@@ -190,6 +192,7 @@ inherit its colour tokens from the containing area.
 | `value` | Current number of steps or units. | `number` | `0` | No |
 | `displayAs` | Displays a step counter or percentage text. | `'percentage' \| 'step'` | `'step'` | No |
 | `stepsPrefix` | Prefix for step text. | `string` | `'Step'` | No |
+| `percentageSuffix` | Text displayed after the percentage. | `string` | `'Complete'` | No |
 | `journeyTitleId` | ID applied to the journey title for accessible labelling. | `string` | `undefined` | No |
 | `stepsTextId` | ID applied to the progress text for accessible labelling. | `string` | `undefined` | No |
 
