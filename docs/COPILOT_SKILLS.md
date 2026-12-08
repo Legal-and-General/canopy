@@ -14,7 +14,7 @@ Skills are installed via the [`skills` CLI](https://www.npmjs.com/package/skills
 npx skills add Legal-and-General/canopy --list
 
 # Install a specific migration skill
-npx skills add Legal-and-General/canopy --skill canopy-v45-migration
+npx skills add Legal-and-General/canopy --skill canopy-v46-migration
 
 # List all available best practice skills
 npx skills add Legal-and-General/canopy/skills/best-practice#vx.x.x --list
@@ -123,10 +123,11 @@ For a major version upgrade, apply the matching [migration skill](#migration-ski
 These skills guide your AI coding agent to apply breaking changes after a major version upgrade.
 
 Once installed, ask your agent:
-> "Apply the Canopy v45 migration to my project."
+> "Apply the Canopy v46 migration to my project."
 
 | Skill | Migrates | Release notes |
 |---|---|---|
+| `canopy-v46-migration` | v45 → v46 | [v46.0.0](https://github.com/Legal-and-General/canopy/releases/tag/v46.0.0) |
 | `canopy-v45-migration` | v44 → v45 | [v45.0.0](https://github.com/Legal-and-General/canopy/releases/tag/v45.0.0) |
 | `canopy-v44-migration` | v43 → v44 | [v44.0.0](https://github.com/Legal-and-General/canopy/releases/tag/v44.0.0) |
 | `canopy-v43-migration` | v42 → v43 | [v43.0.0](https://github.com/Legal-and-General/canopy/releases/tag/v43.0.0) |
@@ -232,7 +233,7 @@ changes in a consumer project, with and without the skill installed.
 | `canopy-skeleton` | `LgSkeletonDirective` (`[lgSkeleton]`), animation, screen reader behaviour | — |
 | `canopy-progress-indicator` | `LgProgressIndicatorComponent`, steps, current step | — |
 | `canopy-sr-alert-message` | `LgSrAlertMessageDirective`, `[lgSrAlertMessage]`, live region, screen reader only | — |
-| `canopy-notice` | `LgNoticeComponent`, title, description, icon | — |
+| `canopy-notice` | `LgNoticeComponent`, title, description, actions, automatic pictogram status and fill | — |
 | **Data Display** | | |
 | `canopy-data-point` | `LgDataPointComponent`, label/value/list, heading level | — |
 | `canopy-accordion` | `LgAccordionComponent`, multi, lazy content, outputs | — |
@@ -246,7 +247,7 @@ changes in a consumer project, with and without the skill installed.
 | `canopy-tabs` | Tabbed content vs tabbed navigation, inputs, outputs | — |
 | `canopy-pagination` | `LgPaginationComponent`, totalItems, currentPage, PageData | — |
 | `canopy-link-menu` | `LgLinkMenuComponent`, item text, right icon behaviour | — |
-| `canopy-side-nav` | Side nav full component set, mobile behaviour, router-outlet | — |
+| `canopy-side-nav` | Content-area and link-menu composition, routing, colour modes, form spacing, accessibility | — |
 | **Forms** | | |
 | `canopy-forms-input` | `LgInputFieldComponent`, prefix/suffix, block, showLabel | — |
 | `canopy-forms-select` | `LgSelectFieldComponent`, when to use vs other controls | — |
@@ -260,7 +261,7 @@ changes in a consumer project, with and without the skill installed.
 | `canopy-forms-switch` | `LgToggleComponent` (switch), deprecation/removal migration guidance | Deprecated/Removed |
 | `canopy-forms-filter-buttons` | Filter radio/checkbox, max 10 options, default deselected | — |
 | **Utilities** | | |
-| `canopy-pictogram` | `LgPictogramComponent`, sizes, colour inputs, global branding | — |
+| `canopy-pictogram` | `LgPictogramComponent`, sizes, optional status and fill behaviour | — |
 | `canopy-flag-icon` | `LgFlagIconComponent`, country flags, usage with country names | — |
 | `canopy-icon` | `LgIconComponent`, sizing, colour, aria-hidden | — |
 | `canopy-focus` | `LgFocusDirective`, programmatic focus | — |
