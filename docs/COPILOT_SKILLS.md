@@ -115,8 +115,9 @@ upgrades, see [migration skills](./COPILOT_SKILLS.md#migration-skills).
 
 The set includes `canopy-ui-orchestration`, which helps the agent plan every requested element,
 choose between Canopy components and check the installed version, then loads the relevant
-component skills. It does not replace them, or the Canopy documentation, testing and design review, and an
-agent may not follow every rule it reads.
+component skills. It complements the component skills, Canopy documentation,
+testing and design review; it does not replace them. An agent may not follow
+every rule it reads.
 
 > **Note:** Best practice skills are available from tag `v24.0.0` onwards.
 

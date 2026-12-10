@@ -49,7 +49,7 @@ You can project an optional link beneath the main banner content. This is useful
 </lg-banner>
 ```
 
-The link will appear below the main content when rendered. `showLink` and `linkText` are properties of the host component, not banner inputs. Use `@if` (Angular 17+) or `*ngIf` to conditionally show it.
+The link appears below the main content when rendered. `showLink` and `linkText` belong to the host component; they are not inputs to `lg-banner`. Use `@if` (Angular 17+) or `*ngIf` to conditionally show it.
 
 ---
 

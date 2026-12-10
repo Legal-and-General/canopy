@@ -21,4 +21,4 @@ they include a releasable change, it publishes a pre-release version such as
 `1.2.3-next.1` to GitHub Packages. Changes that do not warrant a release do not
 publish a new package.
 
-In addition to that, the `next` branch will be deployed to the [Canopy documentation](https://legal-and-general.github.io/canopy/lg-sb-next/?path=/docs/welcome--docs).
+The `next` branch is also deployed to the [Canopy documentation site](https://legal-and-general.github.io/canopy/lg-sb-next/?path=/docs/welcome--docs).

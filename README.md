@@ -16,8 +16,8 @@
 
 ## Documentation
 
-[Canopy documentation](https://legal-and-general.github.io/canopy/) is the home of
-our documentation for designers and developers. Explore the component guides,
+The [Canopy documentation](https://legal-and-general.github.io/canopy/) brings
+together resources for designers and developers. Explore the component guides,
 design principles and examples, or start with:
 
 - [Installing and using Canopy](https://legal-and-general.github.io/canopy/?path=/docs/development-using-canopy-installation-and-usage--docs)

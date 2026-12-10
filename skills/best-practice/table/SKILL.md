@@ -153,5 +153,5 @@ Use `LgTableFootComponent` through the `lg-table-foot` attribute on `tfoot` to m
 - Numeric comparison columns must be right-aligned.
 - Column headers align to match their column data.
 - At mobile breakpoints the table switches to a 2-column layout (header | value) per row.
-- The documentation may wrap the Standard table example in a card so mode and theme controls can demonstrate colour rendering; that wrapper is for the example presentation and is not required for table usage.
+- The Standard table example may be wrapped in a card to let mode and theme controls demonstrate colour rendering. This wrapper is for presentation only and is not required when using the table.
 
