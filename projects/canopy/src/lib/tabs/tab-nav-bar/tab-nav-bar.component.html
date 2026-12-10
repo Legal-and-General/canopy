@@ -1,9 +1,10 @@
 <div class="lg-tab-nav-bar__overflow">
-	@if (canScrollPrevious) {
+	@if (hasOverflow) {
 		<button
 			type="button"
 			class="lg-tab-nav-bar__scroll-control"
 			aria-label="Scroll tabs left"
+			[attr.aria-disabled]="!canScrollPrevious"
 			(click)="scrollTabs('previous')"
 			>
 			<lg-icon name="arrow-left" aria-hidden="true" />
@@ -23,11 +24,12 @@
 			<ng-content />
 		</div>
 	</div>
-	@if (canScrollNext) {
+	@if (hasOverflow) {
 		<button
 			type="button"
 			class="lg-tab-nav-bar__scroll-control"
 			aria-label="Scroll tabs right"
+			[attr.aria-disabled]="!canScrollNext"
 			(click)="scrollTabs('next')"
 			>
 			<lg-icon name="arrow-right" aria-hidden="true" />

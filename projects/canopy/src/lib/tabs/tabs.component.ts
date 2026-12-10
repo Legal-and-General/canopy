@@ -44,6 +44,7 @@ export class LgTabsComponent implements AfterContentInit, AfterViewInit, OnDestr
   isKeyboardEvent = false;
   canScrollPrevious = false;
   canScrollNext = false;
+  hasOverflow = false;
   isDesktop = false;
   responsiveTabCount = 3;
   tabWindowStartIndex = 0;
@@ -91,7 +92,9 @@ export class LgTabsComponent implements AfterContentInit, AfterViewInit, OnDestr
       this.updateResponsiveWindow();
     }
 
+    this.cd.detectChanges();
     this.updateScrollControls();
+    this.cd.detectChanges();
 
     if (typeof ResizeObserver === 'undefined') {
       return;
@@ -162,7 +165,7 @@ export class LgTabsComponent implements AfterContentInit, AfterViewInit, OnDestr
     }
 
     if (!this.isDesktop) {
-      this.setScrollControls(false, false);
+      this.setScrollControls(false, false, false);
 
       return;
     }
@@ -173,7 +176,7 @@ export class LgTabsComponent implements AfterContentInit, AfterViewInit, OnDestr
     const canScrollPrevious = hasOverflow && viewport.scrollLeft > 1;
     const canScrollNext = hasOverflow && viewport.scrollLeft < maxScrollLeft - 1;
 
-    this.setScrollControls(canScrollPrevious, canScrollNext);
+    this.setScrollControls(hasOverflow, canScrollPrevious, canScrollNext);
   }
 
   selectAdjacentTab(direction: 'previous' | 'next') {
@@ -189,6 +192,15 @@ export class LgTabsComponent implements AfterContentInit, AfterViewInit, OnDestr
   }
 
   scrollTabs(direction: 'previous' | 'next') {
+    const canScroll =
+      direction === 'previous'
+        ? this.canScrollPrevious
+        : this.canScrollNext;
+
+    if (!canScroll) {
+      return;
+    }
+
     const viewport = this.tabViewport.nativeElement;
     const viewportRect = viewport.getBoundingClientRect();
     const tabElements = Array.from(
@@ -266,14 +278,20 @@ export class LgTabsComponent implements AfterContentInit, AfterViewInit, OnDestr
     this.isKeyboardEvent = false;
   }
 
-  private setScrollControls(canScrollPrevious: boolean, canScrollNext: boolean) {
+  private setScrollControls(
+    hasOverflow: boolean,
+    canScrollPrevious: boolean,
+    canScrollNext: boolean,
+  ) {
     if (
+      hasOverflow === this.hasOverflow &&
       canScrollPrevious === this.canScrollPrevious &&
       canScrollNext === this.canScrollNext
     ) {
       return;
     }
 
+    this.hasOverflow = hasOverflow;
     this.canScrollPrevious = canScrollPrevious;
     this.canScrollNext = canScrollNext;
     this.cd.markForCheck();

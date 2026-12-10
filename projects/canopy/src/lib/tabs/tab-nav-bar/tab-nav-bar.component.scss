@@ -75,7 +75,7 @@
     pointer-events: none;
   }
 
-  &:hover {
+  &:hover:not([aria-disabled='true']) {
     color: var(--tab-hover-colour);
 
     &::after {
@@ -84,7 +84,7 @@
     }
   }
 
-  &:active {
+  &:active:not([aria-disabled='true']) {
     color: var(--tab-active-colour);
 
     &::after {
@@ -100,6 +100,11 @@
       var(--tab-focus-focus-border-colour);
     outline-offset: 0;
     border-radius: var(--tab-focus-focus-border-radius);
+  }
+
+  &[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.5;
   }
 }
 
@@ -119,7 +124,7 @@
   &:hover,
   &:hover:focus-visible,
   &:hover:active {
-    color: var(--tabs-hover-color);
+    color: var(--tab-hover-colour);
   }
 
   &:active {

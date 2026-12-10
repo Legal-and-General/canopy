@@ -101,7 +101,7 @@
     pointer-events: none;
   }
 
-  &:hover {
+  &:hover:not([aria-disabled='true']) {
     color: var(--tab-hover-colour);
 
     &::after {
@@ -110,7 +110,7 @@
     }
   }
 
-  &:active {
+  &:active:not([aria-disabled='true']) {
     color: var(--tab-active-colour);
 
     &::after {
@@ -128,7 +128,7 @@
     border-radius: var(--tab-focus-focus-border-radius);
   }
 
-  &:disabled {
+  &[aria-disabled='true'] {
     cursor: default;
     opacity: 0.5;
   }

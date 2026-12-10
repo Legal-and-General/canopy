@@ -65,8 +65,8 @@ Use when displaying related content, one section at a time.
 ### Overflow behaviour
 
 - On mobile, up to three tabs are shown at a time; on tablet, up to five.
-- When there are more tabs than fit in the window, the left and right controls select the previous or next tab, and the window follows the selected tab. The controls are disabled at the first and last tab.
-- On desktop, all tabs are shown. If the strip still overflows, the controls scroll it without changing the selected tab.
+- When there are more tabs than fit in the window, the left and right controls select the previous or next tab, and the window follows the selected tab. The controls stay in the DOM but are disabled (`aria-disabled`) at the first and last tab.
+- On desktop, all tabs are shown. If the strip still overflows, the controls scroll it without changing the selected tab, and stay in the DOM but disabled at either end so keyboard focus is not lost.
 - Arrow keys select tabs and keep the selected tab in view.
 
 ---
@@ -87,7 +87,7 @@ Use when tabs correspond to distinct routes.
 
 ### Overflow behaviour
 
-All links are always rendered in a single row at every screen size. When they do not fit, the left and right controls scroll the row to reveal the next or previous partially hidden link. Scrolling does not change the active tab.
+All links are always rendered in a single row at every screen size. When they do not fit, the left and right controls scroll the row to reveal the next or previous partially hidden link. Scrolling does not change the active tab. The controls stay in the DOM but are disabled (`aria-disabled`) at either end so keyboard focus is not lost, and are not shown when all links fit.
 
 ---
 

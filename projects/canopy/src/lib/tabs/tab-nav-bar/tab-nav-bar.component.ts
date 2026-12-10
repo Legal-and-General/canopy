@@ -42,6 +42,7 @@ implements AfterContentChecked, AfterViewInit, OnDestroy {
   selectedIndex = 0;
   canScrollPrevious = false;
   canScrollNext = false;
+  hasOverflow = false;
   tabs: Array<LgTabNavBarLinkDirective>;
   @Input() label = 'Tabs';
 
@@ -104,6 +105,7 @@ implements AfterContentChecked, AfterViewInit, OnDestroy {
 
   ngAfterViewInit() {
     this.updateScrollControls();
+    this.cd.detectChanges();
 
     if (typeof ResizeObserver === 'undefined') {
       return;
@@ -161,9 +163,11 @@ implements AfterContentChecked, AfterViewInit, OnDestroy {
     const canScrollNext = hasOverflow && viewport.scrollLeft < maxScrollLeft - 1;
 
     if (
+      hasOverflow !== this.hasOverflow ||
       canScrollPrevious !== this.canScrollPrevious ||
       canScrollNext !== this.canScrollNext
     ) {
+      this.hasOverflow = hasOverflow;
       this.canScrollPrevious = canScrollPrevious;
       this.canScrollNext = canScrollNext;
       this.cd.markForCheck();
@@ -171,6 +175,15 @@ implements AfterContentChecked, AfterViewInit, OnDestroy {
   }
 
   scrollTabs(direction: 'previous' | 'next') {
+    const canScroll =
+      direction === 'previous'
+        ? this.canScrollPrevious
+        : this.canScrollNext;
+
+    if (!canScroll) {
+      return;
+    }
+
     const viewport = this.tabViewport.nativeElement;
     const viewportRect = viewport.getBoundingClientRect();
     const tabElements = Array.from(

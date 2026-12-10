@@ -80,22 +80,57 @@ describe('LgTabNavBarComponent', () => {
     const createRect = (left: number, right: number): DOMRect =>
       ({ left, right }) as DOMRect;
 
-    it('shows the right control only while more tabs are available', () => {
+    it('disables the left control while the strip is at the start', () => {
       setScrollMetrics(100, 240);
       viewport.dispatchEvent(new Event('scroll'));
       fixture.detectChanges();
 
-      expect(el.querySelector('[aria-label="Scroll tabs left"]')).toBeNull();
-      expect(el.querySelector('[aria-label="Scroll tabs right"]')).not.toBeNull();
+      expect(
+        el.querySelector('[aria-label="Scroll tabs left"]').getAttribute('aria-disabled'),
+      ).toBe('true');
+
+      expect(
+        el
+          .querySelector('[aria-label="Scroll tabs right"]')
+          .getAttribute('aria-disabled'),
+      ).toBe('false');
     });
 
-    it('hides the right control at the end of the strip', () => {
+    it('keeps the right control mounted but disabled at the end of the strip', () => {
       setScrollMetrics(100, 240, 139);
       viewport.dispatchEvent(new Event('scroll'));
       fixture.detectChanges();
 
-      expect(el.querySelector('[aria-label="Scroll tabs left"]')).not.toBeNull();
+      expect(
+        el.querySelector('[aria-label="Scroll tabs left"]').getAttribute('aria-disabled'),
+      ).toBe('false');
+
+      expect(
+        el
+          .querySelector('[aria-label="Scroll tabs right"]')
+          .getAttribute('aria-disabled'),
+      ).toBe('true');
+    });
+
+    it('does not render the controls when the strip does not overflow', () => {
+      setScrollMetrics(100, 100);
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+
+      expect(el.querySelector('[aria-label="Scroll tabs left"]')).toBeNull();
       expect(el.querySelector('[aria-label="Scroll tabs right"]')).toBeNull();
+    });
+
+    it('ignores activation of a disabled control', () => {
+      setScrollMetrics(100, 240);
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+
+      el.querySelector<HTMLButtonElement>('[aria-label="Scroll tabs left"]').click();
+      fixture.detectChanges();
+
+      expect(viewport.scrollLeft).toBe(0);
+      expect(el.querySelector('[aria-label="Scroll tabs left"]')).not.toBeNull();
     });
 
     it('keeps partially visible links visible during overflow', () => {

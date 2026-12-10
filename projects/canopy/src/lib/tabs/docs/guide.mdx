@@ -76,9 +76,11 @@ In your HTML:
 
 On mobile, up to three tabs are shown at a time; on tablet, up to five. When there are
 more tabs than fit in the responsive window, the left and right controls select the
-previous or next tab, and the window follows the selected tab. These controls are
-disabled at the first and last tab. On desktop, all tabs are shown; if the tab strip
-still overflows, the controls scroll it without changing the selected tab. Arrow keys
+previous or next tab, and the window follows the selected tab. These controls stay
+in place but are disabled (`aria-disabled`) at the first and last tab. On desktop, all
+tabs are shown; if the tab strip still overflows, the controls scroll it without
+changing the selected tab, and stay in place but disabled when the strip is scrolled to
+either end. Disabled controls remain focusable, so keyboard focus is not lost. Arrow keys
 continue to select tabs and keep the selected tab in view.
 
 ### Tabbed navigation
@@ -100,7 +102,9 @@ In your HTML:
 
 All links are always rendered in a single row at every screen size. When they do not fit,
 the left and right controls scroll the row to reveal the next or previous partially
-hidden link. Scrolling does not change the active tab.
+hidden link. Scrolling does not change the active tab. The controls stay in place but are
+disabled (`aria-disabled`) when the row is scrolled to either end, so keyboard focus is
+not lost. They are not shown when all links fit.
 
 ## Dos and Don'ts
 
