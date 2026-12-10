@@ -16,7 +16,7 @@
 
 ## Documentation
 
-[Canopy Storybook](https://legal-and-general.github.io/canopy/) is the home of
+[Canopy documentation](https://legal-and-general.github.io/canopy/) is the home of
 our documentation for designers and developers. Explore the component guides,
 design principles and examples, or start with:
 

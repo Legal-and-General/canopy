@@ -83,7 +83,7 @@ supply the journey title as projected content.
 
 ## Colour Modes and Themes
 
-Use the Storybook pattern to apply colour mode and theme to a containing content
+Use the documented pattern to apply colour mode and theme to a containing content
 area, with the indicator inside `lg-content-area-content`:
 
 ```html

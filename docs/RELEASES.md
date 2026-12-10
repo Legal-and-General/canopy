@@ -11,8 +11,8 @@ builds the library and runs semantic-release. It analyses commits since the last
 release and, when they include a releasable change, creates a GitHub release
 and publishes the package to GitHub Packages. Not every merge creates a release.
 
-The `master` Storybook deployment runs separately, so a documentation-only
-change can update Storybook without publishing a new package.
+The `master` documentation deployment runs separately, so a documentation-only
+change can update the documentation site without publishing a new package.
 
 ## Conventional commits
 

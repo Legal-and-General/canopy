@@ -115,7 +115,7 @@ upgrades, see [migration skills](./COPILOT_SKILLS.md#migration-skills).
 
 The set includes `canopy-ui-orchestration`, which helps the agent plan every requested element,
 choose between Canopy components and check the installed version, then loads the relevant
-component skills. It does not replace them, or Storybook, testing and design review, and an
+component skills. It does not replace them, or the Canopy documentation, testing and design review, and an
 agent may not follow every rule it reads.
 
 > **Note:** Best practice skills are available from tag `v24.0.0` onwards.
@@ -223,7 +223,7 @@ For a major version upgrade, apply the matching [migration skill](#migration-ski
 
 - Ask the agent which skills it used for a change. If it did not use any Canopy skill for
   UI work, check the instruction from step 2.
-- Review generated markup against the component skill or the Storybook documentation for
+- Review generated markup against the component skill or the Canopy documentation for
   your version.
 - If the agent uses a selector or input you cannot find in the installed package, treat it
   as invented. Remove it and ask the agent to check the installed Canopy version.
@@ -250,7 +250,7 @@ changes in a consumer project, with and without the skill installed.
 
 <!-- Best practice skills will appear here as they are generated. -->
 
-The Notes column flags skills whose Storybook guide is still **Pending** brand
+The Notes column flags skills whose component guide is still **Pending** brand
 modernisation. Their guidance reflects the current implementation and may
 change when the component is modernised.
 
