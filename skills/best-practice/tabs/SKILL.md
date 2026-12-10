@@ -62,6 +62,13 @@ Use when displaying related content, one section at a time.
 </lg-tabs>
 ```
 
+### Overflow behaviour
+
+- On mobile, up to three tabs are shown at a time; on tablet, up to five.
+- When there are more tabs than fit in the window, the left and right controls select the previous or next tab, and the window follows the selected tab. The controls are disabled at the first and last tab.
+- On desktop, all tabs are shown. If the strip still overflows, the controls scroll it without changing the selected tab.
+- Arrow keys select tabs and keep the selected tab in view.
+
 ---
 
 ## Tabbed Navigation (Router-based)
@@ -78,6 +85,23 @@ Use when tabs correspond to distinct routes.
 </lg-tab-nav-content>
 ```
 
+### Overflow behaviour
+
+All links are always rendered in a single row at every screen size. When they do not fit, the left and right controls scroll the row to reveal the next or previous partially hidden link. Scrolling does not change the active tab.
+
+---
+
+## Dos and Don'ts
+
+### Do
+
+- Keep tab labels concise so more options remain visible.
+- Use the arrow controls or keyboard to navigate tabs outside the visible window.
+
+### Don't
+
+- Don't rely on tabs wrapping onto additional rows when space is limited.
+
 ---
 
 ## Inputs
@@ -86,7 +110,7 @@ Use when tabs correspond to distinct routes.
 
 | Input | Type | Default | Required | Description |
 |-------|------|---------|----------|-------------|
-| `label` | `string` | `'tabs'` | Yes | Accessible label for the tab list. |
+| `label` | `string` | `'tabs'` | No | Accessible label for the tab list. |
 
 ### LgTabsComponent Outputs
 
@@ -114,4 +138,3 @@ Use when tabs correspond to distinct routes.
 
 - Use **Tabs** when users need to switch between sections and all sections are equally important.
 - Use **Accordion** when content sections can be hidden to save space but are not equally prominent.
-- Tabs are pending brand modernisation.

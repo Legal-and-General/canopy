@@ -1,15 +1,18 @@
 import {
   AfterContentChecked,
+  AfterViewInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   ContentChildren,
+  ElementRef,
   forwardRef,
   HostBinding,
   HostListener,
   Input,
   OnDestroy,
   QueryList,
+  ViewChild,
   ViewEncapsulation,
   inject,
 } from '@angular/core';
@@ -17,6 +20,7 @@ import { merge, Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 import { isKeyDown, isKeyLeft, isKeyRight, isKeyUp } from '../../utils/keyboard-keys';
+import { LgIconComponent } from '../../icon';
 
 import { LgTabNavBarLinkDirective } from './tab-nav-bar-link.directive';
 
@@ -27,14 +31,22 @@ import { LgTabNavBarLinkDirective } from './tab-nav-bar-link.directive';
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
+  imports: [ LgIconComponent ],
 })
-export class LgTabNavBarComponent implements AfterContentChecked, OnDestroy {
+export class LgTabNavBarComponent
+implements AfterContentChecked, AfterViewInit, OnDestroy {
   private cd = inject(ChangeDetectorRef);
+  private resizeObserver: ResizeObserver | undefined;
 
   private ngUnsubscribe: Subject<void> = new Subject<void>();
   selectedIndex = 0;
+  canScrollPrevious = false;
+  canScrollNext = false;
   tabs: Array<LgTabNavBarLinkDirective>;
   @Input() label = 'Tabs';
+
+  @ViewChild('tabViewport') tabViewport: ElementRef<HTMLElement>;
+  @ViewChild('tabList') tabList: ElementRef<HTMLElement>;
 
   @ContentChildren(forwardRef(() => LgTabNavBarLinkDirective), {
     descendants: true,
@@ -42,8 +54,6 @@ export class LgTabNavBarComponent implements AfterContentChecked, OnDestroy {
   tabQueryList: QueryList<LgTabNavBarLinkDirective>;
 
   @HostBinding('class.lg-tab-nav-bar') class = true;
-  @HostBinding('attr.role') ariaRole = 'tablist';
-  @HostBinding('attr.aria-label')
   get ariaLabel() {
     return this.label
       ? this.label
@@ -51,6 +61,13 @@ export class LgTabNavBarComponent implements AfterContentChecked, OnDestroy {
   }
 
   @HostListener('keyup', [ '$event' ]) onKeyUp(event: KeyboardEvent): void {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('.lg-tab-nav-bar__scroll-control')
+    ) {
+      return;
+    }
+
     const isPreviousKey = isKeyLeft(event) || isKeyUp(event);
     const isNextKey = isKeyRight(event) || isKeyDown(event);
 
@@ -82,6 +99,19 @@ export class LgTabNavBarComponent implements AfterContentChecked, OnDestroy {
   ngOnDestroy() {
     this.ngUnsubscribe.next();
     this.ngUnsubscribe.complete();
+    this.resizeObserver?.disconnect();
+  }
+
+  ngAfterViewInit() {
+    this.updateScrollControls();
+
+    if (typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    this.resizeObserver = new ResizeObserver(() => this.updateScrollControls());
+    this.resizeObserver.observe(this.tabViewport.nativeElement);
+    this.resizeObserver.observe(this.tabList.nativeElement);
   }
 
   ngAfterContentChecked() {
@@ -117,5 +147,55 @@ export class LgTabNavBarComponent implements AfterContentChecked, OnDestroy {
     });
 
     this.selectedIndex = index;
+  }
+
+  updateScrollControls() {
+    if (!this.tabViewport) {
+      return;
+    }
+
+    const viewport = this.tabViewport.nativeElement;
+    const maxScrollLeft = viewport.scrollWidth - viewport.clientWidth;
+    const hasOverflow = maxScrollLeft > 1;
+    const canScrollPrevious = hasOverflow && viewport.scrollLeft > 1;
+    const canScrollNext = hasOverflow && viewport.scrollLeft < maxScrollLeft - 1;
+
+    if (
+      canScrollPrevious !== this.canScrollPrevious ||
+      canScrollNext !== this.canScrollNext
+    ) {
+      this.canScrollPrevious = canScrollPrevious;
+      this.canScrollNext = canScrollNext;
+      this.cd.markForCheck();
+    }
+  }
+
+  scrollTabs(direction: 'previous' | 'next') {
+    const viewport = this.tabViewport.nativeElement;
+    const viewportRect = viewport.getBoundingClientRect();
+    const tabElements = Array.from(
+      this.tabList.nativeElement.children,
+    ) as Array<HTMLElement>;
+    const target =
+      direction === 'next'
+        ? tabElements.find(
+          tab => tab.getBoundingClientRect().right > viewportRect.right + 1,
+        )
+        : tabElements
+          .reverse()
+          .find(tab => tab.getBoundingClientRect().left < viewportRect.left - 1);
+
+    if (!target) {
+      return;
+    }
+
+    const targetRect = target.getBoundingClientRect();
+    const scrollDelta =
+      direction === 'next'
+        ? targetRect.right - viewportRect.right
+        : targetRect.left - viewportRect.left;
+
+    viewport.scrollLeft += scrollDelta;
+    this.updateScrollControls();
   }
 }

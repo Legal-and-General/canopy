@@ -59,6 +59,171 @@ describe('LgTabsComponent', () => {
     fixture.detectChanges();
   });
 
+  describe('overflow controls', () => {
+    let viewport: HTMLElement;
+
+    const setScrollMetrics = (
+      clientWidth: number,
+      scrollWidth: number,
+      scrollLeft = 0,
+    ) => {
+      Object.defineProperties(viewport, {
+        clientWidth: { configurable: true, value: clientWidth },
+        scrollWidth: { configurable: true, value: scrollWidth },
+        scrollLeft: { configurable: true, writable: true, value: scrollLeft },
+      });
+    };
+
+    beforeEach(() => {
+      viewport = el.querySelector<HTMLElement>('.lg-tabs__viewport');
+    });
+
+    const createRect = (left: number, right: number): DOMRect =>
+      ({ left, right }) as DOMRect;
+
+    it('shows the right control only while more tabs are available', () => {
+      setScrollMetrics(100, 240);
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+
+      expect(el.querySelector('[aria-label="Scroll tabs left"]')).toBeNull();
+      expect(el.querySelector('[aria-label="Scroll tabs right"]')).not.toBeNull();
+    });
+
+    it('hides the right control at the end of the strip', () => {
+      setScrollMetrics(100, 240, 139);
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+
+      expect(el.querySelector('[aria-label="Scroll tabs left"]')).not.toBeNull();
+      expect(el.querySelector('[aria-label="Scroll tabs right"]')).toBeNull();
+    });
+
+    it('keeps partially visible tabs visible during overflow', () => {
+      setScrollMetrics(100, 240);
+      const tabButton = el.querySelector<HTMLElement>('.lg-tabs__list-item-toggle');
+
+      component.updateScrollControls();
+      fixture.detectChanges();
+
+      expect(el.querySelector('[aria-label="Scroll tabs right"]')).not.toBeNull();
+
+      expect(
+        tabButton.classList.contains('lg-tabs__list-item-toggle--partially-hidden'),
+      ).toBe(false);
+    });
+
+    it('scrolls without changing the selected tab or emitting a tab event', () => {
+      setScrollMetrics(100, 240);
+
+      vi.spyOn(viewport, 'getBoundingClientRect').mockReturnValue(createRect(0, 100));
+
+      const tabButton = el.querySelector<HTMLElement>('.lg-tabs__list-item-toggle');
+
+      vi.spyOn(tabButton, 'getBoundingClientRect').mockReturnValue(createRect(80, 140));
+
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+      const tabEventSpy = vi.spyOn(component.tabEvent, 'emit');
+
+      el.querySelector<HTMLButtonElement>('[aria-label="Scroll tabs right"]').click();
+      fixture.detectChanges();
+
+      expect(viewport.scrollLeft).toBe(40);
+      expect(component.selectedIndex).toBe(0);
+      expect(tabEventSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('responsive tab navigation', () => {
+    const originalWindowWidth = window.innerWidth;
+
+    const setResponsiveTabs = (width: number) => {
+      component.tabs = Array.from({ length: 7 }, () => ({
+        navItemTemplate: null,
+        contentTemplate: null,
+      }));
+
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
+      window.dispatchEvent(new Event('resize'));
+      fixture.detectChanges();
+    };
+
+    afterEach(() => {
+      Object.defineProperty(window, 'innerWidth', {
+        configurable: true,
+        value: originalWindowWidth,
+      });
+
+      window.dispatchEvent(new Event('resize'));
+    });
+
+    it('shows three tabs on mobile and selects the adjacent tab with the arrows', () => {
+      setResponsiveTabs(375);
+
+      expect(el.querySelectorAll('[role="tab"]')).toHaveLength(3);
+
+      expect(
+        el.querySelector<HTMLButtonElement>('[aria-label="Select previous tab"]')
+          .disabled,
+      ).toBe(true);
+
+      el.querySelector<HTMLButtonElement>('[aria-label="Select next tab"]').click();
+      fixture.detectChanges();
+
+      expect(component.selectedIndex).toBe(1);
+      expect(el.querySelectorAll('[role="tab"]')).toHaveLength(3);
+      expect(el.querySelector(`#tab-item-heading-${component.id}-1`)).not.toBeNull();
+
+      component.navigateToTab(6);
+      fixture.detectChanges();
+
+      expect(
+        el.querySelector<HTMLButtonElement>('[aria-label="Select next tab"]').disabled,
+      ).toBe(true);
+
+      expect(
+        el.querySelector<HTMLButtonElement>('[aria-label="Select previous tab"]')
+          .disabled,
+      ).toBe(false);
+
+      expect(el.querySelector(`#tab-item-heading-${component.id}-6`)).not.toBeNull();
+    });
+
+    it('shows five tabs on tablet and keeps the selected tab in the window', () => {
+      setResponsiveTabs(768);
+      component.navigateToTab(5);
+      fixture.detectChanges();
+
+      expect(el.querySelectorAll('[role="tab"]')).toHaveLength(5);
+      expect(el.querySelector(`#tab-item-heading-${component.id}-5`)).not.toBeNull();
+      expect(el.querySelector('[aria-selected="true"]')).not.toBeNull();
+    });
+
+    it('keeps keyboard-selected tabs inside the mobile window', () => {
+      setResponsiveTabs(375);
+      component.navigateToTab(2);
+
+      component.keyboardNavigation(
+        new KeyboardEvent('keyup', { key: keyName.KEY_RIGHT }),
+      );
+
+      fixture.detectChanges();
+
+      expect(component.selectedIndex).toBe(3);
+      expect(el.querySelector(`#tab-item-heading-${component.id}-3`)).not.toBeNull();
+      expect(el.querySelector('[aria-selected="true"]')).not.toBeNull();
+    });
+
+    it('shows all tabs on desktop and leaves physical overflow to scroll controls', () => {
+      setResponsiveTabs(375);
+      setResponsiveTabs(1024);
+
+      expect(el.querySelectorAll('[role="tab"]')).toHaveLength(7);
+      expect(el.querySelector('[aria-label="Select next tab"]')).toBeNull();
+    });
+  });
+
   it('should create', () => {
     expect(component).toBeTruthy();
   });

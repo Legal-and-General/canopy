@@ -2,23 +2,28 @@ import { Meta, Markdown } from '@storybook/addon-docs/blocks';
 import Feedback from '../../docs/common/feedback.md?raw';
 import { CustomBadge } from 'storybook-addon-tag-badges/manager-helpers'
 
-<Meta title="Components/Tabs/Guide" tags={['pending']} />
+<Meta title="Components/Tabs/Guide" tags={['updated']} />
 
 # Tabs
 
-<CustomBadge text="Pending" style={{ backgroundColor: '#005dba', borderColor: '#005dba', color: '#fff' }} /> <span class="small-text">Due for brand modernisation</span>
+<span style={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.25rem' }}>
+  <CustomBadge
+    text="Updated"
+    style={{ backgroundColor: '#caeedd', borderColor: '#caeedd' }}
+  />
+  <span class="small-text">for brand modernisation in Canopy {' '} <a href="https://github.com/Legal-and-General/canopy/releases/tag/v48.0.0" target="_blank" rel="noopener noreferrer">v48</a>.</span>
+</span>
 
 <p class="standfirst">The tabs component lets users navigate between sections of content, displaying one section at a time.</p>
+
+*Design guidance for this component is currently being rewritten. Please contact the Canopy team if you need more information on how to use this component.*
 
 ## Usage
 
 Import the tabs components in your application:
 
 ```js
-@NgModule({
-  ...
-  imports: [ ..., LgTabsComponent, etc. ],
-});
+import { LgTabsComponent } from '@legal-and-general/canopy';
 ```
 
 There are two types of usage for the tab system:
@@ -67,20 +72,46 @@ In your HTML:
 </lg-tabs>
 ```
 
+#### Overflow behaviour
+
+On mobile, up to three tabs are shown at a time; on tablet, up to five. When there are
+more tabs than fit in the responsive window, the left and right controls select the
+previous or next tab, and the window follows the selected tab. These controls are
+disabled at the first and last tab. On desktop, all tabs are shown; if the tab strip
+still overflows, the controls scroll it without changing the selected tab. Arrow keys
+continue to select tabs and keep the selected tab in view.
+
 ### Tabbed navigation
 
 In your HTML:
 
 ```html
-<lg-tab-nav-bar label="Tabbed navigtion label">
+<lg-tab-nav-bar label="Tabbed navigation label">
   <a lgTabNavBarLink id="tabbed-nav-1" [isActive]="true" [routerLink]="">Tab 1</a>
   <a lgTabNavBarLink id="tabbed-nav-2" [routerLink]="">Tab 2</a>
   <a lgTabNavBarLink id="tabbed-nav-3" [routerLink]="">Tab 3</a>
 </lg-tab-nav-bar>
-<lg-tab-nav-content [selectedTabId]="tabbed-nav-1">
+<lg-tab-nav-content [selectedTabId]="'tabbed-nav-1'">
   <p>Insert router-outlet here.</p>
 </lg-tab-nav-content>
 ```
+
+#### Overflow behaviour
+
+All links are always rendered in a single row at every screen size. When they do not fit,
+the left and right controls scroll the row to reveal the next or previous partially
+hidden link. Scrolling does not change the active tab.
+
+## Dos and Don'ts
+
+### Do
+
+1. Keep tab labels concise so more options remain visible.
+2. Use the arrow controls or keyboard to navigate tabs outside the visible window.
+
+### Don't
+
+1. Don't rely on tabs wrapping onto additional rows when space is limited.
 
 ## Additional developer details
 
@@ -94,7 +125,7 @@ Here is where the tabs are projected.
 
 | Name    | Description                          |   Type   | Default | Required |
 |---------|--------------------------------------|:--------:|:-------:|:--------:|
-| `label` | The value to apply to the aria label | `string` | `tabs`  |   Yes    |
+| `label` | The value to apply to the aria label | `string` | `tabs`  |    No    |
 
 ##### Outputs
 

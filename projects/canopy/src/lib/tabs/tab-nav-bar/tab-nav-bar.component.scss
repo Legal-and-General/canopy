@@ -3,29 +3,103 @@
 
 .lg-tab-nav-bar {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  padding: 0 var(--space-4);
-  font-size: var(--text-base-size);
-  font-weight: var(--tabs-list-item-font-weight);
-
-  @include mixins.lg-breakpoint('md') {
-    padding: 0 var(--space-5);
-  }
-
-  @include mixins.lg-breakpoint('lg') {
-    padding: 0 var(--space-6);
-  }
+  display: block;
 
   &:after {
     content: '';
-    height: 0;
+    height: var(--tab-bar-rail-size);
     position: absolute;
-    bottom: var(--tabs-border-bottom-width);
+    bottom: 0;
     left: 0;
     right: 0;
-    border-top: var(--tabs-border-bottom-width) solid var(--tabs-border-bottom-color);
+    background-color: var(--tab-bar-rail-colour);
+    border-radius: var(--tab-bar-rail-border-radius);
     z-index: 0;
+  }
+}
+
+.lg-tab-nav-bar__overflow {
+  align-items: stretch;
+  display: flex;
+  gap: var(--tab-bar-common-gap);
+}
+
+.lg-tab-nav-bar__viewport {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-top: var(--tab-focus-focus-border-width);
+  padding-bottom: var(--tab-focus-focus-border-width);
+  margin-top: calc(-1 * var(--tab-focus-focus-border-width));
+  margin-bottom: calc(-1 * var(--tab-focus-focus-border-width));
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.lg-tab-nav-bar__list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--tab-bar-common-gap);
+  min-width: 100%;
+  position: relative;
+  width: max-content;
+  z-index: 1;
+}
+
+.lg-tab-nav-bar__scroll-control {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--tab-rest-colour);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: var(--tab-common-indicator-size);
+    border-radius: var(--tab-common-indicator-border-radius);
+    background-color: transparent;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  &:hover {
+    color: var(--tab-hover-colour);
+
+    &::after {
+      width: 33.333%;
+      background-color: var(--tab-hover-indicator-colour);
+    }
+  }
+
+  &:active {
+    color: var(--tab-active-colour);
+
+    &::after {
+      left: 50%;
+      width: 33.333%;
+      background-color: var(--tab-active-indicator-colour);
+      transform: translateX(-50%);
+    }
+  }
+
+  &:focus-visible {
+    outline: var(--tab-focus-focus-border-width) solid
+      var(--tab-focus-focus-border-colour);
+    outline-offset: 0;
+    border-radius: var(--tab-focus-focus-border-radius);
   }
 }
 
@@ -40,6 +114,8 @@
   z-index: 1;
   @include tab-item.lg-tab-item;
 
+  letter-spacing: var(--letter-spacing-normal-productive);
+
   &:hover,
   &:hover:focus-visible,
   &:hover:active {
@@ -47,19 +123,68 @@
   }
 
   &:active {
-    color: var(--tabs-list-item-color);
+    color: var(--tab-rest-colour);
   }
 
   &:focus-visible,
   &:visited {
-    color: var(--tabs-list-item-color);
+    color: var(--tab-rest-colour);
+  }
+
+  &:not(.lg-btn):focus-visible,
+  &:not(.lg-btn):focus-visible:hover {
+    box-shadow: none;
+    outline: var(--tab-focus-focus-border-width) solid
+      var(--tab-focus-focus-border-colour) !important;
+    outline-offset: 0;
+    border-radius: var(--tab-focus-focus-border-radius);
   }
 
   &--selected {
     &:focus-visible,
     &:visited,
     &:active {
-      color: var(--tabs-active-color);
+      color: var(--tab-active-colour);
     }
+  }
+}
+
+// Colour modes style every anchor as a link; the specificity here keeps tabs from inheriting that.
+[class*='lg-mode-'] .lg-tab-nav-bar a.lg-tab-nav-bar-link:not(.lg-btn) {
+  padding: var(--tab-common-padding-x) 0;
+  color: var(--tab-rest-colour);
+  text-decoration: none;
+  text-underline-offset: auto;
+  text-underline-position: auto;
+
+  &:visited,
+  &:active,
+  &:focus-visible,
+  &:focus-visible:hover {
+    color: var(--tab-rest-colour);
+    text-decoration: none;
+    text-underline-offset: auto;
+  }
+
+  &:focus-visible,
+  &:focus-visible:hover {
+    border-radius: var(--tab-focus-focus-border-radius);
+  }
+
+  &:hover,
+  &:hover:visited {
+    color: var(--tab-hover-colour);
+    text-decoration: none;
+    text-underline-offset: auto;
+  }
+
+  &.lg-tab-nav-bar-link--selected,
+  &.lg-tab-nav-bar-link--selected:visited,
+  &.lg-tab-nav-bar-link--selected:hover,
+  &.lg-tab-nav-bar-link--selected:hover:visited,
+  &.lg-tab-nav-bar-link--selected:active,
+  &.lg-tab-nav-bar-link--selected:focus-visible,
+  &.lg-tab-nav-bar-link--selected:focus-visible:hover {
+    color: var(--tab-active-colour);
   }
 }

@@ -1,1 +1,36 @@
-<ng-content />
+<div class="lg-tab-nav-bar__overflow">
+	@if (canScrollPrevious) {
+		<button
+			type="button"
+			class="lg-tab-nav-bar__scroll-control"
+			aria-label="Scroll tabs left"
+			(click)="scrollTabs('previous')"
+			>
+			<lg-icon name="arrow-left" aria-hidden="true" />
+		</button>
+	}
+	<div
+		#tabViewport
+		class="lg-tab-nav-bar__viewport"
+		(scroll)="updateScrollControls()"
+		>
+		<div
+			#tabList
+			class="lg-tab-nav-bar__list"
+			role="tablist"
+			[attr.aria-label]="ariaLabel"
+			>
+			<ng-content />
+		</div>
+	</div>
+	@if (canScrollNext) {
+		<button
+			type="button"
+			class="lg-tab-nav-bar__scroll-control"
+			aria-label="Scroll tabs right"
+			(click)="scrollTabs('next')"
+			>
+			<lg-icon name="arrow-right" aria-hidden="true" />
+		</button>
+	}
+</div>
