@@ -1,27 +1,65 @@
-<div class="lg-tabs__list" role="tablist" [attr.aria-label]="label">
-  @for (tab of tabs; track tab; let index = $index) {
-    <button
-      class="lg-tabs__list-item-toggle"
-    [ngClass]="{
-      'lg-tabs__list-item-toggle--selected': selectedIndex === index
-    }"
-      role="tab"
-      [lgFocus]="isKeyboardEvent && selectedIndex === index"
-      [attr.tabIndex]="index !== selectedIndex ? '-1' : 0"
-      [attr.aria-selected]="index === selectedIndex"
-      [attr.aria-controls]="'tab-item-content-' + id + '-' + index"
-      [attr.keyboard-focus]="(isKeyboardEvent && selectedIndex === index) || null"
-      [id]="'tab-item-heading-' + id + '-' + index"
-      (click)="navigateToTab(index)"
-      (blur)="blur(index)"
-      (keyup)="keyboardNavigation($event)"
+<div class="lg-tabs__overflow">
+    @if (hasResponsiveNavigation || hasOverflow) {
+      <button
+        type="button"
+        class="lg-tabs__scroll-control"
+        [attr.aria-label]="isDesktop ? 'Scroll tabs left' : 'Select previous tab'"
+        [attr.aria-disabled]="isDesktop ? !canScrollPrevious : !canSelectPreviousTab"
+        (click)="isDesktop ? scrollTabs('previous') : selectAdjacentTab('previous')"
+        >
+        <lg-icon name="arrow-left" aria-hidden="true" />
+      </button>
+    }
+    <div
+      #tabViewport
+      class="lg-tabs__viewport"
+      [class.lg-tabs__viewport--windowed]="!isDesktop"
+      (scroll)="updateScrollControls()"
       >
-      <span class="lg-tabs__list-item-heading">
-        <ng-container *ngTemplateOutlet="tab.navItemTemplate" />
-      </span>
-    </button>
-  }
-</div>
+      <div
+        #tabList
+        class="lg-tabs__list"
+        [class.lg-tabs__list--windowed]="!isDesktop"
+        role="tablist"
+        [attr.aria-label]="label"
+        >
+        @for (tabEntry of visibleTabs; track tabEntry.tab) {
+          <button
+            type="button"
+            class="lg-tabs__list-item-toggle"
+            [ngClass]="{
+              'lg-tabs__list-item-toggle--selected': selectedIndex === tabEntry.index
+            }"
+            role="tab"
+            [lgFocus]="isKeyboardEvent && selectedIndex === tabEntry.index"
+            [attr.tabIndex]="tabEntry.index !== selectedIndex ? '-1' : 0"
+            [attr.aria-selected]="tabEntry.index === selectedIndex"
+            [attr.aria-controls]="'tab-item-content-' + id + '-' + tabEntry.index"
+            [attr.keyboard-focus]="(isKeyboardEvent && selectedIndex === tabEntry.index) || null"
+            [id]="'tab-item-heading-' + id + '-' + tabEntry.index"
+            (click)="navigateToTab(tabEntry.index)"
+            (blur)="blur(tabEntry.index)"
+            (keyup)="keyboardNavigation($event)"
+            >
+            <span class="lg-tabs__list-item-heading">
+              <ng-container *ngTemplateOutlet="tabEntry.tab.navItemTemplate" />
+            </span>
+          </button>
+        }
+      </div>
+    </div>
+    @if (hasResponsiveNavigation || hasOverflow) {
+      <button
+        type="button"
+        class="lg-tabs__scroll-control"
+        [attr.aria-label]="isDesktop ? 'Scroll tabs right' : 'Select next tab'"
+        [attr.aria-disabled]="isDesktop ? !canScrollNext : !canSelectNextTab"
+        (click)="isDesktop ? scrollTabs('next') : selectAdjacentTab('next')"
+        >
+        <lg-icon name="arrow-right" aria-hidden="true" />
+      </button>
+    }
+  </div>
 @for (tab of tabs; track tab; let index = $index) {
   <div
     class="lg-tabs__content"

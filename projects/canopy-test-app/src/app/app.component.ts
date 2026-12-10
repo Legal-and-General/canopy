@@ -294,6 +294,7 @@ export class AppComponent {
       label: 'Nav tab 3',
     },
   ];
+  overflowTabs = Array.from({ length: 7 }, (_, index) => `Tab ${index + 1}`);
   sideNav: Array<SideNavItem> = [
     {
       title: 'Personal details',

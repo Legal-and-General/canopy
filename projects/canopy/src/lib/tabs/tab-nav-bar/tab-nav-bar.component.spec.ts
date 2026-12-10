@@ -43,7 +43,9 @@ describe('LgTabNavBarComponent', () => {
   });
 
   it('should have the role `tablist`', () => {
-    expect(el.getAttribute('role')).toEqual('tablist');
+    expect(el.querySelector('.lg-tab-nav-bar__list')?.getAttribute('role')).toEqual(
+      'tablist',
+    );
   });
 
   it('should have the default class', () => {
@@ -51,7 +53,138 @@ describe('LgTabNavBarComponent', () => {
   });
 
   it('should set the aria-label attribute', () => {
-    expect(el.getAttribute('aria-label')).toEqual('Tabbed Navigation Label');
+    expect(el.querySelector('.lg-tab-nav-bar__list')?.getAttribute('aria-label')).toEqual(
+      'Tabbed Navigation Label',
+    );
+  });
+
+  describe('overflow controls', () => {
+    let viewport: HTMLElement;
+
+    const setScrollMetrics = (
+      clientWidth: number,
+      scrollWidth: number,
+      scrollLeft = 0,
+    ) => {
+      Object.defineProperties(viewport, {
+        clientWidth: { configurable: true, value: clientWidth },
+        scrollWidth: { configurable: true, value: scrollWidth },
+        scrollLeft: { configurable: true, writable: true, value: scrollLeft },
+      });
+    };
+
+    beforeEach(() => {
+      viewport = el.querySelector<HTMLElement>('.lg-tab-nav-bar__viewport');
+    });
+
+    const createRect = (left: number, right: number): DOMRect =>
+      ({ left, right }) as DOMRect;
+
+    it('disables the left control while the strip is at the start', () => {
+      setScrollMetrics(100, 240);
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+
+      expect(
+        el.querySelector('[aria-label="Scroll tabs left"]').getAttribute('aria-disabled'),
+      ).toBe('true');
+
+      expect(
+        el
+          .querySelector('[aria-label="Scroll tabs right"]')
+          .getAttribute('aria-disabled'),
+      ).toBe('false');
+    });
+
+    it('keeps the right control mounted but disabled at the end of the strip', () => {
+      setScrollMetrics(100, 240, 139);
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+
+      expect(
+        el.querySelector('[aria-label="Scroll tabs left"]').getAttribute('aria-disabled'),
+      ).toBe('false');
+
+      expect(
+        el
+          .querySelector('[aria-label="Scroll tabs right"]')
+          .getAttribute('aria-disabled'),
+      ).toBe('true');
+    });
+
+    it('does not render the controls when the strip does not overflow', () => {
+      setScrollMetrics(100, 100);
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+
+      expect(el.querySelector('[aria-label="Scroll tabs left"]')).toBeNull();
+      expect(el.querySelector('[aria-label="Scroll tabs right"]')).toBeNull();
+    });
+
+    it('ignores activation of a disabled control', () => {
+      setScrollMetrics(100, 240);
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+
+      el.querySelector<HTMLButtonElement>('[aria-label="Scroll tabs left"]').click();
+      fixture.detectChanges();
+
+      expect(viewport.scrollLeft).toBe(0);
+      expect(el.querySelector('[aria-label="Scroll tabs left"]')).not.toBeNull();
+    });
+
+    it('keeps partially visible links visible during overflow', () => {
+      setScrollMetrics(100, 240);
+      const tabLink = el.querySelector<HTMLElement>('.lg-tab-nav-bar-link');
+
+      component.updateScrollControls();
+      fixture.detectChanges();
+
+      expect(el.querySelector('[aria-label="Scroll tabs right"]')).not.toBeNull();
+
+      expect(tabLink.classList.contains('lg-tab-nav-bar-link--partially-hidden')).toBe(
+        false,
+      );
+    });
+
+    it('scrolls without changing the selected tab', () => {
+      setScrollMetrics(100, 240);
+
+      vi.spyOn(viewport, 'getBoundingClientRect').mockReturnValue(createRect(0, 100));
+
+      const tabLink = el.querySelector<HTMLElement>('.lg-tab-nav-bar-link');
+
+      vi.spyOn(tabLink, 'getBoundingClientRect').mockReturnValue(createRect(80, 140));
+
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+      const selectedIndex = component.selectedIndex;
+
+      el.querySelector<HTMLButtonElement>('[aria-label="Scroll tabs right"]').click();
+      fixture.detectChanges();
+
+      expect(viewport.scrollLeft).toBe(40);
+      expect(component.selectedIndex).toBe(selectedIndex);
+      expect(component.tabs[0].isActive).toBe(true);
+    });
+
+    it('does not select a tab when a scroll control receives an arrow key', () => {
+      setScrollMetrics(100, 240);
+      viewport.dispatchEvent(new Event('scroll'));
+      fixture.detectChanges();
+      const control = el.querySelector<HTMLButtonElement>(
+        '[aria-label="Scroll tabs right"]',
+      );
+
+      control.dispatchEvent(
+        new KeyboardEvent('keyup', {
+          bubbles: true,
+          key: keyName.KEY_RIGHT,
+        }),
+      );
+
+      expect(component.selectedIndex).toBe(0);
+    });
   });
 
   describe('tabs', () => {
