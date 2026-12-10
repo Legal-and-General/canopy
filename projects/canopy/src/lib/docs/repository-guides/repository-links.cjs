@@ -25,6 +25,8 @@ const SKILL_ANCHOR_ROUTES = {
   'installing-migration-skills': SKILL_GUIDE_ROUTES.migration,
   'best-practice-skills': SKILL_GUIDE_ROUTES.bestPractice,
   'installing-best-practice-skills': SKILL_GUIDE_ROUTES.bestPractice,
+  'setting-up-skills-in-your-project': SKILL_GUIDE_ROUTES.bestPractice,
+  'maintaining-the-orchestration-skill': SKILL_GUIDE_ROUTES.bestPractice,
   'generating-best-practice-skills': SKILL_GUIDE_ROUTES.bestPractice,
   'available-best-practice-skills': SKILL_GUIDE_ROUTES.bestPractice,
 };
