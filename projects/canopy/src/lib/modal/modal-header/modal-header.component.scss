@@ -1,14 +1,10 @@
 @use '../../../styles/mixins';
 
 .lg-modal-header {
-  border-bottom: var(--border-width) solid var(--colour-greyscale-200);
+  border-bottom: var(--modal-border-width) solid var(--modal-border-colour);
   display: flex;
   justify-content: space-between;
-  padding: var(--space-4);
-
-  @include mixins.lg-breakpoint(md) {
-    padding: var(--space-5);
-  }
+  padding: var(--modal-padding-y) var(--modal-padding-x);
 
   h1,
   h2,
@@ -17,26 +13,35 @@
   h5,
   h6 {
     margin-bottom: 0;
-    @include mixins.lg-font-size(2, 'medium');
+    @include mixins.lg-font-size(2, '700');
+
+    letter-spacing: var(--letter-spacing-normal-productive);
+    color: var(--modal-colour);
   }
 
   &__close {
     background-color: transparent;
     border: 0;
     display: flex;
-    padding: 0 0 0 var(--space-3);
-    @include mixins.lg-font-size(3);
+    margin: 0 0 0 var(--modal-gap);
+    padding: 0;
+    color: var(--text-default-primary-colour);
+
+    > .lg-icon {
+      height: var(--content-icon-size-md);
+      width: var(--content-icon-size-md);
+    }
 
     &:hover {
       cursor: pointer;
     }
 
     &:focus-visible {
-      outline: 0;
-
-      > .lg-icon {
-        @include mixins.lg-focus-outline();
-      }
+      border-radius: var(--link-primary-focus-border-radius);
+      color: var(--link-primary-focus-colour);
+      outline: var(--link-primary-focus-border-width) solid
+        var(--link-primary-focus-colour);
+      outline-offset: 0;
     }
   }
 }

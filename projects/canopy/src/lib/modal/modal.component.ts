@@ -4,6 +4,7 @@ import {
   ChangeDetectorRef,
   Component,
   ContentChild,
+  ContentChildren,
   EventEmitter,
   forwardRef,
   HostListener,
@@ -11,6 +12,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  QueryList,
   inject,
 } from '@angular/core';
 import { Subscription } from 'rxjs';
@@ -23,6 +25,7 @@ import { LgCardContentComponent } from '../card';
 import { LgFocusDirective } from '../focus';
 import { LgPaddingDirective } from '../spacing';
 import { LgCardComponent } from '../card';
+import { LgButtonComponent } from '../button';
 
 import { LgModalBodyComponent } from './modal-body/modal-body.component';
 import { LgModalHeaderComponent } from './modal-header/modal-header.component';
@@ -62,6 +65,8 @@ export class LgModalComponent implements OnInit, AfterContentInit, OnDestroy {
   modalHeaderComponent: LgModalHeaderComponent;
   @ContentChild(forwardRef(() => LgModalBodyComponent))
   modalBodyComponent: LgModalBodyComponent;
+  @ContentChildren(LgButtonComponent, { descendants: true })
+  modalButtons: QueryList<LgButtonComponent>;
 
   @HostListener('keydown', [ '$event' ]) onKeydown(event: KeyboardEvent): void {
     if (event.key === keyName.KEY_ESCAPE && this.isOpen) {
@@ -107,6 +112,18 @@ export class LgModalComponent implements OnInit, AfterContentInit, OnDestroy {
   }
 
   ngAfterContentInit(): void {
+    if (!this.modalHeaderComponent) {
+      throw new Error('lg-modal requires an lg-modal-header.');
+    }
+
+    if (!this.modalBodyComponent) {
+      throw new Error('lg-modal requires an lg-modal-body.');
+    }
+
+    if (!this.modalButtons.some(button => button.priority === 'primary')) {
+      throw new Error('lg-modal requires at least one primary button.');
+    }
+
     this.modalHeaderComponent.id = `lg-modal-header-${this.id}`;
     this.modalHeaderComponent.modalId = this.id;
     this.modalBodyComponent.id = `lg-modal-body-${this.id}`;

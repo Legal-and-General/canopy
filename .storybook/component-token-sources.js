@@ -120,6 +120,11 @@ const tokenSources = [
     categories: ['Notice'],
   },
   {
+    label: 'Modal',
+    titlePrefix: 'Components/Modal',
+    categories: ['Modal', 'Modal Overlay'],
+  },
+  {
     label: 'Text Input',
     titlePrefix: 'Patterns/Date input',
     categories: ['Text Input'],
