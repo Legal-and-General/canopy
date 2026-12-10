@@ -64,6 +64,20 @@ describe('LgProgressJourneyComponent', () => {
       By.css('.lg-progress-journey__percentage'),
     );
 
-    expect(stepsElement.nativeElement.textContent).toContain('75%');
+    expect(stepsElement.nativeElement.textContent).toContain('75% Complete');
+  });
+
+  it('should display a custom percentage suffix', () => {
+    component.max = 4;
+    component.value = 3;
+    component.displayAs = 'percentage';
+    component.percentageSuffix = 'Finished';
+    fixture.detectChanges();
+
+    const percentageElement = fixture.debugElement.query(
+      By.css('.lg-progress-journey__percentage'),
+    );
+
+    expect(percentageElement.nativeElement.textContent).toContain('75% Finished');
   });
 });
