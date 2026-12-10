@@ -62,6 +62,7 @@
     &:has(textarea.lg-input) {
       height: auto;
       max-height: none;
+      max-width: 100%;
       align-items: stretch;
     }
 
@@ -136,6 +137,8 @@
 
   &:is(textarea) {
     max-height: none;
+    min-width: 0;
+    flex-shrink: 1;
     resize: both;
   }
 

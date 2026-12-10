@@ -91,6 +91,8 @@
   .lg-toggle--error .lg-toggle__input:focus-visible + & {
     border: var(--checkbox-error-control-focus-border-width) solid
       var(--checkbox-error-control-border-colour);
+
+    @include mixins.lg-focus-outline;
   }
 
   .lg-toggle__input:checked + & {
