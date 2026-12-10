@@ -65,7 +65,7 @@ Once the PR is merged into the maintenance branch:
 - The `Push to master` workflow automatically builds the library and runs semantic-release
 - If the commits warrant a release within the branch's allowed range, semantic-release creates a GitHub release and publishes to GitHub Packages via npm
 - A `fix:` commit can create a patch release (e.g., `1.5.1`)
-- **Note:** Storybook documentation will NOT be deployed for maintenance branches
+- **Note:** The documentation site will NOT be deployed for maintenance branches
 
 ## What Happens Automatically
 
@@ -80,7 +80,7 @@ Tests run in the pull request workflow, not through semantic-release. Check that
 the pull request checks have passed before merging.
 
 ❌ **Does NOT run:**
-- Storybook build
+- Documentation build
 - GitHub Pages deployment
 - Percy visual testing
 

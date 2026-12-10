@@ -29,7 +29,7 @@ Banner message is intended for parent-level placement at the top of the page, ed
 
 ### Optional link below content
 
-You can add an optional link below the main banner content, for example to provide a call to action or further information. This is controlled via the `showLink` and `linkText` args in Storybook, and can be implemented in your app by projecting an anchor element after the main content:
+You can add an optional link below the main banner content, for example to provide a call to action or further information. Implement it by projecting an anchor element after the main content. In the example below, `showLink` and `linkText` are properties of the host component, not banner inputs:
 
 ```html
 <lg-banner status="generic">

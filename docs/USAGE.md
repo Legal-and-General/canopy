@@ -66,7 +66,7 @@ export class ExampleComponent {}
 ```
 
 Standalone Canopy components can also be added to an NgModule's `imports` array.
-Refer to the component guides in [Storybook](https://legal-and-general.github.io/canopy/)
+Refer to the component guides in the [Canopy documentation](https://legal-and-general.github.io/canopy/)
 for the imports and usage of each component.
 
 ## Import the global css
@@ -146,7 +146,7 @@ Canopy consists of two fonts; Nunito Sans and ABC Otto. Both fonts are included 
 
 ## Using the components
 
-Each component is documented in [Storybook](https://legal-and-general.github.io/canopy/).
+Each component is documented in the [Canopy documentation](https://legal-and-general.github.io/canopy/).
 Its guide describes the design and usage, and the examples show the component in use.
 
 ## Updating Versions

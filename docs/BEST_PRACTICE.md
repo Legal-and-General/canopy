@@ -4,7 +4,7 @@
 
 - In most cases it should not be extended or modified within applications.
 
-- There should be a 1 to 1 mapping between the design and development implementation. You can request access to the Figma libraries from the [Storybook welcome page](https://legal-and-general.github.io/canopy/).
+- There should be a 1 to 1 mapping between the design and development implementation. You can request access to the Figma libraries from the [Canopy documentation welcome page](https://legal-and-general.github.io/canopy/).
 
 With those strict rules in mind, Canopy can provide us with a powerful set of tools to quickly build high quality applications which are visually and behaviorally aligned.
 
@@ -20,7 +20,7 @@ Discuss the pattern with the designers, check that the pattern is intended to be
 
 ### There is a disconnect between the design and the implementation
 
-There may be some scenarios where what has been built does not accurately match the intentions from the design team. If this is the case feel free to raise a Github issue and the team will support you. Before you do please first have a scan through all of the components and directives in storybook.
+There may be some scenarios where what has been built does not accurately match the intentions from the design team. If this is the case feel free to raise a Github issue and the team will support you. Before you do please first have a scan through all of the components and directives in the Canopy documentation.
 
 ### The pattern is not meant for the design system
 

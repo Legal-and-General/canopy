@@ -116,7 +116,7 @@ foundation token only if neither is available. For example, a component may use
 `border-radius: var(--<example>-border-radius)` instead of a fixed value such
 as `border-radius: 0.25rem`. Here `<example>` is a placeholder: use an actual
 token name from the design system. The token can be updated centrally when
-the design changes. See **Foundations / Design tokens** in Storybook.
+the design changes. See **Foundations / Design tokens** in the Canopy documentation.
 
 **SCSS mixins** are reusable groups of styles. For example, a hypothetical
 `example-focus-outline` mixin could provide a common focus treatment that
