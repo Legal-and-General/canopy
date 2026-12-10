@@ -10,6 +10,7 @@ import {
 } from 'ng-mocks';
 import { of } from 'rxjs';
 
+import { LgButtonComponent, LgButtonGroupComponent } from '../button';
 import { LgCardComponent } from '../card';
 import { LgFocusDirective } from '../focus';
 import { keyName } from '../utils/keyboard-keys';
@@ -17,6 +18,7 @@ import { keyName } from '../utils/keyboard-keys';
 import {
   LgModalBodyComponent,
   LgModalComponent,
+  LgModalFooterComponent,
   LgModalHeaderComponent,
   LgModalService,
 } from './';
@@ -39,7 +41,10 @@ describe('LgModalComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [
+        LgButtonComponent,
+        LgButtonGroupComponent,
         LgModalComponent,
+        LgModalFooterComponent,
         MockComponents(LgCardComponent, LgModalHeaderComponent, LgModalBodyComponent),
         MockDirective(LgFocusDirective),
       ],
@@ -52,6 +57,12 @@ describe('LgModalComponent', () => {
       <lg-modal [id]="id">
         <lg-modal-header></lg-modal-header>
         <lg-modal-body></lg-modal-body>
+        <lg-modal-footer>
+          <lg-button-group>
+            <button lg-button priority="primary">Continue</button>
+            <button lg-button priority="secondary">Cancel</button>
+          </lg-button-group>
+        </lg-modal-footer>
       </lg-modal>
     `);
 
@@ -183,6 +194,45 @@ describe('LgModalComponent', () => {
 
       expect(modalServiceMock.close).not.toHaveBeenCalled();
       expect(component.closedOverlayClick.emit).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('required content', () => {
+    it('should throw when there is no header', () => {
+      expect(() =>
+        MockRender('<lg-modal id="a"><lg-modal-body></lg-modal-body></lg-modal>'),
+      ).toThrowError('lg-modal requires an lg-modal-header.');
+    });
+
+    it('should throw when there is no body', () => {
+      expect(() =>
+        MockRender('<lg-modal id="b"><lg-modal-header></lg-modal-header></lg-modal>'),
+      ).toThrowError('lg-modal requires an lg-modal-body.');
+    });
+
+    it('should throw when there is no primary button', () => {
+      expect(() =>
+        MockRender(`
+          <lg-modal id="c">
+            <lg-modal-header></lg-modal-header>
+            <lg-modal-body></lg-modal-body>
+          </lg-modal>
+        `),
+      ).toThrowError('lg-modal requires at least one primary button.');
+    });
+
+    it('should throw when the only button is secondary', () => {
+      expect(() =>
+        MockRender(`
+          <lg-modal id="d">
+            <lg-modal-header></lg-modal-header>
+            <lg-modal-body></lg-modal-body>
+            <lg-modal-footer>
+              <button lg-button priority="secondary">Cancel</button>
+            </lg-modal-footer>
+          </lg-modal>
+        `),
+      ).toThrowError('lg-modal requires at least one primary button.');
     });
   });
 

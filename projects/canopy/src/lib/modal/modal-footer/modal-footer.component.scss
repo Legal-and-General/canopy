@@ -1,11 +1,7 @@
 @use '../../../styles/mixins';
 
 .lg-modal-footer {
-  border-top: var(--border-width) solid var(--colour-greyscale-200);
+  border-top: var(--modal-border-width) solid var(--modal-border-colour);
   display: block;
-  padding: var(--space-4);
-
-  @include mixins.lg-breakpoint(md) {
-    padding: var(--space-5);
-  }
+  padding: var(--modal-padding-y) var(--modal-padding-x);
 }
