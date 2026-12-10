@@ -2,8 +2,8 @@
 
 An Angular implementation of the Legal & General design system.
 
-See [Canopy documentation](https://legal-and-general.github.io/canopy/) for design
-guidance, components and developer documentation. The
+Explore the [Canopy documentation](https://legal-and-general.github.io/canopy/)
+for design guidance, component details and developer resources. The
 [usage guide](https://legal-and-general.github.io/canopy/?path=/docs/development-using-canopy-installation-and-usage--docs)
 explains how to install and use the library.
 

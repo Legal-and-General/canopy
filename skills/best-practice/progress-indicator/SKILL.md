@@ -83,8 +83,8 @@ supply the journey title as projected content.
 
 ## Colour Modes and Themes
 
-Use the documented pattern to apply colour mode and theme to a containing content
-area, with the indicator inside `lg-content-area-content`:
+To apply a colour mode and theme to the containing content area, set them on
+`lg-content-area` as shown. Place the indicator inside `lg-content-area-content`:
 
 ```html
 <lg-content-area [lgColour]="colourMode" [lgColourTheme]="colourTheme">
