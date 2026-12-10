@@ -135,7 +135,7 @@ choosing tokens and testing styles.
 
 - Use semantic HTML, accessible names and keyboard interactions. Check focus,
   disabled and error states where relevant.
-- Add Jest tests for the public API, defaults, interactions and relevant
+- Add Vitest tests for the public API, defaults, interactions and relevant
   accessibility behaviour. Use `ng-mocks` for dependencies where appropriate.
 - Run `npm run build`, `npm test` and `npm run lint`. See
   [Contributing](./CONTRIBUTING.md#running-unit-tests) for more test guidance.

@@ -31,7 +31,7 @@ describe('welcome documentation links', () => {
       providers: [
         {
           provide: LgIconRegistry,
-          useValue: { get: jest.fn().mockResolvedValue('<svg></svg>') },
+          useValue: { get: vi.fn().mockResolvedValue('<svg></svg>') },
         },
       ],
     }).compileComponents();

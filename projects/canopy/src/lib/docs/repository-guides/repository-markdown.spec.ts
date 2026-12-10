@@ -1,12 +1,12 @@
-import { AnchorMdx } from '@storybook/addon-docs/blocks';
-
 import { RepositoryLink, RepositoryMarkdown } from './repository-markdown.js';
 
-jest.mock('@storybook/addon-docs/blocks', () => ({
-  AnchorMdx: jest.fn(),
-  CodeOrSourceMdx: jest.fn(),
+const { anchorMdx } = vi.hoisted(() => ({ anchorMdx: vi.fn() }));
+
+vi.mock('@storybook/addon-docs/blocks', () => ({
+  AnchorMdx: anchorMdx,
+  CodeOrSourceMdx: vi.fn(),
   HeadersMdx: { h1: 'h1', h2: 'h2', h3: 'h3', h4: 'h4', h5: 'h5', h6: 'h6' },
-  Markdown: jest.fn(),
+  Markdown: vi.fn(),
 }));
 
 describe('repository Markdown links', () => {
@@ -65,7 +65,7 @@ describe('repository Markdown links', () => {
       children: 'Example',
     });
 
-    expect(link.type).toBe(AnchorMdx);
+    expect(link.type).toBe(anchorMdx);
     expect(link.props.href).toBe('https://example.com');
   });
 
@@ -76,7 +76,7 @@ describe('repository Markdown links', () => {
       children: 'Section',
     });
 
-    expect(link.type).toBe(AnchorMdx);
+    expect(link.type).toBe(anchorMdx);
     expect(link.props.href).toBe('#section');
   });
 

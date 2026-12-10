@@ -292,7 +292,7 @@ change when the component is modernised.
 | `canopy-modal` | `LgModalComponent`, `LgModalService`, `lgModalTrigger`, overlay closing | — |
 | **Data Display** | | |
 | `canopy-data-point` | `LgDataPointComponent`, label/value/list, heading level | — |
-| `canopy-accordion` | `LgAccordionComponent`, multi, lazy content, outputs | Pending brand modernisation |
+| `canopy-accordion` | `LgAccordionComponent`, multi, lazy content, outputs | — |
 | `canopy-details` | `LgDetailsComponent`, status, role="alert" variants, outputs | — |
 | `canopy-table` | `lg-table` directives, variants, expandable rows, accessibility | — |
 | `canopy-list` | `LgListWithIconsComponent`, icon colour, expressive styling | — |

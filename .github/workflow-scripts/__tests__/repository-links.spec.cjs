@@ -242,6 +242,18 @@ describe('repository documentation links', () => {
       'Installing best practice skills',
     ],
     [
+      'setting-up-skills-in-your-project',
+      SKILL_GUIDE_ROUTES.bestPractice,
+      'bestPractice',
+      'Setting up skills in your project',
+    ],
+    [
+      'maintaining-the-orchestration-skill',
+      SKILL_GUIDE_ROUTES.bestPractice,
+      'bestPractice',
+      'Maintaining the orchestration skill',
+    ],
+    [
       'generating-best-practice-skills',
       SKILL_GUIDE_ROUTES.bestPractice,
       'bestPractice',
@@ -304,10 +316,13 @@ describe('repository documentation links', () => {
       const bestPractice = extractSkillSection(catalogue, 'bestPractice');
 
       expect(migration).toMatch(/^## Migration Skills/);
-      expect(migration).toContain('--skill canopy-v43-migration');
+      expect(migration).toContain('--skill canopy-v47-migration');
       expect(migration).toContain('npx skills remove Legal-and-General/canopy');
       expect(migration).not.toContain('## Best Practice Skills');
       expect(migration).not.toContain('--skill canopy-button');
+      expect(migration).not.toContain('### Setting up skills in your project');
+      expect(bestPractice).toContain('### Setting up skills in your project');
+      expect(bestPractice).toContain('### Maintaining the orchestration skill');
       expect(bestPractice).toMatch(/^## Best Practice Skills/);
       expect(bestPractice).toContain('--skill canopy-button');
       expect(bestPractice).toContain('Always pin the install');
