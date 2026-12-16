@@ -1,60 +1,119 @@
 @use '../../../styles/mixins';
 
 /* stylelint-disable nesting-selector-no-missing-scoping-root */
-@mixin lg-tab-item() {
+@mixin lg-tab-item($grid-hover-indicator: false) {
+  @if $grid-hover-indicator {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    & > .lg-tabs__list-item-heading {
+      grid-row: 1;
+      grid-column: 1 / span 3;
+    }
+  }
+
   position: relative;
-  padding: 0 var(--space-2);
-  height: var(--tabs-list-item-line-height);
+  padding: var(--tab-common-padding-x) 0;
   margin-top: 0;
-  margin-right: var(--space-4);
-  margin-left: calc(-1 * var(--space-2));
   background: transparent;
   border: 0;
   white-space: nowrap;
-  color: var(--tabs-list-item-color);
+  color: var(--tab-rest-colour);
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: calc(100% + var(--space-4));
 
-  @include mixins.lg-breakpoint('lg') {
-    margin-right: var(--space-6);
-    height: var(--tabs-list-item-lg-line-height);
-  }
-
   &--active {
-    color: var(--tabs-list-item-color);
+    color: var(--tab-rest-colour);
   }
 
   &::after {
     content: '';
-    position: absolute;
     bottom: 0;
-    width: calc(100% - var(--space-2) - var(--space-2));
-    left: var(--space-2);
+    height: var(--tab-common-indicator-size);
+    border-radius: var(--tab-common-indicator-border-radius);
+    background-color: var(--tab-rest-indicator-colour);
+    transform-origin: center;
+
+    @if $grid-hover-indicator {
+      align-self: end;
+      grid-row: 1 / span 1;
+      grid-column: 1 / span 3;
+      justify-self: stretch;
+    } @else {
+      position: absolute;
+      width: 100%;
+      left: 0;
+    }
   }
 
   &--selected {
-    color: var(--tabs-active-color);
-    font-weight: var(--tabs-active-font-weight);
+    color: var(--tab-active-colour);
+    font-weight: var(--font-weight-700);
+    letter-spacing: var(--letter-spacing-condensed-productive) !important;
 
     &::after {
-      background-color: var(--tabs-active-border-color);
-      height: var(--tabs-active-border-width);
+      background-color: var(--tab-active-indicator-colour);
+
+      @if $grid-hover-indicator {
+        grid-column: 1 / span 3;
+        animation: tab-indicator-expand 180ms ease-out;
+      } @else {
+        width: 100%;
+        left: 0;
+        animation: tab-indicator-expand 180ms ease-out;
+      }
     }
   }
 
   &:focus-visible {
-    @include mixins.lg-focus-outline();
+    outline: var(--tab-focus-focus-border-width) solid
+      var(--tab-focus-focus-border-colour);
+    outline-offset: 0;
+    border-radius: var(--tab-focus-focus-border-radius);
   }
 
   &:hover {
     cursor: pointer;
-    color: var(--tabs-hover-color);
+    color: var(--tab-hover-colour);
 
     &::after {
-      background-color: var(--tabs-hover-color);
-      height: var(--tabs-hover-border-width);
+      background-color: var(--tab-hover-indicator-colour);
+
+      @if $grid-hover-indicator {
+        grid-column: 2 / span 1;
+      } @else {
+        width: 33.333%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
     }
+  }
+
+  &--selected:hover {
+    color: var(--tab-active-colour);
+
+    &::after {
+      background-color: var(--tab-active-indicator-colour);
+
+      @if $grid-hover-indicator {
+        grid-column: 1 / span 3;
+      } @else {
+        width: 100%;
+        left: 0;
+        transform: none;
+      }
+    }
+  }
+}
+
+@keyframes tab-indicator-expand {
+  from {
+    transform: scaleX(0.3333);
+  }
+
+  to {
+    transform: scaleX(1);
   }
 }
 /* stylelint-enable nesting-selector-no-missing-scoping-root */

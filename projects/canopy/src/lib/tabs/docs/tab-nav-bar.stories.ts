@@ -1,5 +1,8 @@
 import { moduleMetadata } from '@storybook/angular';
 
+import { LgCardComponent, LgCardContentComponent } from '../../card';
+import { LgColourDirective } from '../../colour';
+import type { Colour, ColourTheme } from '../../colour/colour.interface';
 import { LgTabsComponent } from '../tabs.component';
 import { LgTabNavBarComponent } from '../tab-nav-bar/tab-nav-bar.component';
 import { LgTabNavBarLinkDirective } from '../tab-nav-bar/tab-nav-bar-link.directive';
@@ -7,11 +10,18 @@ import { LgTabNavContentComponent } from '../tab-nav-content/tab-nav-content.com
 
 export default {
   title: 'Components/Tabs/Examples',
-  tags: [ 'pending' ],
+  tags: [ 'updated' ],
   component: LgTabsComponent,
   decorators: [
     moduleMetadata({
-      imports: [ LgTabNavBarComponent, LgTabNavBarLinkDirective, LgTabNavContentComponent ],
+      imports: [
+        LgCardComponent,
+        LgCardContentComponent,
+        LgColourDirective,
+        LgTabNavBarComponent,
+        LgTabNavBarLinkDirective,
+        LgTabNavContentComponent,
+      ],
     }),
   ],
   argTypes: {
@@ -128,5 +138,42 @@ export const TabNavBar = {
         code: getTemplate(),
       },
     },
+  },
+};
+
+export const TabNavBarInCard = {
+  name: 'Tabbed navigation in a card',
+  render: (args: LgTabsComponent & { mode: Colour; theme: ColourTheme }) => ({
+    props: args,
+    template: `<lg-card [lgColour]="mode" [lgColourTheme]="theme"><lg-card-content>${getTemplate(true)}</lg-card-content></lg-card>`,
+  }),
+  args: {
+    tabs: [
+      'Tab 1 long title',
+      'Tab 2 long title',
+      'Tab 3 long title',
+      'Tab 4 long title',
+    ],
+    selectedTabNavIndex: 1,
+    mode: 'blue',
+    theme: 'neutral-inverse',
+  },
+  argTypes: {
+    mode: {
+      options: [ 'blue', 'green', 'red', 'yellow' ],
+      control: { type: 'select' },
+      description: 'The colour mode applied to the card.',
+    },
+    theme: {
+      options: [ 'neutral', 'neutral-inverse', 'subtle', 'bold' ],
+      control: { type: 'select' },
+      description: 'The theme applied to the card colour mode.',
+    },
+  },
+  globals: {
+    backgrounds: { value: 'off-white' },
+  },
+  parameters: {
+    backgrounds: { disable: true },
   },
 };
