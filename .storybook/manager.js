@@ -71,6 +71,10 @@ addons.setConfig({
     },
     ...defaultConfig,
   ],
+  layoutCustomisations: {
+    showSidebar: ({ storyId, viewMode }, defaultValue) =>
+      storyId === 'welcome--welcome-story' && viewMode === 'docs' ? false : defaultValue,
+  },
   theme: canopyTheme
 })
 

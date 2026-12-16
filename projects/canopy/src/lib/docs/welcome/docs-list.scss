@@ -5,23 +5,33 @@
 }
 
 .docs-list {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  row-gap: var(--space-6);
-  column-gap: var(--space-6);
-}
+  display: inline-grid;
+  align-self: stretch;
+  row-gap: 2rem;
+  column-gap: 2rem;
+  grid-template-rows: repeat(3, fit-content(100%));
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
 
-.docs-list-item {
-  position: relative;
-  list-style-type: none;
-
-  @include mixins.lg-breakpoint('md') {
-    flex-basis: 46%;
+  > lg-card {
+    margin-bottom: 0;
   }
 
-  @include mixins.lg-breakpoint('lg') {
-    flex-basis: 31%;
+  @include mixins.lg-breakpoint('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+
+  > lg-card {
+    margin-bottom: 0;
+  }
+
+  @include mixins.lg-breakpoint('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

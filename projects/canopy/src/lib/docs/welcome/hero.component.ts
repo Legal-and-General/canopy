@@ -1,85 +1,229 @@
 import { Component } from '@angular/core';
 
 import { LgIconComponent } from '../../icon';
-import { LgMarginDirective } from '../../spacing';
-import { LgAlertComponent } from '../../alert';
+import { LgCardComponent } from '../../card/card.component';
+import { LgCardHeaderComponent } from '../../card/card-header/card-header.component';
+import { LgCardHeroImageComponent } from '../../card/card-hero-img/card-hero-img.component';
+import { LgCardTitleComponent } from '../../card/card-title/card-title.component';
+import { LgColourDirective } from '../../colour';
+import { LgOrientationDirective } from '../../orientation';
+import { LgPictogramComponent } from '../../pictogram';
+import { LgCardContentComponent, LgCardFooterComponent } from '../../card';
+import {
+  LgLinkMenuComponent,
+  LgLinkMenuItemComponent,
+  LgLinkMenuItemTextComponent,
+} from '../../link-menu';
 
 @Component({
   selector: 'lg-docs-welcome-hero',
-  imports: [ LgMarginDirective, LgIconComponent, LgAlertComponent ],
+  imports: [
+    LgIconComponent,
+    LgCardComponent,
+    LgCardHeaderComponent,
+    LgCardHeroImageComponent,
+    LgCardTitleComponent,
+    LgCardContentComponent,
+    LgCardFooterComponent,
+    LgLinkMenuComponent,
+    LgLinkMenuItemComponent,
+    LgLinkMenuItemTextComponent,
+    LgColourDirective,
+    LgOrientationDirective,
+    LgPictogramComponent,
+  ],
   template: `
-    <h1 class="lg-font--expressive lg-font-size-7--700" lgMarginBottom="4">
-      <span class="welcome-heading no-wrap">Welcome to Canopy,</span>
-      <br />
-      The digital design system
-      <br />
-      from <span class="no-wrap">Legal & General.</span>
-    </h1>
+    <div class="welcome-intro">
+      <div class="welcome-logo-container">
+        <img class="welcome-logo" src="docs/welcome/logo.png" alt="Canopy logo" />
+      </div>
+      <h1 class="lg-font--expressive lg-font-size-6--500 welcome-heading">
+        Welcome to Canopy,<br />L&G's digital design system.
+      </h1>
+    </div>
 
-    <a href="https://www.nngroup.com/articles/design-systems-101/" target="_blank">
-      What's a design system?
-      <span class="lg-visually-hidden"> opens in a new tab</span>
-      <lg-icon name="link-external" />
-    </a>
+    <div class="welcome-promo-cards">
+      <lg-card class="welcome-promo-card--brand" variant="promo">
+        <lg-card-hero-img>
+          <lg-pictogram name="telescope" size="md" [hasFill]="false"></lg-pictogram>
+        </lg-card-hero-img>
+        <lg-card-header>
+          <lg-card-title [headingLevel]="2">Brand modernisation</lg-card-title>
+        </lg-card-header>
+        <lg-card-content>
+          <p>You're viewing the latest version of Canopy.</p>
+          <p>
+            Look for the <strong>Updated</strong> and the <strong>Pending</strong> labels
+            to see what's changed and what's coming next.
+          </p>
+        </lg-card-content>
+        <lg-card-footer>
+          <lg-link-menu>
+            <a
+              href="https://github.com/Legal-and-General/canopy/releases"
+              target="_blank"
+            >
+              <lg-link-menu-item>
+                <lg-link-menu-item-text>View latest releases</lg-link-menu-item-text>
+              </lg-link-menu-item>
+            </a>
+            <a
+              href="https://legal-and-general.github.io/canopy/lg-sb-legacy"
+              target="_blank"
+            >
+              <lg-link-menu-item>
+                <lg-link-menu-item-text>View legacy Canopy</lg-link-menu-item-text>
+              </lg-link-menu-item>
+            </a>
+          </lg-link-menu>
+        </lg-card-footer>
+      </lg-card>
 
-    <lg-alert status="info" lgMarginTop="7">
-      <p>
-        <strong
-          >Good news! You're viewing the latest version of L&G's digital design language
-          system Canopy as we roll out brand modernisation throughout 2025-2026.</strong
-        >
-      </p>
-      <p>
-        It's easy to see what's been updated already. If the menu says 'Pending' then we
-        haven't got to it yet - but we're working on it. If there's no tag, it's already
-        been brand modernised and is ready to use.
-      </p>
-      <p>
-        Every updated foundation, component or pattern has a link on the 'Guide' page to
-        the Canopy version it's available from.
-        <a
-          href="https://github.com/Legal-and-General/canopy/releases?q=&expanded=true"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Find out more about our releases.</a
-        >
-      </p>
-      <p>
-        <strong>Need help or want to be kept in the loop?</strong> Please
-        <a
-          href="mailto:CanopyDesignSystem@landg.com?subject=Tell me about Canopy updates (SB)"
-          >email us</a
-        >
-        and let us know which application or project you are using Canopy for and we'll
-        get in touch.
-      </p>
-      <p>
-        <strong>Need to see the legacy version of Canopy? </strong>
-        <a
-          href="https://legal-and-general.github.io/canopy/lg-sb-legacy/?path=/docs/welcome--docs"
-          target="_blank"
-          >Find the legacy version here</a
-        >, but we won't be supporting this version from Q2 2026. If you need help to
-        upgrade to the latest version and benefit from all the brand updates please
-        <a
-          href="mailto:CanopyDesignSystem@landg.com?subject=Tell me about Canopy updates (SB)"
-          >get in touch</a
-        >.
-      </p>
-    </lg-alert>
+      <lg-card
+        class="welcome-promo-card--stay-in-loop"
+        variant="promo"
+        [lgOrientation]="{ sm: 'vertical', lg: 'horizontal' }"
+      >
+        <lg-card-hero-img>
+          <lg-pictogram name="announcement" size="md" [hasFill]="false"></lg-pictogram>
+        </lg-card-hero-img>
+        <lg-card-header>
+          <lg-card-title [headingLevel]="2">Stay in the loop</lg-card-title>
+        </lg-card-header>
+        <lg-card-content>
+          <p>
+            Let us know where you're using Canopy. We can keep you updated on changes and
+            help you move to the latest version.
+          </p>
+        </lg-card-content>
+        <lg-card-footer>
+          <a
+            href="mailto:CanopyDesignSystem@landg.com?subject=Tell us about your project (SB)"
+          >
+            <lg-icon name="email" /> Tell us about your project
+          </a>
+        </lg-card-footer>
+      </lg-card>
+
+      <lg-card
+        class="welcome-promo-card--first-time"
+        variant="promo"
+        lgColour="blue"
+        lgColourTheme="bold"
+      >
+        <lg-card-hero-img>
+          <lg-pictogram name="feature" size="md" [hasFill]="false"></lg-pictogram>
+        </lg-card-hero-img>
+        <lg-card-header>
+          <lg-card-title [headingLevel]="2">First time using Canopy?</lg-card-title>
+        </lg-card-header>
+        <lg-card-content>
+          <p>
+            Successful Canopy projects start with the right setup - If it's your first
+            time using Canopy in a project, we strongly recommend reading our usage guide
+            before you begin.
+          </p>
+        </lg-card-content>
+        <lg-card-footer>
+          <lg-link-menu>
+            <a
+              href="./?path=/docs/development-using-canopy-installation-and-usage--docs"
+              target="_top"
+            >
+              <lg-link-menu-item>
+                <lg-link-menu-item-text
+                  >Read about how to use the Angular library</lg-link-menu-item-text
+                >
+              </lg-link-menu-item>
+            </a>
+            <a href="./?path=/docs/foundations-design-tokens--docs" target="_top">
+              <lg-link-menu-item>
+                <lg-link-menu-item-text>Learn about design tokens</lg-link-menu-item-text>
+              </lg-link-menu-item>
+            </a>
+            <a
+              href="mailto:CanopyDesignSystem@landg.com?subject=Request%20to%20use%20Canopy%20Figma%20library&body=My%20name%0D%0A%0D%0AMy%20email%20address%0D%0A%0D%0ATell%20us%20a%20bit%20more%20about%20the%20project%20you%20intend%20to%20use%20it%20on%20(optional)"
+            >
+              <lg-link-menu-item>
+                <lg-link-menu-item-text
+                  >Request access to the Figma design libraries</lg-link-menu-item-text
+                >
+              </lg-link-menu-item>
+            </a>
+          </lg-link-menu>
+        </lg-card-footer>
+      </lg-card>
+    </div>
   `,
   styles: [
     `
-      .welcome-img {
-        width: 100%;
+      .welcome-intro {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        row-gap: var(--content-gap-column-lg);
+        column-gap: var(--content-gap-column-lg);
+        padding-bottom: var(--dimensions-small-7);
       }
 
       .welcome-heading {
-        color: var(--colour-blue-600);
+        grid-column: 1;
+        color: var(--hero-title-block-colour);
+        margin-bottom: 0;
       }
 
-      .no-wrap {
-        white-space: nowrap;
+      .welcome-logo {
+        width: 7.5rem;
+        height: 7.5rem;
+      }
+
+      .welcome-promo-cards {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          'brand'
+          'first-time'
+          'stay-in-loop';
+        gap: var(--content-gap-row-xl);
+        margin-top: var(--content-gap-row-xl);
+
+        > lg-card {
+          margin-bottom: 0;
+        }
+      }
+
+      .welcome-promo-card--brand {
+        grid-area: brand;
+      }
+
+      .welcome-promo-card--first-time {
+        grid-area: first-time;
+
+        lg-card-footer {
+          padding-top: var(--card-padding-y);
+        }
+      }
+
+      .welcome-promo-card--stay-in-loop {
+        grid-area: stay-in-loop;
+      }
+
+      @media (min-width: 64rem) {
+        .welcome-intro {
+          grid-template-columns: 7.5rem minmax(0, 1fr);
+        }
+
+        .welcome-heading {
+          grid-column: 2;
+        }
+
+        .welcome-promo-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-areas:
+            'brand first-time'
+            'stay-in-loop stay-in-loop';
+        }
       }
     `,
   ],
