@@ -1,6 +1,6 @@
 ---
 name: canopy-accordion
-description: Best practices for Canopy lg-accordion, lg-accordion-item and lg-accordion-panel-heading, including header actions, icons, lazy content and content-area composition. Trigger when using these selectors or adding expandable sections, progressive disclosure panels or FAQ layouts in an Angular project using Canopy.
+description: Best practices for Canopy accordions, including usage, variants, group behaviour, header actions, global controls, lazy content and content-area composition. Trigger when using accordion components or adding expandable sections, progressive disclosure panels or FAQ layouts in an Angular project using Canopy.
 license: MIT
 metadata:
   source: https://github.com/Legal-and-General/canopy/tree/master/projects/canopy/src/lib/accordion/docs/guide.mdx
@@ -17,6 +17,7 @@ Apply this skill whenever you use `LgAccordionComponent`, `LgAccordionItemCompon
 ## Import
 
 ```ts
+import { AsyncPipe } from '@angular/common';
 import {
   LgAccordionComponent,
   LgAccordionItemComponent,
@@ -24,12 +25,14 @@ import {
   LgAccordionPanelHeadingComponent,
   LgButtonComponent,
   LgIconComponent,
+  LgMarginDirective,
 } from '@legal-and-general/canopy';
 ```
 
-Add these to your standalone component's `imports` array. Include
-`LgAccordionItemContentDirective` for lazy content, `LgIconComponent` for icons and
-`LgButtonComponent` for the styled header actions below; omit unused imports.
+Add the items used by your template to your standalone component's `imports` array.
+Include `AsyncPipe` for the async binding below, `LgAccordionItemContentDirective`
+for lazy content, `LgIconComponent` for icons, `LgMarginDirective` for `lgMarginTop`
+and `LgButtonComponent` for the styled button.
 
 ---
 
@@ -37,13 +40,33 @@ Add these to your standalone component's `imports` array. Include
 
 ```html
 <lg-accordion [headingLevel]="2">
-  <lg-accordion-item [isActive]="true">
-    <lg-accordion-panel-heading>Section one</lg-accordion-panel-heading>
-    <p>Content for section one.</p>
+  <lg-accordion-item [isActive]="isActive" (opened)="handleItemOpened()" (closed)="handleItemClosed()">
+    <lg-accordion-panel-heading>Item 1</lg-accordion-panel-heading>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua.</p>
   </lg-accordion-item>
   <lg-accordion-item>
-    <lg-accordion-panel-heading>Section two</lg-accordion-panel-heading>
-    <p>Content for section two.</p>
+    <lg-accordion-panel-heading>Item 2</lg-accordion-panel-heading>
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi
+      ut aliquip ex ea commodo consequat. Duis aute irure dolor in
+      reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+      pariatur.</p>
+    <button lg-button lgMarginTop="4" priority="primary">
+      Test primary button
+    </button>
+  </lg-accordion-item>
+  <lg-accordion-item (opened)="loadDynamicContent()">
+    <lg-accordion-panel-heading>Item 3</lg-accordion-panel-heading>
+
+    <ng-template lgAccordionItemContent>
+      <app-dynamic-component [content]="dynamicContentItems$ | async">
+          An example component that loads data from the network when this panel is opened.
+      </app-dynamic-component>
+    </ng-template>
+  </lg-accordion-item>
+  <lg-accordion-item>
+    <lg-accordion-panel-heading><lg-icon name="news"></lg-icon>Item 4</lg-accordion-panel-heading>
+    <p>An example of for an accordion panel heading with a decorative icon</p>
   </lg-accordion-item>
 </lg-accordion>
 ```
@@ -56,28 +79,55 @@ keep only one panel open at a time.
 Use HTML or Angular components for panel content, including links, forms, tables
 and images. Keep essential information visible outside the accordion.
 
-**Lazy-load panel content** (only initialises when first opened):
+## Usage Guidance
 
-```html
-<lg-accordion-item (opened)="loadContent()">
-  <lg-accordion-panel-heading>Lazy section</lg-accordion-panel-heading>
-  <ng-template lgAccordionItemContent>
-    <app-lazy-component></app-lazy-component>
-  </ng-template>
-</lg-accordion-item>
-```
+- Use accordions to hide secondary information and make pages easier to scan.
+- Place accordions inside containers where they can inherit the correct visual mode.
+- Use contextual, concise headings; add a status icon or badge when it helps users
+  decide which section to open.
+- Use accordions for related sections, not for multi-step forms. Use separate pages
+  to keep a complex task flow linear.
+- Never hide information or primary calls to action that every user needs to complete
+  a primary task.
+- Do not nest accordions. Nested sections create confusing navigation, particularly
+  for screen reader users.
 
-Use `lgAccordionItemContent`, not `lgAccordionContent`. Expect initialised content
-to be retained when the item closes and reopens; do not rely on closing the panel
-to destroy its components or reset their state.
+## Variants
+
+- **Standard:** Use a title with the standard chevron toggle.
+- **Decorative icon:** Add an `lg-icon` to the panel heading. Without
+  `lgAccordionHeadingActions`, Canopy places the icon on the left, the label in the
+  middle and the chevron on the right. When header actions are present, the chevron
+  stays on the left. Let long labels wrap naturally; do not add manual positioning or
+  spacing overrides.
+- **Header controls:** Use the dedicated header action slot for links or buttons that
+  let users act without expanding the section. The guide describes this variant as
+  supporting one or two optional actions.
+- **Status indicators:** Use non-interactive badges or pictograms in the header to
+  show context such as "Complete" or "In progress".
+
+## Accordion Group Behaviour
+
+- **Multi-expand (default):** Several sections can remain open at once. Use this when
+  users may need to compare content across sections.
+- **Single-expand:** Set `[multi]="false"` to close the other open section when a user
+  opens one. Use this to reduce page length and focus attention on one task.
+- All items start closed. Set `[isActive]="true"` on each item that should start open;
+  the first item is not opened automatically.
+
+For long multi-expand lists, provide a "Show all" / "Hide all" control above the
+group so users can reveal every section for comparison.
+
+The panel using `lgAccordionItemContent` in the example is initialised only when
+first opened. Use `lgAccordionItemContent`, not `lgAccordionContent`. Once
+initialised, content is retained when the item closes and reopens; do not rely on
+closing the panel to destroy its components or reset their state.
 
 **Panel heading with icon:**
 
 ```html
-<lg-accordion-panel-heading>
-  <lg-icon name="news"></lg-icon>
-  Section with icon
-</lg-accordion-panel-heading>
+<lg-accordion-panel-heading><lg-icon name="news"></lg-icon>Item 4</lg-accordion-panel-heading>
+<p>An example of for an accordion panel heading with a decorative icon</p>
 ```
 
 Use a supported `lg-icon` name. When a decorative icon is present and no
@@ -98,8 +148,7 @@ an action does not expand or collapse the panel.
 
 ```html
 <lg-accordion-panel-heading>
-  <lg-icon name="notes" />
-  Saved details
+  Item 1
   <div lgAccordionHeadingActions>
     <a lg-button priority="link" [backIcon]="true" href="#favourite">
       <lg-icon name="star-outline" />
@@ -133,41 +182,15 @@ Place the accordion inside `lg-content-area-content`, and apply the colour mode
 and theme to `lg-content-area`. Nest the accordion headings below the content-area
 title in the heading hierarchy.
 
-```html
-<lg-content-area lgColour="blue" lgColourTheme="neutral-inverse">
-  <lg-content-area-header>
-    <lg-content-area-title [headingLevel]="2">
-      Account information
-    </lg-content-area-title>
-  </lg-content-area-header>
-  <lg-content-area-content>
-    <lg-accordion [headingLevel]="3">
-      <lg-accordion-item>
-        <lg-accordion-panel-heading>Personal details</lg-accordion-panel-heading>
-        <p>Your personal details.</p>
-      </lg-accordion-item>
-      <lg-accordion-item>
-        <lg-accordion-panel-heading>Contact details</lg-accordion-panel-heading>
-        <p>Your contact details.</p>
-      </lg-accordion-item>
-      <lg-accordion-item>
-        <lg-accordion-panel-heading>Preferences</lg-accordion-panel-heading>
-        <p>Your preferences.</p>
-      </lg-accordion-item>
-    </lg-accordion>
-  </lg-content-area-content>
-</lg-content-area>
-```
-
 Choose a mode of `blue`, `green`, `red` or `yellow` and a theme of `neutral`,
 `neutral-inverse`, `subtle` or `bold`. Let the accordion inherit its styling from
 the content area rather than adding custom colours.
 
-If you add an application-level Expand all / Collapse all control, use a secondary
-button and enable `[multi]="true"` on the group. Track actual item state through
-the `opened` and `closed` outputs so the label stays correct after individual
-items are toggled. Use the `add` icon for Expand all and `minus` for Collapse all.
-Do not assume the accordion group exposes an expand-all method.
+For an application-level Show all / Hide all control, use a secondary button and
+enable `[multi]="true"` on the group. Track actual item state through the `opened`
+and `closed` outputs so the control stays accurate after individual items are
+toggled. The Storybook example uses the `add` icon when showing all and `minus` when
+hiding all. Do not assume the accordion group exposes an expand-all method.
 
 ---
 
@@ -201,15 +224,19 @@ Do not assume the accordion group exposes an expand-all method.
 
 ### Do
 
-1. **Do** use to hide secondary information that not all users need immediately.
-2. **Do** keep panel headings as short and descriptive as possible.
-3. **Do** set initial open states explicitly with `isActive` when a section should start expanded.
+1. **Do** use clear, concise headings that accurately describe the panel content.
+2. **Do** use accordions to hide secondary information from view.
+3. **Do** use the header action slot for secondary tasks related to that section.
+4. **Do** provide Show all / Hide all controls for long accordion lists.
+5. **Do** place the accordion inside a container that provides the correct visual mode.
 
 ### Don't
 
-1. **Don't** use to hide key information that all users need — display it on the page instead.
-2. **Don't** hide required confirmations, terms acceptance or controls needed to
-   continue inside an accordion. <!-- from documentation image -->
+1. **Don't** hide critical information or primary calls to action that all users need.
+2. **Don't** nest accordions or hide required confirmations, terms acceptance or
+  controls needed to continue inside an accordion. <!-- from documentation image -->
+3. **Don't** overload the header with controls or badges; the guide recommends a
+  single primary action or indicator to maintain clarity and layout integrity.
 
 ---
 
