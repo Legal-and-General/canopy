@@ -3,26 +3,42 @@ import { TestBed } from '@angular/core/testing';
 import { LgIconRegistry } from '../../icon';
 
 import { DocsWelcomeBottomLinksSectionComponent } from './bottom-links-section.component';
-import { DocsWelcomeUsageComponent } from './usage.component';
+import { DocsWelcomeHeroComponent } from './hero.component';
 
 describe('welcome documentation links', () => {
-  it('opens the usage guide in the Storybook manager', async () => {
+  it('opens the hero internal links in the Storybook manager', async () => {
     await TestBed.configureTestingModule({
-      imports: [ DocsWelcomeUsageComponent ],
+      imports: [ DocsWelcomeHeroComponent ],
+      providers: [
+        {
+          provide: LgIconRegistry,
+          useValue: { get: vi.fn().mockResolvedValue('<svg></svg>') },
+        },
+      ],
     }).compileComponents();
 
-    const fixture = TestBed.createComponent(DocsWelcomeUsageComponent);
+    const fixture = TestBed.createComponent(DocsWelcomeHeroComponent);
 
     fixture.autoDetectChanges();
     await fixture.whenStable();
 
-    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('a');
+    const firstTimeCard: HTMLElement = fixture.nativeElement.querySelector(
+      '.welcome-promo-card--first-time',
+    );
 
-    expect(link.getAttribute('href')).toBe(
+    const links = firstTimeCard.querySelectorAll<HTMLAnchorElement>('a');
+
+    expect(links[0].getAttribute('href')).toBe(
       './?path=/docs/development-using-canopy-installation-and-usage--docs',
     );
 
-    expect(link.getAttribute('target')).toBe('_top');
+    expect(links[0].getAttribute('target')).toBe('_top');
+
+    expect(links[1].getAttribute('href')).toBe(
+      './?path=/docs/foundations-design-tokens--docs',
+    );
+
+    expect(links[1].getAttribute('target')).toBe('_top');
   });
 
   it('opens internal links in the manager and external links in a new tab', async () => {

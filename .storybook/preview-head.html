@@ -8,6 +8,18 @@
     margin: calc(-1 * var(--component-margin));
   }
 
+  .sbdocs-wrapper:has(lg-docs-welcome-page) {
+    background: var(--body-default-background-colour);
+  }
+
+  .sbdocs-wrapper:has(lg-docs-welcome-page) .css-3rewwu {
+    padding-block: var(--page-margin, var(--page-margin-md));
+  }
+
+  .sbdocs-wrapper:has(lg-docs-welcome-page) .css-g18ycv {
+    max-width: 71rem;
+  }
+
   /* Custom styling to override Storybook docs global styles */
   .sbdocs .lg-sb-preview .sb-story {
     padding: 0 var(--space-9);
@@ -20,6 +32,11 @@
     display: block;
     background-color: var(--colour-greyscale-0);
     padding: var(--space-6);
+  }
+
+  .sbdocs .sb-story #story--welcome--welcome-story-inner {
+    background-color: var(--body-default-background-colour);
+    padding: 0;
   }
 
   .sbdocs h1.css-wzniqs {
@@ -124,6 +141,15 @@
     font-size: var(--text-base-size);
   }
 
+  .sbdocs-wrapper:has(lg-docs-welcome-page) p {
+    letter-spacing: var(--letter-spacing-normal-productive);
+  }
+
+  .lg-card--promo .lg-card-title h3 {
+    letter-spacing: var(--letter-spacing-normal-expressive);
+  }
+
+
   table tr th {
     font-weight: var(--font-weight-700) !important;
   }
@@ -138,6 +164,10 @@
 
   .sbdocs-toc--custom {
     width: 16rem !important;
+  }
+
+  .sbdocs-wrapper:has(lg-docs-welcome-page) > .sbdocs-toc--custom {
+    display: none !important;
   }
 
   .sbdocs-toc--custom > nav {
