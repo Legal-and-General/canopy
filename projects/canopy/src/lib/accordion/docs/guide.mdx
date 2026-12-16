@@ -12,17 +12,33 @@ import AccordionStoriesMeta, * as CSF from './accordion.stories'
 
 <p class="standfirst">The accordion component reduces page clutter and cognitive load by letting users reveal sections of information as and when they need it.</p>
 
-*Design guidance for this component is currently being rewritten. Please contact the Canopy team if you need more information on how to use this component.*
+![Hero](docs/accordion/hero.png)
 
 ## Usage
 
-Use the accordion component to hide sections of content to make pages easier to scan.
+Use the accordion component to hide sections of content to make pages easier to scan. Information that is important or relevant to most users should not be hidden within this component and should be displayed on the page instead.
 
-Information that is important or relevant to most users should not be hidden within this component and should be displayed on the page instead.
+### When to use
 
-Accordions work best for simple content and links but can support rich content (sound, video, imagery, etc), if required.
+* **Manage information density.** Use accordions to hide secondary content, keeping the interface focused on primary tasks.
 
-If needed visually, an icon can be set for each accordion item heading. Use an `lg-icon` with a supported icon name. When a decorative icon is present and there is no `lgAccordionHeadingActions` container, the header displays the decorative icon on the left, the label in the middle and the chevron on the right. Otherwise, the chevron stays on the left, followed by the optional decorative icon and then the label. When a label wraps, both icons stay aligned with its first line.
+* **Place inside containers.** Ensure the component is used within containers where it can correctly inherit modes for consistent styling.
+
+* **Contextual headers.** Use the header slot to provide additional context, such as status icons or badges, to help users decide which sections to open.
+
+* **Header actions.** Use the dedicated header slot to provide optional controls, such as links, that allow users to perform specific actions related to that section without needing to expand it first.
+
+* **Global controls.** Use an "Expand all" or "Collapse all" action at the top of an accordion group when users may need to see all content simultaneously for comparison.
+
+### When to avoid
+
+* **Critical information.** Never hide content that is essential for all users to complete a primary task.
+
+* **Nested accordions.** You must not place an accordion inside another accordion. This creates "Russian doll" navigation that is difficult to navigate and confusing for screen reader users.
+
+* **Complex task flows.** Avoid using accordions for multi-step forms; use separate pages to maintain a clear linear flow.
+
+### Implementation
 
 Import the accordion components into your application:
 
@@ -30,7 +46,7 @@ Import the accordion components into your application:
 import { LgAccordionComponent } from '@legal-and-general/canopy';
 ```
 
-and in your HTML:
+And in your HTML:
 
 ```html
 <lg-accordion [headingLevel]="2">
@@ -67,15 +83,48 @@ and in your HTML:
 
 ## How it works
 
-Accordions have a chevron to indicate that they are interactive. Clicking the heading toggle will expand or collapse the content within. By default, several accordion sections can be expanded at once. Set `[multi]="false"` on the group to allow only one open section at a time.
+Accordions function as a toggle to reveal or hide content. The entire header area acts as a trigger, with the exception of the optional action slot.
+
+### Variants
+
+**Standard**
+
+![Variant standard](docs/accordion/variant-standard.png)\
+A simple header containing a title and a chevron toggle.
+
+**With decorative icons**
+
+![Variant with decorative icons](docs/accordion/variant-with-decorative-icons.png)
+
+An icon can be set for each accordion item heading using an `lg-icon`. When a decorative icon is present and there is no `lgAccordionHeadingActions` container, the header displays the decorative icon on the left, the label in the middle, and the chevron on the right. Otherwise, the chevron stays on the left.
+
+**With header controls**
+
+![Variant with header controls](docs/accordion/variant-with-header-controls.png)
+
+Includes a dedicated slot for 1 or 2 optional actions, such as links, allowing users to perform tasks without expanding the section.
+
+**With status indicators**\
+![Variant with status indicators](docs/accordion/variant-with-status-indicators.png)\
+The header slot can house non-interactive elements like badges or pictograms to provide contextual information (e.g., "Complete" or "In progress").
+
+### Accordion list behaviour
+
+When multiple accordions are grouped together, you can configure how they interact with one another:
+
+* **Multi-expand (Default):** Multiple sections can be open at the same time. This is best for when users need to compare information across different sections.
+
+* **Single-expand:** Opening one section automatically closes any other open section in the group. This is useful for reducing vertical page length and keeping the user focused on one task at a time.
 
 All items are closed by default. Set `[isActive]="true"` on an item to open it initially; the first item is not opened automatically.
 
-Panels animate their height and bottom padding when opening and closing, using `--animation-duration` and `--animation-fn`. The background colour does not animate. Content is clipped during the transition, then overflow is released once opening finishes so expanded content can extend beyond the panel. Closed panels are marked `inert`, so their controls cannot receive keyboard focus. The chevron retains its animated rotation. Users requesting reduced motion, and browsers without discrete-transition support, receive immediate panel changes instead.
+### Global controls
+
+For accordion groups using the **multi-expand** behaviour, a "Show all" or "Hide all" button can be provided above the list. This allows users to quickly toggle the state of every accordion in the group simultaneously.
 
 ### Header actions
 
-Place links or buttons in a container marked with `lgAccordionHeadingActions` inside the panel heading. These actions appear on the right, outside the toggle button, and do not expand or collapse the accordion. They can wrap beneath the heading when space is limited. Connect them to your application's destinations or action handlers; the links below use placeholder destinations.
+Place links or buttons in a container marked with `lgAccordionHeadingActions` inside the panel heading. These actions appear on the right, outside the toggle button, and do not expand or collapse the accordion. They can wrap beneath the heading when space is limited.
 
 ```html
 <lg-accordion-panel-heading>
@@ -93,23 +142,37 @@ Place links or buttons in a container marked with `lgAccordionHeadingActions` in
 </lg-accordion-panel-heading>
 ```
 
-## Dos and Don'ts
+## Do and Don't
 
 ### Do
 
-1. **Do** use to hide secondary information from view.
-2. **Do** make the label as short and descriptive as possible.
+![Do](docs/accordion/do.png)
+
+1. **Do** use clear and concise header titles that accurately describe the content within.
+2. **Do** use to hide secondary information from view.
+3. **Do** use the header action slot for secondary tasks that relate specifically to that section.
+4. **Do** provide "Show all" and "Hide all" controls for long lists of accordions to improve efficiency.
+5. **Do** ensure the accordion inherits the correct mode from its parent container to maintain visual consistency.
 
 ### Don't
 
-1. **Don't** use to hide key information.
+![Don t](docs/accordion/don-t.png)
 
-## Additional development details
+1. **Don’t** hide critical information or primary calls to action that all users must see.
+2. **Don’t** nest accordions within other accordions, as this creates significant navigation issues for screen reader users.
+3. **Don’t** overload the header slot with multiple controls or badges; keep it to a single primary action or indicator to maintain clarity and layout integrity.
+
+## Related components
+
+- [**Details**](./?path=/docs/components-details-guide--docs) - Use for a single, isolated section of secondary content.
+- [**Card**](./?path=/docs/components-card-guide--docs) – Use to group related information that should always be visible, or when the content serves as a gateway to an onward journey.
+
+## Developer reference
 
 ### LgAccordionComponent inputs
 
 | Name           | Description                                                       | Type      | Default | Required |
-|----------------|-------------------------------------------------------------------|-----------|---------|----------|
+| -------------- | ----------------------------------------------------------------- | --------- | ------- | -------- |
 | `multi`        | Set false to only allow a single panel to be open at a time       | `boolean` | `true`  | No       |
 | `headingLevel` | The level of the accordion headings: `1`, `2`, `3`, `4`, `5`, `6` | `number`  | n/a     | Yes      |
 
@@ -118,16 +181,30 @@ Place links or buttons in a container marked with `lgAccordionHeadingActions` in
 #### Inputs
 
 | Name       | Description                            | Type      | Default | Required |
-|------------|----------------------------------------|-----------|---------|----------|
+| ---------- | -------------------------------------- | --------- | ------- | -------- |
 | `isActive` | The active state of the accordion item | `boolean` | `false` | No       |
 
 #### Outputs
 
 | Name     | Description                                     | Type                 | Default | Required |
-|----------|-------------------------------------------------|----------------------|---------|----------|
+| -------- | ----------------------------------------------- | -------------------- | ------- | -------- |
 | `opened` | Event emitted when the accordion item is opened | `EventEmitter<void>` | n/a     | No       |
 | `closed` | Event emitted when the accordion item is closed | `EventEmitter<void>` | n/a     | No       |
 
 ### Lazy content initialisation
 
 Wrap the panel content in an `ng-template` with the `lgAccordionItemContent` directive to initialise and render it only when the item is first opened. Once initialised, the content is retained when the item is closed and reopened.
+
+## References
+
+* **GOV.UK Design System** – [Accordion component](https://design-system.service.gov.uk/components/accordion/ "https://design-system.service.gov.uk/components/accordion/")
+
+* **NNGroup** – [Accordions on Desktop](https://www.nngroup.com/articles/accordions-on-desktop/ "https://www.nngroup.com/articles/accordions-on-desktop/")
+
+* **Adam Silver** – [Accordion accessibility](https://adamsilver.io/blog/the-problem-with-accordions-and-what-to-use-instead/ "https://adamsilver.io/blog/the-problem-with-accordions-and-what-to-use-instead/")
+
+* **Muzli** – [Accordion UI Design Playbook](https://muzli.blog/the-ultimate-accordion-design-playbook/ "https://muzli.blog/the-ultimate-accordion-design-playbook/")
+
+<Markdown>
+  {Feedback}
+</Markdown>
