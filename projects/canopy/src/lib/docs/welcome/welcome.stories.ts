@@ -4,6 +4,10 @@ import { DocsWelcomePageComponent } from './welcome.component';
 
 export default {
   title: 'Welcome',
+  parameters: {
+    backgrounds: { disable: true },
+    outline: { disable: true },
+  },
   decorators: [
     moduleMetadata({
       imports: [ DocsWelcomePageComponent ],

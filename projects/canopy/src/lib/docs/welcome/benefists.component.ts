@@ -1,51 +1,56 @@
 import { Component } from '@angular/core';
 
-import { LgMarginDirective } from '../../spacing';
+import { LgCardComponent } from '../../card/card.component';
+import { LgCardContentComponent } from '../../card/card-content/card-content.component';
+import { LgCardHeroImageComponent } from '../../card/card-hero-img/card-hero-img.component';
+import { LgCardTitleComponent } from '../../card/card-title/card-title.component';
 
 @Component({
   selector: 'lg-docs-welcome-benefits',
-  imports: [ LgMarginDirective ],
+  imports: [
+    LgCardComponent,
+    LgCardContentComponent,
+    LgCardHeroImageComponent,
+    LgCardTitleComponent,
+  ],
   template: `
     <h2 class="lg-font--expressive lg-font-size-4--700">Benefits of Canopy</h2>
 
-    <ul lgMargin="none" class="docs-list">
+    <div class="benefits-grid">
       @for (benefit of benefits; track benefit) {
-        <li class="docs-list-item">
-          <img class="benefits__img" lgMarginBottom="2" [src]="benefit.src" alt="" />
-          <span class="lg-font-size-3">{{ benefit.text }}</span>
-        </li>
+        <lg-card variant="promo">
+          <lg-card-hero-img [src]="benefit.src"></lg-card-hero-img>
+          <lg-card-content>
+            <lg-card-title class="lg-font--expressive" [headingLevel]="3">
+              {{ benefit.text }}
+            </lg-card-title>
+          </lg-card-content>
+        </lg-card>
       }
-    </ul>
+    </div>
   `,
   styleUrls: [ './docs-list.scss' ],
-  styles: [
-    `
-      .benefits__img {
-        width: 100%;
-      }
-    `,
-  ],
 })
 export class DocsWelcomeBenefitsComponent {
   benefits = [
     {
-      src: 'docs/welcome/benefits/reduce-time.svg',
+      src: 'docs/welcome/benefits/benefits-1.png',
       text: 'Reduce time and cost of building applications',
     },
     {
-      src: 'docs/welcome/benefits/readymade-patterns.svg',
+      src: 'docs/welcome/benefits/benefits-2.png',
       text: 'Ready-made researched and tested design patterns',
     },
     {
-      src: 'docs/welcome/benefits/consistent-experience.svg',
+      src: 'docs/welcome/benefits/benefits-3.png',
       text: 'Consistent customer experience',
     },
     {
-      src: 'docs/welcome/benefits/brand.svg',
-      text: 'Plays nicely with L&G brand assets',
+      src: 'docs/welcome/benefits/benefits-4.png',
+      text: 'Confident alignment to L&G\'s brand principles',
     },
     {
-      src: 'docs/welcome/benefits/accessible.svg',
+      src: 'docs/welcome/benefits/benefits-5.png',
       text: 'Accessible to a minimum of AA compliance',
     },
   ];
