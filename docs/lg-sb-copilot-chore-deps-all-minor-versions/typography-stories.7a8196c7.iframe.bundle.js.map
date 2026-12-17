@@ -1,0 +1,1 @@
+{"version":3,"file":"typography-stories.7a8196c7.iframe.bundle.js","mappings":"AAEA","sources":["webpack://@legal-and-general/canopy/./projects/canopy/src/lib/docs/foundation/typography/typography.stories.js"],"sourcesContent":["import Feedback from '../../common/feedback.md';\n\nexport default {\n  title: 'Foundations/Typography',\n};\n"],"names":[],"sourceRoot":""}
