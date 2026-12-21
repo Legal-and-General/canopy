@@ -224,14 +224,6 @@ $priorities: 'primary', 'secondary' !default;
 .lg-btn--add-on:focus-visible {
   color: var(--interactive-add-on-focus-colour);
   box-shadow: inset 0 0 0 var(--button-border-width-focus)
-    var(--interactive-add-on-focus-border-colour);
+    var(--interactive-add-on-focus-border-colour) !important;
   outline: 0 !important;
-
-  &:not(:disabled) {
-    &:active,
-    &:active:hover,
-    &:hover {
-      box-shadow: none;
-    }
-  }
 }
