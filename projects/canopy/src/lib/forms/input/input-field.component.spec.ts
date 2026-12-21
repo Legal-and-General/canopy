@@ -357,7 +357,10 @@ describe('LgInputFieldComponent disabled state', () => {
     expect(input.value).toBe('REF-123456');
     expect(control.value).toBe('REF-123456');
     expect(buttons).toHaveLength(2);
-    buttons.forEach(button => expect(button.disabled).toBe(disabled));
+
+    buttons.forEach(button => {
+      expect(button.disabled).toBe(disabled);
+    });
   }
 
   it('preserves the value and disables the input and both buttons initially', () => {
@@ -383,5 +386,90 @@ describe('LgInputFieldComponent disabled state', () => {
     fixture.detectChanges();
 
     expectDisabledState(false);
+  });
+
+  it('updates buttons when the control is disabled without emitting events', () => {
+    renderInput(false);
+    let emittedEvents = 0;
+
+    control.statusChanges.subscribe(() => emittedEvents++);
+    control.events.subscribe(() => emittedEvents++);
+
+    control.disable({ emitEvent: false });
+    fixture.detectChanges();
+
+    expectDisabledState(true);
+    expect(emittedEvents).toBe(0);
+  });
+
+  it('updates buttons when the control is enabled without emitting events', () => {
+    renderInput();
+    let emittedEvents = 0;
+
+    control.statusChanges.subscribe(() => emittedEvents++);
+    control.events.subscribe(() => emittedEvents++);
+
+    control.enable({ emitEvent: false });
+    fixture.detectChanges();
+
+    expectDisabledState(false);
+    expect(emittedEvents).toBe(0);
+  });
+
+  it('disables buttons projected after the control is disabled', () => {
+    ngMocks.flushTestBed();
+    let activations = 0;
+    const params = {
+      control: new FormControl('REF-123456', { nonNullable: true }),
+      showButtons: false,
+      activate: () => activations++,
+    };
+    const dynamicFixture = MockRender(
+      `
+        <lg-input-field>
+          Reference
+          <input lgInput [formControl]="control" />
+          @if (showButtons) {
+            <button type="button" lg-button lgSuffix (click)="activate()">Clear</button>
+            <button
+              type="button"
+              lg-button
+              lgInputFieldExternalButton
+              (click)="activate()"
+            >
+              Search
+            </button>
+          }
+        </lg-input-field>
+      `,
+      params,
+    );
+    const dynamicElement: HTMLElement = dynamicFixture.nativeElement;
+
+    params.control.disable({ emitEvent: false });
+    dynamicFixture.detectChanges();
+
+    expect(
+      dynamicElement.querySelector('lg-input-field')
+        .classList.contains('lg-input-field--disabled'),
+    ).toBe(true);
+
+    dynamicFixture.componentInstance.showButtons = true;
+    dynamicFixture.detectChanges();
+
+    const projectedButtons = Array.from(
+      dynamicElement.querySelectorAll<HTMLButtonElement>('button'),
+    );
+
+    expect(projectedButtons).toHaveLength(2);
+
+    projectedButtons.forEach(button => {
+      expect(button.disabled).toBe(true);
+    });
+
+    projectedButtons[0].focus();
+    projectedButtons[0].click();
+    expect(document.activeElement).not.toBe(projectedButtons[0]);
+    expect(activations).toBe(0);
   });
 });
