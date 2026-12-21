@@ -1,26 +1,27 @@
 import {
-  AfterContentInit,
   Component,
   ContentChild,
   ContentChildren,
+  forwardRef,
   HostBinding,
   Input,
-  OnDestroy,
   QueryList,
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { Subscription } from 'rxjs';
 
 import { randomUniqueId } from '../../utils';
 import { LgHintComponent } from '../hint';
 import { LgLabelComponent } from '../label';
 import { LgValidationComponent, LgValidationWrapperDirective } from '../validation';
-import { LgButtonComponent } from '../../button';
 import { LgSuffixDirective } from '../../suffix';
 import { LgPrefixDirective } from '../../prefix';
 import { LgInputFieldExternalButtonDirective } from '../input-field-external-button';
 
+import {
+  LG_INPUT_FIELD_DISABLED_STATE,
+  LgInputFieldDisabledState,
+} from './input-field-disabled-state';
 import { LgInputDirective } from './input.directive';
 
 interface LgInputAffix {
@@ -33,18 +34,23 @@ interface LgInputAffix {
   templateUrl: './input-field.component.html',
   styleUrls: [ './input-field.component.scss' ],
   encapsulation: ViewEncapsulation.None,
+  providers: [
+    {
+      provide: LG_INPUT_FIELD_DISABLED_STATE,
+      useExisting: forwardRef(() => LgInputFieldComponent),
+    },
+  ],
   imports: [
     LgLabelComponent,
     LgHintComponent,
     LgValidationComponent,
-    LgButtonComponent,
     LgSuffixDirective,
     LgPrefixDirective,
     LgInputDirective,
     LgInputFieldExternalButtonDirective,
   ],
 })
-export class LgInputFieldComponent implements AfterContentInit, OnDestroy {
+export class LgInputFieldComponent implements LgInputFieldDisabledState {
   private _id = randomUniqueId();
   private _labelElement: LgLabelComponent;
   private _inputElement: LgInputDirective;
@@ -61,7 +67,6 @@ export class LgInputFieldComponent implements AfterContentInit, OnDestroy {
 */
   private hasFocus = false;
   private hasHover = false;
-  private disabledStateChanges: Subscription;
 
   @Input() id = `lg-input-${this._id}`;
   @Input() showLabel = true;
@@ -95,7 +100,11 @@ export class LgInputFieldComponent implements AfterContentInit, OnDestroy {
 
   @HostBinding('class.lg-input-field--disabled')
   get disabledClass(): boolean {
-    return this._inputElement.control && this._inputElement.control.status === 'DISABLED';
+    return this.isDisabled();
+  }
+
+  isDisabled(): boolean {
+    return this._inputElement?.control?.disabled ?? false;
   }
 
   @ViewChild(LgLabelComponent, { static: true })
@@ -135,9 +144,6 @@ export class LgInputFieldComponent implements AfterContentInit, OnDestroy {
     this.updateAriaDescribedBy();
   }
 
-  @ContentChildren(LgButtonComponent, { descendants: true })
-  allButtonElements: QueryList<LgButtonComponent>;
-
   @ContentChildren(LgSuffixDirective)
   set suffixChildren(elements: QueryList<LgSuffixDirective>) {
     this._suffixChildren = elements;
@@ -162,29 +168,6 @@ export class LgInputFieldComponent implements AfterContentInit, OnDestroy {
   }
   get externalButtonChildren() {
     return this._externalButtonChildren;
-  }
-
-  ngAfterContentInit(): void {
-    if (this.inputElement?.control && this.allButtonElements) {
-      const updateDisabledState = (status: string) => {
-        const isDisabled = status === 'DISABLED';
-
-        this.allButtonElements.forEach(button => {
-          button.disabled = isDisabled;
-        });
-      };
-
-      updateDisabledState(this.inputElement.control.status);
-
-      this.disabledStateChanges =
-        this.inputElement.control.statusChanges.subscribe(updateDisabledState);
-    }
-  }
-
-  ngOnDestroy(): void {
-    if (this.disabledStateChanges) {
-      this.disabledStateChanges.unsubscribe();
-    }
   }
 
   onFocusIn($event: FocusEvent): void {
