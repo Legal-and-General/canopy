@@ -16,6 +16,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { LgIconComponent } from '../icon';
 import { LgMarginDirective } from '../spacing';
 import { LgSpinnerComponent } from '../spinner';
+import { LG_INPUT_FIELD_DISABLED_STATE } from '../forms/input/input-field-disabled-state';
 
 import type { ButtonPriority } from './button.interface';
 
@@ -29,7 +30,11 @@ import type { ButtonPriority } from './button.interface';
 export class LgButtonComponent implements AfterContentInit, AfterViewInit {
   private renderer = inject(Renderer2);
   private readonly hostElement = inject(ElementRef);
+  private readonly inputFieldDisabledState = inject(LG_INPUT_FIELD_DISABLED_STATE, {
+    optional: true,
+  });
   private _backIcon = false;
+  private _disabled = false;
 
   @ContentChildren(LgIconComponent) projectedIcons: QueryList<LgIconComponent>;
 
@@ -60,7 +65,13 @@ export class LgButtonComponent implements AfterContentInit, AfterViewInit {
       : null;
   }
 
-  @Input() disabled = false;
+  @Input()
+  set disabled(disabled: boolean) {
+    this._disabled = disabled;
+  }
+  get disabled(): boolean {
+    return this._disabled || (this.inputFieldDisabledState?.isDisabled() ?? false);
+  }
 
   @HostBinding('class.lg-btn--loading') get loadingClass(): boolean {
     return this.loading;
