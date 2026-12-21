@@ -14,6 +14,7 @@ import { LgPrefixDirective } from '../../prefix';
 import { LgSuffixDirective } from '../../suffix';
 import { LgHintComponent } from '../hint';
 import { LgValidationComponent } from '../validation';
+import { LgInputFieldExternalButtonDirective } from '../input-field-external-button';
 
 import { LgSignalInputFieldComponent } from './signal-input-field';
 import { LgSignalInputDirective } from './signal-input';
@@ -79,6 +80,42 @@ class TestHostComponent {
 })
 class MultipleInputsHostComponent {
   readonly fields = form(signal({ first: '', second: '' }));
+}
+
+@Component({
+  imports: [
+    FormField,
+    LgSignalInputFieldComponent,
+    LgSignalInputDirective,
+    LgButtonComponent,
+    LgSuffixDirective,
+    LgInputFieldExternalButtonDirective,
+  ],
+  template: `
+    <lg-signal-input-field>
+      Reference
+      <input lgSignalInput [formField]="fields.reference" />
+      @if (showButtons()) {
+        <button type="button" lg-button lgSuffix (click)="activate()">Clear</button>
+        <button type="button" lg-button lgSuffix [disabled]="true">Copy</button>
+        <button type="button" lg-button lgInputFieldExternalButton (click)="activate()">
+          Search
+        </button>
+      }
+    </lg-signal-input-field>
+  `,
+})
+class LateButtonsHostComponent {
+  readonly data = signal({ reference: 'REF-123456', locked: true });
+  readonly fields = form(this.data, path => {
+    disabled(path.reference, ({ valueOf }) => valueOf(path.locked));
+  });
+  readonly showButtons = signal(false);
+  activations = 0;
+
+  activate(): void {
+    this.activations++;
+  }
 }
 
 describe('LgSignalInputFieldComponent', () => {
@@ -191,5 +228,46 @@ describe('LgSignalInputFieldComponent', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.fields.first().value()).toBe('Description');
+  });
+
+  it('disables buttons projected after the field is disabled', () => {
+    const fixture = TestBed.createComponent(LateButtonsHostComponent);
+    const root: HTMLElement = fixture.nativeElement;
+
+    fixture.detectChanges();
+
+    fixture.componentInstance.showButtons.set(true);
+    fixture.detectChanges();
+
+    const [ clear, copy, search ] = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('button'),
+    );
+
+    expect(root.querySelector('lg-signal-input-field')?.classList).toContain(
+      'lg-input-field--disabled',
+    );
+
+    [ clear, copy, search ].forEach(button => {
+      expect(button.disabled).toBe(true);
+    });
+
+    clear.click();
+    search.click();
+    expect(fixture.componentInstance.activations).toBe(0);
+
+    fixture.componentInstance.data.update(value => ({ ...value, locked: false }));
+    fixture.detectChanges();
+
+    expect(clear.disabled).toBe(false);
+    expect(search.disabled).toBe(false);
+    expect(copy.disabled).toBe(true);
+    expect(fixture.componentInstance.fields.reference().value()).toBe('REF-123456');
+
+    fixture.componentInstance.data.update(value => ({ ...value, locked: true }));
+    fixture.detectChanges();
+
+    [ clear, copy, search ].forEach(button => {
+      expect(button.disabled).toBe(true);
+    });
   });
 });

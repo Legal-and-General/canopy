@@ -1,14 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  Renderer2,
-  afterRenderEffect,
   computed,
   contentChild,
   contentChildren,
   forwardRef,
-  inject,
   input,
   signal,
   ViewEncapsulation,
@@ -16,12 +12,15 @@ import {
 
 import { LgPrefixDirective } from '../../prefix';
 import { LgSuffixDirective } from '../../suffix';
-import { LgButtonComponent } from '../../button';
 import { randomUniqueId } from '../../utils';
 import { LgHintComponent } from '../hint';
 import { LgLabelComponent } from '../label';
 import { LgValidationComponent, LgValidationWrapperDirective } from '../validation';
 import { LgInputFieldExternalButtonDirective } from '../input-field-external-button';
+import {
+  LG_INPUT_FIELD_DISABLED_STATE,
+  LgInputFieldDisabledState,
+} from '../input/input-field-disabled-state';
 
 import { LG_SIGNAL_INPUT_CONTEXT, LgSignalInputDirective } from './signal-input';
 
@@ -33,6 +32,10 @@ import { LG_SIGNAL_INPUT_CONTEXT, LgSignalInputDirective } from './signal-input'
       provide: LG_SIGNAL_INPUT_CONTEXT,
       useExisting: forwardRef(() => LgSignalInputFieldComponent),
     },
+    {
+      provide: LG_INPUT_FIELD_DISABLED_STATE,
+      useExisting: forwardRef(() => LgSignalInputFieldComponent),
+    },
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -41,7 +44,7 @@ import { LG_SIGNAL_INPUT_CONTEXT, LgSignalInputDirective } from './signal-input'
     class: 'lg-input-field',
     '[attr.id]': 'null',
     '[class.lg-input-field--block]': 'block()',
-    '[class.lg-input-field--disabled]': 'control()?.field?.state()?.disabled()',
+    '[class.lg-input-field--disabled]': 'isDisabled()',
     '[class.lg-input-field--error]': 'control()?.showError()',
     '[class.lg-input-field--focus]': 'hasFocus()',
     '[class.lg-input-field--hover]': 'hasHover()',
@@ -75,9 +78,7 @@ import { LG_SIGNAL_INPUT_CONTEXT, LgSignalInputDirective } from './signal-input'
     }
   `,
 })
-export class LgSignalInputFieldComponent {
-  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly renderer = inject(Renderer2);
+export class LgSignalInputFieldComponent implements LgInputFieldDisabledState {
   readonly id = input(`lg-input-${randomUniqueId()}`);
   readonly block = input(false);
   readonly showLabel = input(true);
@@ -91,7 +92,9 @@ export class LgSignalInputFieldComponent {
   readonly prefixes = contentChildren(LgPrefixDirective);
   readonly suffixes = contentChildren(LgSuffixDirective);
   readonly externalButtons = contentChildren(LgInputFieldExternalButtonDirective);
-  readonly buttons = contentChildren(LgButtonComponent, { descendants: true });
+  readonly isDisabled = computed(
+    () => this.control()?.field.state().disabled() ?? false,
+  );
   readonly describedBy = computed(() => {
     const affixes = [ ...this.prefixes(), ...this.suffixes() ];
     const ids = [
@@ -113,28 +116,6 @@ export class LgSignalInputFieldComponent {
       ? [ ...new Set(ids) ].join(' ')
       : null;
   });
-
-  constructor() {
-    afterRenderEffect(() => {
-      const control = this.control();
-      const buttons = this.buttons();
-
-      if (control && buttons.length) {
-        const disabled = control.field.state().disabled();
-        const buttonElements =
-          this.element.nativeElement.querySelectorAll<HTMLElement>('[lg-button]');
-
-        buttons.forEach((button, index) => {
-          button.disabled = disabled;
-          const buttonElement = buttonElements.item(index);
-
-          if (buttonElement) {
-            this.renderer.setProperty(buttonElement, 'disabled', disabled);
-          }
-        });
-      }
-    });
-  }
 
   onFocusIn(event: FocusEvent): void {
     const target = event.target;
