@@ -179,6 +179,8 @@ A button styled as a link. Buttons styled as links support a custom icon on eith
 | `backIcon`     | Display arrow-left icon on the left side of the button                                                                                          | `boolean`                 | `false`        | No       |
 | `iconButton`   | The button displays an icon only                                                                                                                | `boolean`                 | `false`        | No       |
 
+When a button is used with `lg-input-field` or `lg-signal-input-field`, it is disabled whenever that field's form control is disabled. It becomes enabled again when the control is enabled, unless the button itself has `[disabled]="true"`.
+
 ### Styling links as buttons
 
 In almost all cases, use a standard `<button>` element for actions. Only use an `<a>` element styled as a button when a link is required for semantic or technical reasons—such as when the action must navigate to a new page or route, and cannot be achieved with a button.
