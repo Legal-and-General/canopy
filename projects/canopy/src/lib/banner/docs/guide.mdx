@@ -9,11 +9,13 @@ import { CustomBadge } from 'storybook-addon-tag-badges/manager-helpers';
 
 <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.25rem' }}><CustomBadge text="Updated" style={{ backgroundColor: '#caeedd', borderColor: '#caeedd' }} /><span class="small-text">for brand modernisation in Canopy{' '}<a href="https://github.com/Legal-and-General/canopy/releases/tag/v27.0.0" target="_blank" rel="noopener noreferrer">v27</a>.</span></span>
 
-<p class="standfirst">Full-width banner to display at the top of a page, beneath the header but before the hero or other page content.</p>
+<p class="standfirst">A banner displays a prominent message at the top of a page to provide users with important, relevant information or feedback.</p>
 
-*Design guidance for this component is currently being rewritten. Please contact the Canopy team if you need more information on how to use this component.*
+![Hero](docs/banner/hero.png)
 
 ## Usage
+
+Use a banner to communicate important information that affects the user's entire context or a specific task. Banners are persistent and remain visible until the underlying condition is resolved. While they do not include a default close button, they can be dismissed if an optional link is provided to allow the user to acknowledge and remove the message.
 
 Import the banner component into your application:
 
@@ -23,13 +25,97 @@ import { LgBannerComponent } from '@legal-and-general/canopy';
 
 and in your HTML:
 
-<Source of={BannerStories.StandardBanner} />
+```html
+<lg-banner
+  [status]="status"
+  [showIcon]="true"
+  [icon]="icon">
 
-Banner message is intended for parent-level placement at the top of the page, edge-to-edge, directly beneath the navigation.
+  <p>{{ content }}</p>
+  <a href="#">{{ linkText }}</a>
+</lg-banner>
+```
+
+### When to use
+
+* **System alerts:** To notify users of scheduled maintenance or service outages.
+* **Post-submission success:** To confirm the successful outcome after a form has been submitted (e.g., "Your contact details have been updated").
+* **Legal and compliance:** To display mandatory regulatory updates or policy-specific status changes (e.g., "Cancellation in progress").
+
+### When to consider something else
+
+* **Journey warnings:** Use a dedicated confirmation page or a warning notice within the journey for issues or risks that occur during processing.
+* **Inline validation:** Use field-level success or error messages to provide direct, real-time feedback during form completion.
+* **Promotions:** Use the card component set to promo variant for marketing and promotions.
+* **Cookie consent:** Use the dedicated consent management tool for cookie preferences.
+* **Critical blocking actions:** Use a modal if the user must take action before they can continue with their journey.
+
+### Placement
+
+Banners are a full-width component and should be placed prominently at the top of the page. Within Canopy’s layout hierarchy, the preferred order is:
+
+1. Header navigation
+2. **Banner**
+3. Breadcrumbs
+4. Hero
+
+## How it works
+
+Banners use status tokens to automatically apply the correct colour treatment and icon. They are designed to be persistent and can include optional actions to guide the user.
+
+### Variants
+
+There are five variants available, each mapped to a specific semantic status:
+
+#### Info
+
+![Variant info](docs/banner/variant-info.png)
+
+Used for non-critical system information. Uses an information-filled icon by default.
+
+#### Success
+
+![Variant success](docs/banner/variant-success.png)
+
+Confirms a successful outcome. Uses a fixed checkmark icon.
+
+#### Warning
+
+![Variant warning](docs/banner/variant-warning.png)
+
+Indicates a potential issue or a state that requires attention. Uses a fixed warning icon.
+
+#### Error
+
+![Variant error](docs/banner/variant-error.png)
+
+Communicates a critical failure or a state that prevents progress. Uses a fixed error icon.
+
+#### Generic
+
+![Variant generic](docs/banner/variant-generic.png)
+
+Used for neutral updates. Uses a globe icon by default.
+
+### Icons
+
+For generic and info statuses, you can override the default icon using the \[icon] input to provide better context (e.g., using a calendar icon for an appointment notice).
+
+```html
+<lg-banner status="generic" [icon]="'calendar'">
+Your appointment is confirmed.
+</lg-banner>
+```
+
+For **Success**, **Warning**, and **Error**, the icons are fixed to ensure consistent identification of these critical states.
 
 ### Optional link below content
 
-You can add an optional link below the main banner content, for example as a call to action or to provide further information. Project an anchor element after the main content. In this example, `showLink` and `linkText` belong to the host component, not `lg-banner`:
+![Variant optional link](docs/banner/variant-optional-link.png)
+
+An optional link can be added below the main banner content to provide a call to action or further information. In Storybook, this is controlled via the showLink and linkText arguments.
+
+To implement this in your application, project an anchor element after the main content:
 
 ```html
 <lg-banner status="generic">
@@ -41,50 +127,45 @@ You can add an optional link below the main banner content, for example as a cal
 </lg-banner>
 ```
 
-The link will appear below the main content when `showLink` is true. This pattern matches the inline message implementation for consistency.
+The link appears below the main content when showLink is true. This pattern should be used to maintain consistency with the inline message implementation.
 
-### Variants
-
-There are five variants to choose from: `generic`, `info`, `success`, `warning`, and `error`.
-
-Banner message uses status tokens for colour and icon selection. The component maps each status to the correct icon and uses `--banner-background-colour`, `--banner-text-colour`, and `--banner-icon-colour` for visual styling.
-
-## Customising the icon
-
-For `generic` and `info` statuses, override the default icon using the `[icon]` input:
-
-```html
-<lg-banner status="generic" [icon]="'calendar'">
-  Your appointment is confirmed.
-</lg-banner>
-```
-
-For `success`, `warning`, and `error`, the icon is fixed and cannot be overridden.
-
-## Do and don't
+## Do and don’t
 
 ### Do
 
-1. **Do** keep the message succinct.
-2. **Do** include a link to take an action or get more detailed information, when appropriate, using the new optional link feature below the content.
+![Do](docs/banner/do.png)
 
-### Don't
+1. **Do** place the banner at the top of the page, above the breadcrumbs and hero.
+2. **Do** keep the message concise – ideally a single, direct sentence.
+3. **Do** use the appropriate semantic variant (success, warning, error) to match the nature of the message.
+4. **Do** provide a clear path forward using an optional link if the user needs to take action or find more information.
+5. **Do** ensure the banner is removed once the underlying condition is resolved or the user has acknowledged the information.
 
-1. **Don't** use Banner message as a feedback mechanism. Consider using inline Message, Pop-up Notification or Modal Dialog instead.
-2. **Don't** use warning or error colours for the wrong purposes.
-3. **Don't** overload with messages. No more than one banner message at a time.
+### Don’t
 
-## Additional development details
+![Don t](docs/banner/don-t.png)
+
+1. **Don’t** stack multiple banners. If multiple messages are required, prioritise the most critical one or combine them into a single notification.
+2. **Don’t** use banners for real-time inline form validation; use field-level messages instead.
+3. **Don’t** use banners for promotional content or marketing offers; use the promo-card or promotions pattern.
+4. **Don’t** rely on colour alone to convey meaning; ensure the status icon is visible to support accessibility.
+5. **Don’t** use a banner for critical, blocking interactions that require a modal.
+
+## Developer reference
 
 ### Inputs
 
-| Name      | Description                                                                | Type     | Default   | Required |
-|-----------|----------------------------------------------------------------------------|----------|-----------|----------|
-| `status` | Applies colour treatment and ARIA role if applicable: `generic`, `info`, `success`, `warning`, `error` | `string` | `generic` | No       |
-| `showIcon` | Displays the status icon selected automatically by status | `boolean` | `true` | No       |
-| `icon` | Optional custom icon for `generic` and `info`. `success`, `warning`, and `error` always use fixed icons. | `IconName` | `globe` (`generic`) / `information-filled` (`info`) | No |
-| `showLink` | Whether to show an optional link below the main content | `boolean` | `false` | No |
-| `linkText` | The text for the optional link shown beneath the content | `string` | — | No |
+| Name       | Description                                                                             | Type       | Default                                             | Required |
+| ---------- | --------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------- | -------- |
+| `status`   | Applies colour treatment and ARIA role: generic, info, success, warning, error.          | `string`   | `generic`                                           | No       |
+| `showIcon` | Whether to display the status icon selected automatically by status.                    | `boolean`  | true                                                | No       |
+| `icon`     | Optional custom icon for generic and info. success, warning, and error use fixed icons. | `IconName` | `globe` (`generic`) / `information-filled` (`info`) | No       |
+
+## Related components
+
+* [**Card**](./?path=/docs/components-card-guide--docs) – Use for grouping related content or use the promo variant for marketing and promotions.
+* [**Inline message**](./?path=/docs/components-inline-message-alert-guide--docs) – Use for providing contextual feedback or guidance within a specific section of a page.
+* [**Modal**](./?path=/docs/components-modal-guide--docs) – Use for critical, blocking interactions that require the user's immediate attention before continuing.
 
 ***
 

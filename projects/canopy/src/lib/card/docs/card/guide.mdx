@@ -10,20 +10,35 @@ import { CustomBadge } from 'storybook-addon-tag-badges/manager-helpers';
 
 <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.25rem' }}><CustomBadge text="Updated" style={{ backgroundColor: '#caeedd', borderColor: '#caeedd' }} /><span class="small-text">for brand modernisation in Canopy{' '}<a href="https://github.com/Legal-and-General/canopy/releases/tag/v43.0.0" target="_blank" rel="noopener noreferrer">v43</a>.</span></span>
 
-<p class="standfirst">Cards are containers for content and actions on a specific topic.</p>
+<p class="standfirst">Cards are flexible containers used to group related information and actions into a single, actionable unit. They serve as entry points to more detailed content, helping users scan and navigate complex layouts by "chunking" information into digestible topics.</p>
 
-*Design guidance for this component is currently being rewritten. Please contact the Canopy team if you need more information on how to use this component.*
+![Hero](docs/card/hero.png)
 
 ## Usage
 
 Cards are a useful way to chunk information into a more easily readable and actionable format. They are used to group content within a page but should not be used as a page substitute.
 
-When used with `LgOrientationDirective`, cards support `vertical` and `horizontal` layouts only. `reverse-vertical` and `reverse-horizontal` are not supported for cards.
+When used with LgOrientationDirective, cards support vertical and horizontal layouts only. reverse-vertical and reverse-horizontal are not supported for cards.
+
+### **When to use**
+
+* **Diverse content types:** Use cards when grouping different types of information – such as images, text, and actions – that all relate to a single topic.
+* **Data previews:** Use cards on dashboard or product pages to tease the most recent data points, providing a high-level summary before the user clicks through for more detail.
+* **Promotions:** Use cards to inform users about related products, services, or features.
+* **Support routes:** Use cards to provide clear paths to help and support resources.
+
+### **When to avoid**
+
+* **Simple lists:** If you are displaying a list of identical items that need sorting or comparing, use a table or list view instead.
+* **Long-form content:** Cards are entry points, not destinations. Keep text brief (ideally under 100 characters) and avoid hosting long paragraphs.
+
+> **Note on legacy components**\
+> The standalone **Promo Card** component has been deprecated. All promotional content should now be built using the standard Card component and its variants to ensure consistency across Canopy.
 
 Import the card components in your application:
 
 ```js
-  import { LgCardComponent } from '@legal-and-general/canopy';
+import { LgCardComponent } from '@legal-and-general/canopy';
 ```
 
 and in your HTML, for a basic card:
@@ -38,205 +53,319 @@ and in your HTML, for a basic card:
 
 ## How it works
 
-In their most basic form, cards are an empty container for any content. Canopy provides a number of preset card templates and patterns for a range of common scenarios, and we recommend you use those before creating something from scratch.
+In their most basic form, cards are flexible containers. While they can host a variety of content, Canopy provides a structured anatomy and specific patterns to ensure consistency across the system.
 
-Cards are structured into three layout areas:
+A card is composed of four sections - header, content, footer, and images and pictograms.
 
-1. **Header** - optional static or interactive header content.
-2. **Content** - the main body where text, images, and brand icons can be combined.
-3. **Footer** - action area for links, buttons, or menus.
+### Header
 
-### Footer actions
+![Header](docs/card/header.png)
 
-The footer accepts `lg-button-group`, a button, a link styled as a button, or `lg-link-menu` as direct children.
+Contains the card heading. This can be a static title or an interactive navigation title. When set to promo variant, the heading text is set to Expressive and the divider is hidden.
 
-- **One fixed action:** place it directly in the footer. A button group adds nothing for a single action that is always shown.
-- **Two or more related actions:** wrap them in `lg-button-group`.
-- **An action that is sometimes joined by a second:** `lg-button-group` is acceptable, so the layout is the same whether or not the second action is shown.
-- Use a `<button>` for an action on the page, and `<a lg-button>` with `routerLink` only when the action navigates to a route.
-- Use only one primary button.
+### Content
+
+![Content](docs/card/content.png)
+
+The main body of the card. This section provides the inner padding and is the primary area for text, subheadings, data points, or other custom content.
+
+### Footer
+
+![Footer](docs/card/footer.png)
+
+Use lg-card-footer for actions related to the card’s content, such as buttons, navigation links or menus. Keep descriptive content in the card body.
+
+The footer accepts the following as direct children:
+
+* **Button** - Use when you need to provide a single call to action. For several buttons, use lg-button-group.
+* **Link** - Use when you need to navigational links.
+* **Link styled as a button**
+* **Link menu** - when you need to provide a menu of links.
+
+#### Choosing a button or link
+
+Choose the element according to what the action does, rather than how it looks:
+
+* Use \<button lg-button> for an action on the current page.
+* Use \<a lg-button> for navigation. Use routerLink when navigating to an application route.
+
+### Examples
+
+#### **Single action**
+
+Place a single, always-visible action directly inside the footer.
 
 ```html
-<!-- One fixed action -->
 <lg-card-footer>
-  <button lg-button type="button" priority="primary">Continue</button>
+  <button lg-button type="button" priority="primary">
+    Continue
+  </button>
 </lg-card-footer>
+```
 
-<!-- One fixed action that navigates to a route -->
+#### **Single navigation link**
+
+Use a link styled as a button when the action takes the user to another route.
+
+```html
 <lg-card-footer>
-  <a lg-button priority="primary" routerLink="/next-step">Continue</a>
+  <a lg-button priority="primary" routerLink="/next-step">
+    Continue
+  </a>
 </lg-card-footer>
+```
 
-<!-- Two related actions -->
+#### **Two related actions**
+
+Use lg-button-group to group related actions, with one primary action and a lower-priority supporting action.
+
+```html
 <lg-card-footer>
   <lg-button-group>
-    <button lg-button type="button" priority="primary">Continue</button>
-    <button lg-button type="button" priority="secondary">Back</button>
+    <button lg-button type="button" priority="primary">
+      Continue
+    </button>
+    <button lg-button type="button" priority="secondary">
+      Back
+    </button>
   </lg-button-group>
 </lg-card-footer>
 ```
 
+### Images and pictograms
 
-## Dos and Don'ts
+![Images and pictograms](docs/card/images-and-pictograms.png)
+
+Cards can optionally include an image or pictogram. Use images to accompany marketing messages and pictograms to signpost key functionality or journeys.
+
+### Layout and orientation
+
+Cards are top-level container components designed to sit directly on the page background at the same structural level as content areas. To maintain a clear information hierarchy, they must not be nested within other cards or content areas.&#x20;
+
+The orientation of a card is then determined by the space it occupies: vertical layouts are typically used for **2-up or 3-up** grids (such as 60/40 splits), while horizontal layouts are reserved for **full-width** cards to better utilise horizontal screen real estate.
+
+* **Equal height:** Cards that sit next to each other in a row **must** conform to the same height to maintain a clean visual grid.
+* **Grouping:** To achieve equal height and ensure a predictable stacking order, always wrap adjacent cards an element with the `lg-card-group` attribute.
+
+### Theming
+
+By default, cards use the blue colour mode with neutral tonal mode and have a white background. To add a coloured background, use the colour and subtle or bold tone modes.
+
+![Theming](docs/card/theming.png)
+
+Use subtle and bold cards sparingly to highlight specific content. Applying them everywhere dilutes their impact.
+
+### Example patterns
+
+#### **Card with variants (Promo and Pictogram)**
+
+The example below shows a promo card variant using an lg-pictogram and a horizontal orientation for larger screens.
+
+```html
+<lg-card
+  variant="promo"
+  [lgOrientation]="{ sm: 'vertical', md: 'horizontal', lg: 'horizontal' }"
+>
+  <lg-card-hero-img [cover]="true">
+    <lg-pictogram [name]="'looking-ahead'" size="lg" [hasFill]="false"></lg-pictogram>
+  </lg-card-hero-img>
+
+  <lg-card-header>
+    <lg-card-title [headingLevel]="2">The title</lg-card-title>
+  </lg-card-header>
+
+  <lg-card-content>
+    <lg-card-subheading [headingLevel]="3">Subheading</lg-card-subheading>
+    {{ cardContent }} <a href="#">Test link</a>.
+  </lg-card-content>
+
+  <lg-card-footer>
+    <lg-button-group>
+      <button lg-button type="button" priority="primary">Continue</button>
+      <button lg-button type="button" priority="secondary">Back</button>
+    </lg-button-group>
+  </lg-card-footer>
+</lg-card>
+```
+
+#### **Three-card layout**
+
+This demonstrates image-based promo cards in a three-card grid.
+
+```html
+<div lgContainer>
+  <div lgRow>
+    <div lgCol="12" lgColMd="4">
+      <lg-card variant="promo" [lgOrientation]="{ sm: 'vertical', md: 'vertical', lg: 'vertical' }">
+        <lg-card-hero-img [cover]="true" [src]="'promo-card/img.jpg'" alt="Description"></lg-card-hero-img>
+        <lg-card-header>
+          <lg-card-title [headingLevel]="2">The title</lg-card-title>
+        </lg-card-header>
+        <lg-card-content>
+          <p>{{ cardContent }}</p>
+        </lg-card-content>
+        <lg-card-footer>
+          <lg-button-group>
+            <button lg-button type="button" priority="primary">Continue</button>
+          </lg-button-group>
+        </lg-card-footer>
+      </lg-card>
+    </div>
+    <!-- Repeat for other cards -->
+  </div>
+</div>
+```
+
+#### **Card with Data Points**
+
+Use LgCardContentInnerDataPoints to display metrics. The layout handles 1, 2, or 3 data points automatically.
+
+```html
+<lg-card>
+  <lg-card-header>
+    <lg-card-navigation-title title="Data Points" link="#" [headingLevel]="2"></lg-card-navigation-title>
+  </lg-card-header>
+  <lg-card-content>
+    <lg-card-content-inner-data-points>
+      <lg-data-point variant="card">
+        <lg-data-point-label [headingLevel]="3">Data key 1</lg-data-point-label>
+        <lg-data-point-value size="md">Data value 1</lg-data-point-value>
+      </lg-data-point>
+      <!-- Additional data points -->
+    </lg-card-content-inner-data-points>
+  </lg-card-content>
+  <lg-card-footer>
+    <lg-link-menu>
+      <a href="" target="_blank">
+        <lg-link-menu-item>
+          <lg-link-menu-item-text isBold="true">Link menu item 1</lg-link-menu-item-text>
+        </lg-link-menu-item>
+      </a>
+    </lg-link-menu>
+  </lg-card-footer>
+</lg-card>
+```
+
+#### **Card group**
+
+Cards that sit next to each other in a row **must** conform to the same height. Wrap adjacent cards in the lgCardGroup component to achieve this.
+
+```html
+<div lgContainer>
+  <div lgRow>
+    <div lgCol="12">
+      <aside lg-card-group>
+        <lg-card>
+          <lg-card-header>
+            <lg-card-navigation-title title="Internal link title" link="/foo" [headingLevel]="2"></lg-card-navigation-title>
+          </lg-card-header>
+          <lg-card-content>
+            {{ cardContent }}
+          </lg-card-content>
+        </lg-card>
+        <!-- Additional cards will match height -->
+      </aside>
+    </div>
+  </div>
+</div>
+```
+
+## Do and don’t
 
 ### Do
 
+![Do](docs/card/do.png)
+
 1. **Do** ensure that content relates to a single idea or concept.
-2. **Do** summarise content and provide links to expanded content on child pages.
-3. **Do** use when each card will contain different types of content.
-4. **Do** place directly on the page background.
-5. **Do** create layouts that make the hierarchy of the page clearly understood.
+2. **Do** use the card title as the primary link for interactive cards to improve accessibility for screen readers.
+3. **Do** ensure cards in a row maintain consistent heights.
+4. **Do** use tonal modes sparingly to highlight specific content.
+5. **Do** keep text brief (ideally under 100 characters) to ensure cards remain effective entry points.
+6. **Do** choose the footer element (button or link) based on the action it performs, not its visual style.
+7. **Do** place cards directly on the page background to maintain a clear structural hierarchy.
 
-### Don't
+#### Don’t
 
-1. **Don't** overfill, or cover more than one subject within a card.
-2. **Don't** use cards as a replacement for standard pages.
-3. **Don't** place cards on top of cards.
-4. **Don't** use to build complex, cluttered layouts that make the structure difficult to understand.
+![Don t](docs/card/don-t.png)
 
-## Card content and templates
+1. **Don’t** overfill or cover more than one subject within a card.
+2. **Don’t** use shadows, as they are no longer a part of the Canopy design system.
+3. **Don’t** nest cards within other cards or within content areas.
+4. **Don’t** use cards for full-page content; use content areas instead.
+5. **Don’t** use cards to create cluttered or confusing layouts
+6. **Don’t** use cards for simple, uniform lists or search results where a table or standard list would allow for better scanning.
+7. **Don’t** use inline text links within the card description; all actions should be contained in the Header or Footer.
 
-As the card component is just a container for content, you can add whatever content you like. However, you can extend the basic card component and create specific card implementations.
-
-### Card with variants
-
-The examples show the `default`, `promo`, and `interactive` card variants.
-
-Example below is a `promo` card variant with Pictogram.
-
-```html
-<div lgContainer>
-  <div lgRow>
-    <div lgCol="8" lgColMd="10" lgColSm="12">
-      <lg-card
-        variant="promo"
-        [lgOrientation]="{ sm: 'vertical', md: 'horizontal', lg: 'horizontal' }"
-      >
-        <lg-card-hero-img [cover]="true">
-          <lg-pictogram [name]="'looking-ahead'" size="lg" [hasFill]="false"></lg-pictogram>
-        </lg-card-hero-img>
-
-        <lg-card-header>
-          <lg-card-title [headingLevel]="2">The title</lg-card-title>
-        </lg-card-header>
-
-        <lg-card-content>
-          <lg-card-subheading [headingLevel]="3">Subheading</lg-card-subheading>
-          {{ cardContent }} <a href="#">Test link</a>.
-        </lg-card-content>
-
-        <lg-card-footer>
-          <lg-button-group>
-            <button lg-button type="button" priority="primary">Continue</button>
-            <button lg-button type="button" priority="secondary">Back</button>
-          </lg-button-group>
-        </lg-card-footer>
-      </lg-card>
-    </div>
-  </div>
-</div>
-```
-
-### Three cards
-
-This example demonstrates image-based promo cards in a three-card layout. Use the controls to switch between image and brand icon media, adjust the layout orientation, and change the footer content.
-
-```html
-<div lgContainer>
-  <div lgRow>
-    <div lgCol="12" lgColMd="4">
-      <lg-card variant="promo" [lgOrientation]="{ sm: 'vertical', md: 'horizontal', lg: 'horizontal' }">
-        <lg-card-hero-img [cover]="true" [src]="'promo-card/general-promotion1.jpg'" alt="Family sitting in a park"></lg-card-hero-img>
-        <lg-card-header>
-          <lg-card-title [headingLevel]="2">The title</lg-card-title>
-        </lg-card-header>
-        <lg-card-content>
-          <p>{{ cardContent }}</p>
-        </lg-card-content>
-        <lg-card-footer>
-          <lg-button-group>
-            <button lg-button type="button" priority="primary">Continue</button>
-            <button lg-button type="button" priority="secondary">Back</button>
-          </lg-button-group>
-        </lg-card-footer>
-      </lg-card>
-    </div>
-    <div lgCol="12" lgColMd="4">
-      <lg-card variant="promo" [lgOrientation]="{ sm: 'vertical', md: 'horizontal', lg: 'horizontal' }">
-        <lg-card-hero-img [cover]="true" [src]="'promo-card/general-promotion1.jpg'" alt="Family sitting in a park"></lg-card-hero-img>
-        <lg-card-header>
-          <lg-card-title [headingLevel]="2">The title</lg-card-title>
-        </lg-card-header>
-        <lg-card-content>
-          <p>{{ cardContent }}</p>
-        </lg-card-content>
-        <lg-card-footer>
-          <lg-button-group>
-            <button lg-button type="button" priority="primary">Continue</button>
-            <button lg-button type="button" priority="secondary">Back</button>
-          </lg-button-group>
-        </lg-card-footer>
-      </lg-card>
-    </div>
-    <div lgCol="12" lgColMd="4">
-      <lg-card variant="promo" [lgOrientation]="{ sm: 'vertical', md: 'horizontal', lg: 'horizontal' }">
-        <lg-card-hero-img [cover]="true" [src]="'promo-card/general-promotion1.jpg'" alt="Family sitting in a park"></lg-card-hero-img>
-        <lg-card-header>
-          <lg-card-title [headingLevel]="2">The title</lg-card-title>
-        </lg-card-header>
-        <lg-card-content>
-          <p>{{ cardContent }}</p>
-        </lg-card-content>
-        <lg-card-footer>
-          <lg-button-group>
-            <button lg-button type="button" priority="primary">Continue</button>
-            <button lg-button type="button" priority="secondary">Back</button>
-          </lg-button-group>
-        </lg-card-footer>
-      </lg-card>
-    </div>
-  </div>
-</div>
-```
-
-### Card with Data Points
-
-This component uses some extra card components, such as `LgCardContentInnerDataPoints` to display the correct layout of data points.
-
-<Source of={CardStories.DataPointsCard} />
-
-### Card Group
-
-Cards can be grouped together by using the `LgCardGroupComponent` - a container to group together two or more cards so that they are organised correctly throughout the different breakpoints and have the same height.
-
-The card group should always be wrapped in a `lgCol="12"` container as shown in the example below.
-
-<Source of={CardStories.CardGroup} />
-
-## Additional development details
+## Developer reference
 
 ### LgCardComponent
 
 The main body of the card. It accepts the projection of the following components:
 
-* `LgCardHeroImageComponent`
-* `LgCardHeaderComponent`
-* `LgCardContent`
-* `LgCardFooter`
+* LgCardHeroImageComponent
+* LgCardHeaderComponent
+* LgCardContent
+* LgCardFooter
 
 #### Inputs
 
-| Name           | Description                                                     | Type                    | Default   | Required |
-|----------------|-----------------------------------------------------------------|-------------------------|-----------|----------|
-|   `variant`    | The visual variant of the card: `default`, `promo`, or `interactive` | `CardVariant`           | `default` | No       |
+| Name    | Description                                                    | Type        | Default | Required |
+| ------- | -------------------------------------------------------------- | ----------- | ------- | -------- |
+| variant | The visual variant of the card: default, promo, or interactive | CardVariant | default | No       |
 
-<Markdown>
-  {CardHeroImageComponent}
-</Markdown>
+### LgCardHeroImageComponent
+
+This is the primary layout section of the card component, it is used to contain a hero image or a pictogram. An image is added via the src input, and you need to specify if you want the image to be a cover via the cover input (see below for differences). A pictogram is added via content projection using the \<lg-pictogram> component.
+
+#### Displaying a Background Cover Image
+
+To display an image as the background image of this element, which fills the container at a set height or width using background-size: cover, simply provide a URL to the desired image to the src input and provide the value true to the cover input.
+
+Note that this image will fill the space of the container, but will preserve its own aspect ratio, and therefore will be cropped in various ways. For example, on a tablet breakpoint, the container has a portrait aspect ratio, and then on desktop, it is landscape. Therefore we recommend that you only use images that are a large square, with the focus of the image in the centre (like a face), to avoid anything important being cut off.
+
+```html
+<lg-card-hero-img [src]="imageUrl" [cover]="true">
+</lg-card-hero-img>
+```
+
+#### Displaying a Normal Image Tag
+
+To display an image, simply provide a URL to the desired image to the src input. Using this method will set the image to the full width and height of the container, so you will need to choose the image size carefully to fit for purpose. We recommend an image with an aspect ratio of 3:2, dimensions: 600 × 400. You can also provide alt text for the image using the alt input; if the alt input is not provided it will default to an empty string.
+
+```html
+<lg-card-hero-img [src]="imageUrl" [alt]="imageAltText">
+</lg-card-hero-img>
+```
+
+#### Displaying a Pictogram
+
+To use this component with a pictogram, the following is needed:
+
+Import the pictogram component in your application:
+
+```js
+import {  LgPictogramComponent } from '@legal-and-general/canopy';
+```
+
+and in the HTML
+
+```html
+<lg-card-hero-img>
+  <lg-pictogram [name]="iconName" size="md"></lg-pictogram>
+</lg-card-hero-img>
+```
+
+## Inputs
+
+| Name  | Description                                                                          | Type    | Default | Required |
+| ----- | ------------------------------------------------------------------------------------ | ------- | ------- | -------- |
+| cover | Sets the image as a background cover image: true                                     | boolean | false   | No       |
+| src   | The image URL to be displayed: /testUrl                                              | string  | n/a     | No       |
+| alt   | The alternate text for an image, if the image cannot be displayed: image-description | string  | ''      | No       |
 
 ### LgCardHeaderComponent
 
-This is the primary layout section of the card component. It can be static content (for example, breadcrumbs) or interactive navigation when used with `LgCardNavigationTitleComponent`.
+This is the primary layout section of the card component. It can be static content (for example, breadcrumbs) or interactive navigation when used with LgCardNavigationTitleComponent.
 
 ### LgCardContent
 
@@ -248,38 +377,35 @@ This is the tertiary layout section of the card component, it is used to specifi
 
 ### LgCardTitleComponent
 
-This is where the main title should be provided. It should be located inside the card content.
+This is where the main title should be provided. It should be located inside LgCardHeaderComponent.
 
 #### Inputs
 
-| Name           | Description                                                 | Type     | Default | Required |
-|----------------|-------------------------------------------------------------|----------|---------|----------|
-| `headingLevel` | The level of the card heading: `1`, `2`, `3`, `4`, `5`, `6` | `number` | n/a     | Yes      |
+| Name         | Description                                     | Type   | Default | Required |
+| ------------ | ----------------------------------------------- | ------ | ------- | -------- |
+| headingLevel | The level of the card heading: 1, 2, 3, 4, 5, 6 | number | n/a     | Yes      |
 
 **Note: Heading level changes semantics only, while the visual title styling remains consistent.**
 
 ### LgCardNavigationTitleComponent
 
-This is where the main title and link should be provided. It should be located inside the lg-card-header.
-The `target` attribute and icon for the link will be automatically determined based on the `link` input.
+This is where the main title and link should be provided. It should be located inside the lg-card-header. The target attribute and icon for the link will be automatically determined based on the link input.
 
 #### Inputs
 
-| Name                  | Description                                                            | Type                  | Default | Required |
-|-----------------------|------------------------------------------------------------------------|-----------------------|---------|----------|
-| `headingLevel`        | The level of the card navigation heading: `1`, `2`, `3`, `4`, `5`, `6` | `number`              | n/a     | Yes      |
-| `title`               | The title of the card navigation heading                               | `string`              | `''`    | Yes      |
-| `link`                | The link for the card navigation heading                               | `string`              | `''`    | Yes      |
-| `queryParams`         | The query params for the **internal** link [^*]                        | `Params`              | `null`  | No       |
-| `queryParamsHandling` | The query params handling for the **internal** link [^*]               | `QueryParamsHandling` | `null`  | No       |
-
-[^*]: See Angular documentation for the <a href="https://angular.io/api/router/RouterLink#routerlink" target="_blank">RouterLink</a>.
+| Name                | Description                                                                                                                                                                     | Type                | Default | Required |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ------- | -------- |
+| headingLevel        | The level of the card navigation heading: 1, 2, 3, 4, 5, 6                                                                                                                      | number              | n/a     | Yes      |
+| title               | The title of the card navigation heading                                                                                                                                        | string              | ''      | Yes      |
+| link                | The link for the card navigation heading                                                                                                                                        | string              | ''      | Yes      |
+| queryParams         | The query params for the **internal** link. See [RouterLink](https://angular.dev/api/router/RouterLink).          | Params              | null    | No       |
+| queryParamsHandling | The query params handling for the **internal** link. See [RouterLink](https://angular.dev/api/router/RouterLink). | QueryParamsHandling | null    | No       |
 
 #### Outputs
 
-| Name               | Description                            | Type                 | Default | Required |
-|--------------------|----------------------------------------|----------------------|---------|----------|
-| `linkClickedEvent` | Event emitted when the link is clicked | `EventEmitter<void>` | n/a     | No       |
+| Name             | Description                            | Type                | Default | Required |
+| ---------------- | -------------------------------------- | ------------------- | ------- | -------- |
+| linkClickedEvent | Event emitted when the link is clicked | EventEmitter\<void> | n/a     | No       |
 
 ### LgCardSubtitleComponent
 
@@ -291,21 +417,58 @@ This is where the card subheading should be provided. It should be located insid
 
 #### Inputs
 
-| Name           | Description                                                    | Type     | Default | Required |
-|----------------|----------------------------------------------------------------|----------|---------|----------|
-| `headingLevel` | The level of the card subheading: `1`, `2`, `3`, `4`, `5`, `6` | `number` | n/a     | Yes      |
+| Name         | Description                                        | Type   | Default | Required |
+| ------------ | -------------------------------------------------- | ------ | ------- | -------- |
+| headingLevel | The level of the card subheading: 1, 2, 3, 4, 5, 6 | number | n/a     | Yes      |
 
 **Note: The subheading styling will be consistent across all heading levels**
 
 ### LgCardToggableContent
 
-This is where additional content that can be shown/hidden should be located. This component is part of a pattern and will only work if used together with the `lgButtonToggle` directive.
+This is where additional content that can be shown/hidden should be located. This component is part of a pattern and will only work if used together with the lgButtonToggle directive.
 
-<Source of={CardStories.ShowMoreCard} />
+```html
+<lg-card>
+    <lg-card-header>
+      <lg-card-title [headingLevel]="2">
+        Example of showing/hiding more content
+      </lg-card-title>
+    </lg-card-header>
+    <lg-card-content>
+      <lg-card-subheading [headingLevel]="3">Subheading</lg-card-subheading>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+      magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+      consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+      pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est
+      laborum.
 
-The `isToggleActive` property and `toggleActive` function will be defined in your component as follows:
+      <lg-card-toggable-content>
+        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem
+        aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni
+        dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit
+        amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam
+        aliquam quaerat voluptatem.
+      </lg-card-toggable-content>
 
-```ts
+      <div lgMarginTop="5">
+        <button lg-button type="button" priority="link" lgButtonToggle (toggleActive)="toggleActive($event)"
+                lgMarginBottom="none">
+          @if (isToggleActive) {
+            Show less
+          }
+          @if (!isToggleActive) {
+            Show more
+          }
+        </button>
+      </div>
+    </lg-card-content>
+  </lg-card>
+```
+
+The isToggleActive property and toggleActive function will be defined in your component as follows:
+
+```js
 isToggleActive: boolean;
 
 toggleActive(state: boolean): void {
@@ -321,31 +484,20 @@ This is the footer layout section of the card component and is reserved for acti
 
 A container that groups two or more cards, ensuring they are laid out correctly across breakpoints and share equal height. Applied as an attribute directive on a wrapping element:
 
-```html
+```js
 <div lg-card-group>
   <lg-card>...</lg-card>
   <lg-card>...</lg-card>
 </div>
 ```
 
-It has no inputs. It should always be wrapped in an `lgCol="12"` container.
+It has no inputs. It should always be wrapped in an lgCol="12" container.
 
-***
+## Related components
 
-## Research on this component
-
-This component hasn't been subject to any testing, but is based on best practice:
-
-* <a href="https://uxplanet.org/best-practices-for-cards-fa45e3ad94dd" target="_blank">Best Practices for Cards</a>
-* <a href="https://medium.com/nextux/design-better-cards-c0d12ab581c4" target="_blank">Design Better Cards</a>
-* <a href="https://www.nngroup.com/articles/cards-component" target="_blank">Cards: UI-Component Definition</a>
-
-## Related
-
-Patterns which may perform a similar task, or which should be considered instead:
-
-* [Accordion](./?path=/docs/components-accordion-guide--docs)
-* [Details](./?path=/docs/components-details-guide--docs)
+* [**Content area**](./?path=/docs/components-content-area-guide--docs) – The primary container for full-page content; use this instead of cards for long-form information.
+* [**Accordion**](./?path=/docs/components-accordion-guide--docs) – Use for collapsing and expanding large amounts of content that don't need to be visible all at once.
+* [**Details**](./?path=/docs/components-details-guide--docs) – Use for progressive disclosure of supplementary information.
 
 <Markdown>
   {Feedback}

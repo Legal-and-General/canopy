@@ -30,13 +30,13 @@ import {
 
 ### `page` (default)
 
-Use for top-level, full-page contexts. The `page` variant applies container alignment directly to the host element via CSS (`max-width`, `margin: auto`, container padding), aligning it consistently with the page grid. No DOM grid wrapper is added — `<ng-content />` is rendered directly.
+Use the default `page` variant for a full-width breadcrumb at the top of a page.
 
 ```html
 <lg-breadcrumb variant="page">
   <lg-breadcrumb-item>
     <a href="#">
-      <lg-icon name="home-outline"></lg-icon>
+      <lg-icon [name]="'home-outline'"></lg-icon>
       Home
     </a>
   </lg-breadcrumb-item>
@@ -44,22 +44,19 @@ Use for top-level, full-page contexts. The `page` variant applies container alig
     <a href="#">Products</a>
   </lg-breadcrumb-item>
   <lg-breadcrumb-item>
-    Pension
+    <span aria-current="page">Pension</span>
   </lg-breadcrumb-item>
 </lg-breadcrumb>
 ```
 
 ### `embedded`
 
-Use when the breadcrumb is placed within another component that already provides grid structure. No container wrapper is added.
+Use `embedded` when the breadcrumb sits inside another component, such as a form-journey content area. In this context, show a single back link labelled “Back”.
 
 ```html
 <lg-breadcrumb variant="embedded">
   <lg-breadcrumb-item>
-    <a href="#">Home</a>
-  </lg-breadcrumb-item>
-  <lg-breadcrumb-item>
-    Current page
+    <a href="#">Back</a>
   </lg-breadcrumb-item>
 </lg-breadcrumb>
 ```
@@ -88,33 +85,8 @@ When there are more than 3 levels, insert `lg-breadcrumb-item-ellipsis` manually
 ### `LgBreadcrumbComponent`
 
 | Input | Type | Default | Required | Description |
-|-------|------|---------|----------|-----------|
-| `variant` | `'page' \| 'embedded'` | `'page'` | No | Layout variant. `page` applies container alignment via CSS on the host; `embedded` renders without any container alignment for use inside other components. |
-
----
-
-## Layout Tokens
-
-| Token | Description |
-|-------|-------------|
-| `--breadcrumb-gap` | Gap between breadcrumb items |
-| `--breadcrumb-min-width` | Minimum width of the breadcrumb list |
-| `--breadcrumb-padding-x` | Horizontal padding on the breadcrumb list |
-| `--breadcrumb-padding-y` | Vertical padding on the breadcrumb list |
-
-These are defined by Canopy design tokens and applied automatically.
-
-## Link Colour Tokens
-
-Breadcrumb links use the `link-mono` token set:
-
-| Token | State |
-|-------|-------|
-| `--link-mono-rest-colour` | Default/rest state |
-| `--link-mono-hover-colour` | Hover state |
-| `--link-mono-focus-colour` | Focus-visible state |
-| `--link-mono-active-colour` | Active/pressed state |
-| `--link-mono-visited-colour` | Visited state |
+| ----- | ---- | ------- | -------- | ----------- |
+| `variant` | `string` | `page` | No | Layout variant: `page` or `embedded`. |
 
 ---
 
@@ -125,7 +97,8 @@ Breadcrumb links use the `link-mono` token set:
 1. **Do** make the first breadcrumb a link to the homepage.
 2. **Do** reflect the user's position in the site's hierarchical structure.
 3. **Do** include the current page label in the breadcrumb trail.
-4. **Do** use `embedded` when placing the breadcrumb inside a component that already has grid structure.
+4. **Do** make breadcrumb labels closely match the H1 of their destination pages.
+5. **Do** mark the current page with `aria-current="page"` for assistive technologies.
 
 ### Don't
 
@@ -133,11 +106,13 @@ Breadcrumb links use the `link-mono` token set:
 2. **Don't** make the current page's breadcrumb a link.
 3. **Don't** use on websites with a shallow or flat structure.
 4. **Don't** duplicate main menu or secondary navigation options.
+5. **Don't** let breadcrumb links wrap onto multiple lines; keep the trail on one line.
 
 ---
 
 ## Design Constraints
 
-- On mobile, only the one level above the current page is shown — the current page itself is hidden.
-- Breadcrumbs are pending brand modernisation.
+- On mobile, the full trail is hidden and only the immediate parent level is shown.
+- For long desktop trails, manually insert `lg-breadcrumb-item-ellipsis` between the top level and the remaining levels. This is not automatic and should be rare.
+- The current page must be text, not a clickable link.
 
