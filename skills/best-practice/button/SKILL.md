@@ -148,6 +148,8 @@ When using the directive outside `LgFilterContainerComponent`, set `id` and `ari
 | `backIcon` | `boolean` | `false` | Displays a fixed arrow-left icon to the left of the label. |
 | `iconButton` | `boolean` | `false` | Icon-only button mode. |
 
+When a button is used with `lg-input-field` or `lg-signal-input-field`, it is disabled whenever that field's form control is disabled. It becomes enabled again when the control is enabled, unless the button itself has `[disabled]="true"`.
+
 ---
 
 ## Dos and Don'ts
