@@ -148,6 +148,14 @@ You can combine multiple suffixes with an external button:
 
 ---
 
+## Disabled State
+
+Buttons used with a text input follow the disabled state of that input's form control. When the control is disabled, the input and its add-on or external buttons are disabled too. When the control is enabled again, those buttons are enabled again unless they have been disabled individually.
+
+This works with both reactive forms (`lg-input-field`) and signal forms (`lg-signal-input-field`). Reactive-form buttons also update when the control is disabled or enabled with `{ emitEvent: false }`.
+
+---
+
 ## LgInputDirective Inputs
 
 | Input | Type | Default | Description |
