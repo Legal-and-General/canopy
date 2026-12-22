@@ -133,6 +133,12 @@ Hint text is optional. Use hint text only when the user needs extra guidance to 
 
 Text inputs should be set to a specific size when the expected length of the input is known (for example, a postcode). Use full width for inputs where the length is variable (for example, a name).
 
+### Disabled state
+
+Buttons used with a text input follow the disabled state of that input's form control. When the control is disabled, the input and its add-on or external buttons are disabled too. When the control is enabled again, those buttons are enabled again unless they have been disabled individually.
+
+This works with both reactive forms (`lg-input-field`) and signal forms (`lg-signal-input-field`). Reactive-form buttons also update when the control is disabled or enabled with `{ emitEvent: false }`.
+
 ### Variants
 
 #### Text prefix
