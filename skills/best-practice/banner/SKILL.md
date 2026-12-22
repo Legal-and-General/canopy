@@ -1,6 +1,6 @@
 ---
 name: canopy-banner
-description: Best practices for the Canopy Banner Message component. Trigger when adding full-width page banners, site-wide notifications, or top-of-page warning messages in an Angular project using Canopy.
+description: Best practices for the Canopy Banner Message component. Trigger when adding persistent, prominent messages that affect a whole page or task in an Angular project using Canopy.
 license: MIT
 metadata:
   source: https://github.com/Legal-and-General/canopy/tree/master/projects/canopy/src/lib/banner/docs/guide.mdx
@@ -24,12 +24,11 @@ import { LgBannerComponent } from '@legal-and-general/canopy';
 
 ## Basic Usage
 
-Place the banner beneath the header but before the hero or other page content.
+Place the full-width banner at the top of the page, below the header navigation and above the breadcrumbs and hero.
 
 ```html
-<lg-banner status="warning">
-  <p>We're currently experiencing some issues with our service.</p>
-  <a href="/status">View service status</a>
+<lg-banner status="generic" [icon]="'calendar'">
+  Your appointment is confirmed.
 </lg-banner>
 ```
 
@@ -37,7 +36,7 @@ Place the banner beneath the header but before the hero or other page content.
 
 ## Optional Link Below Content
 
-You can project an optional link beneath the main banner content. This is useful for providing a call to action or further information, and matches the inline message pattern for consistency.
+An optional link can appear below the main content to provide a call to action or further information. Project an anchor after the main content. The link only appears when your host component's `showLink` condition is true; `showLink` and `linkText` are not banner inputs.
 
 ```html
 <lg-banner status="generic">
@@ -56,34 +55,34 @@ The link appears below the main content when rendered. `showLink` and `linkText`
 ## Statuses
 
 | Status | When to use | Default icon |
-|--------|-------------|--------------|
-| `generic` | Neutral informational banner. | `globe` |
-| `info` | Informational message. | `information-filled` |
-| `success` | Successful outcome notice. | `checkmark-spot-filled` |
-| `warning` | Caution or disrupted service notice. | `warning-filled` |
-| `error` | Error or failure notice. | `crossmark-spot-filled` |
+| -------- | ------------- | -------------- |
+| `generic` | Neutral update. | Globe |
+| `info` | Non-critical system information. | Information |
+| `success` | Confirms a successful outcome. | Fixed checkmark |
+| `warning` | Potential issue or state requiring attention. | Fixed warning |
+| `error` | Critical failure or state preventing progress. | Fixed error |
 
 ---
 
 ## Inputs
 
 | Input | Type | Default | Description |
-|-------|------|---------|-------------|
-| `status` | `'generic' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'generic'` | Applies colour treatment and ARIA role if applicable. |
+| ----- | ---- | ------- | ----------- |
+| `status` | `string` | `generic` | Applies colour treatment and ARIA role. Supported values: `generic`, `info`, `success`, `warning`, `error`. |
 | `showIcon` | `boolean` | `true` | Displays the status icon selected automatically by status. |
-| `icon` | `IconName` | `'globe'` (generic) / `'information-filled'` (info) | Optional custom icon for `generic` and `info`. `success`, `warning`, and `error` always use fixed icons. |
+| `icon` | `IconName` | `globe` (`generic`) / `information-filled` (`info`) | Optional custom icon for `generic` and `info`. `success`, `warning`, and `error` always use fixed icons. |
 
 ---
 
 ## ARIA Role
 
-`role="alert"` is automatically added for `success`, `warning`, and `error` statuses. No role is applied for `generic` and `info`.
+The status determines the ARIA role. Keep the status icon visible so colour is not the only signal conveying meaning.
 
 ---
 
 ## Custom Icon (generic and info only)
 
-Override the default icon for `generic` or `info` status:
+Override the default icon only for `generic` or `info` status:
 
 ```html
 <lg-banner status="generic" [icon]="'calendar'">
@@ -99,20 +98,23 @@ Override the default icon for `generic` or `info` status:
 
 ### Do
 
-1. **Do** keep the message succinct.
-2. **Do** position the banner directly beneath the site header and above all other page content.
-3. **Do** use the optional link pattern (projecting an `<a>` after the main content) to provide a call to action or further information.
-4. **Do** wrap main content in a `<p>` tag when also projecting a link below it.
+1. **Do** place the banner at the top of the page, above the breadcrumbs and hero.
+2. **Do** keep the message concise, ideally one direct sentence.
+3. **Do** choose the semantic variant that matches the message.
+4. **Do** provide an optional link when users need to act or find more information.
+5. **Do** remove the banner when its underlying condition is resolved or the user has acknowledged the information.
 
 ### Don't
 
-1. **Don't** project `<lg-icon>` inside the banner — use the `[icon]` input instead.
-2. **Don't** use a banner as a feedback mechanism for user actions — use an inline message, pop-up notification, or modal instead.
-3. **Don't** use `warning` status for non-warning purposes.
-4. **Don't** show more than one banner message at a time.
+1. **Don't** stack banners; prioritise the most critical message or combine messages into one notification.
+2. **Don't** use banners for real-time inline form validation; use field-level messages.
+3. **Don't** use banners for promotions or marketing offers; use the promo-card or promotions pattern.
+4. **Don't** rely on colour alone to convey status; keep the status icon visible.
+5. **Don't** use a banner for a critical blocking interaction that requires a modal.
 
 ---
 
 ## Design Constraints
 
-- The banner is full-width; do not constrain it to a column or card.
+- Banners are full-width and persistent until the underlying condition is resolved or the user acknowledges the information. They have no default close button.
+- Place them in this order: header navigation, banner, breadcrumbs, hero.

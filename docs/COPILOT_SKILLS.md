@@ -284,7 +284,7 @@ change when the component is modernised.
 | `canopy-filter-container` | `LgFilterContainerComponent`, filter button group pattern | Pending brand modernisation |
 | **Feedback** | | |
 | `canopy-alert` | `LgAlertComponent`, variants, icon usage, dos and don'ts | — |
-| `canopy-banner` | `LgBannerComponent`, variants, dismissal, dos and don'ts | — |
+| `canopy-banner` | `LgBannerComponent`, persistent messages, semantic statuses, placement, dos and don'ts | — |
 | `canopy-spinner` | `LgSpinnerComponent`, sizes, accessible usage | — |
 | `canopy-skeleton` | `LgSkeletonDirective` (`[lgSkeleton]`), animation, screen reader behaviour | — |
 | `canopy-progress-indicator` | `LgProgressIndicatorComponent`, steps, current step | — |
@@ -297,10 +297,10 @@ change when the component is modernised.
 | `canopy-details` | `LgDetailsComponent`, status, role="alert" variants, outputs | — |
 | `canopy-table` | `lg-table` directives, variants, expandable rows, accessibility | — |
 | `canopy-list` | `LgListWithIconsComponent`, icon colour, expressive styling | — |
-| `canopy-card` | `LgCardComponent`, templates, navigation card, card group | — |
+| `canopy-card` | `LgCardComponent`, variants, card anatomy, layout, actions, image and tone guidance | — |
 | `canopy-promotions` | Promotions pattern using `LgCardComponent`, grid layouts, image/pictogram templates | — |
 | **Navigation** | | |
-| `canopy-breadcrumb` | `LgBreadcrumbComponent`, current page, ellipsis, variants | — |
+| `canopy-breadcrumb` | `LgBreadcrumbComponent`, hierarchy, current page, responsive behaviour, ellipsis, variants | — |
 | `canopy-tabs` | Tabbed content vs tabbed navigation, inputs, outputs | Pending brand modernisation |
 | `canopy-pagination` | `LgPaginationComponent`, totalItems, currentPage, PageData | — |
 | `canopy-link-menu` | `LgLinkMenuComponent`, item text, right icon behaviour | — |

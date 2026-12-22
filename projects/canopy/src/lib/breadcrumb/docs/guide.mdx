@@ -15,16 +15,13 @@ import { CustomBadge } from 'storybook-addon-tag-badges/manager-helpers';
   <span class="small-text">for brand modernisation in Canopy {' '} <a href="https://github.com/Legal-and-General/canopy/releases/tag/v34.0.0" target="_blank" rel="noopener noreferrer">v34</a>.</span>
 </span>
 
-<p class="standfirst">
-  Breadcrumbs help users to understand a site's hierarchical structure and allow them to
-  move between levels.
-</p>
+<p class="standfirst">Breadcrumbs help users to understand a site's hierarchical structure and allow them to move between levels.</p>
 
-_Design guidance for this component is currently being rewritten. Please contact the Canopy team if you need more information on how to use this component._
+![Hero](docs/breadcrumb/hero.png)
 
 ## Usage
 
-Use breadcrumbs to help users to understand where they are within the site's structure and allow them to navigate between levels quickly. They are location-based and NOT used to show a user's actual journey.
+Use breadcrumbs to help users to understand where they are within the site's structure and allow them to navigate between levels quickly. They are location-based and must not be used to show a user's actual journey.
 
 You won't need breadcrumbs if your site has a shallow or flat structure, and they should never duplicate main menu or secondary navigation options.
 
@@ -34,7 +31,7 @@ Import the breadcrumb components in your application:
 import { LgBreadcrumbComponent } from '@legal-and-general/canopy';
 ```
 
-and in your HTML:
+And in your HTML:
 
 ```html
 <lg-breadcrumb>
@@ -55,15 +52,35 @@ and in your HTML:
 
 ## How it works
 
-The breadcrumbs component should display the user's current page as text, not a clickable link.
+The breadcrumbs component must display the user's current page as text, not a clickable link. Use `aria-current="page"` on the current page item to ensure it is correctly identified by assistive technologies.
 
-There are two layout variants (`page` and `embedded`) that control whether the breadcrumb is used full-width on a page or embedded within another component.
+### Variants
 
-On mobile breakpoints the current page will not be shown, only the next level up in the hierarchy.
+There are two layout variants that control how the breadcrumb is presented:
+
+#### Page
+
+![Variant page](docs/breadcrumb/variant-page.png)
+
+The default variant, used full-width at the top of a page.
+
+#### Embedded
+
+![Variant embedded](docs/breadcrumb/variant-embedded.png)
+
+Used when the breadcrumb is contained within another component, such as a form journey variant of content area. In this scenario, the breadcrumb is a single link with the label “Back”
+
+### Mobile behaviour
+
+![Variant mobile](docs/breadcrumb/variant-mobile.png)
+
+On mobile breakpoints, the full trail is hidden to save space. Only the immediate parent level (the next level up in the hierarchy) is displayed to the user.
 
 ### Showing more than 3 breadcrumbs on desktop
 
-For desktop breakpoints – if there are too many levels of the structure to display, the breadcrumb collapses to show the top layer, current page and the page above. The levels in between will be represented by '...' and won't be interactive.
+![Variant collapsed](docs/breadcrumb/variant-collapsed.png)
+
+For desktop breakpoints – if there are too many levels to display, the breadcrumb collapses to show the top layer (Home), the current page, and the immediate parent page. The levels in between are represented by an ellipsis.
 
 This is achieved by using `LgBreadcrumbItemEllipsisComponent`:
 
@@ -71,47 +88,74 @@ This is achieved by using `LgBreadcrumbItemEllipsisComponent`:
 <lg-breadcrumb-item-ellipsis></lg-breadcrumb-item-ellipsis>
 ```
 
-Note: _This is not automatically added and should be implemented in your app as per example below._
-
-**A sensible website structure and page naming convention should mean this treatment is rarely used.**
+Note: _This is not automatically added and should be implemented manually when the hierarchy depth requires it. A sensible website structure and clear page naming should mean this treatment is rarely used._
 
 #### Example
 
-<Source of={BreadcrumbStories.Ellipsis} />
+```html
+<lg-breadcrumb variant="page">
+  <lg-breadcrumb-item>
+    <a href="#">
+      <lg-icon [name]="'home-outline'"></lg-icon>
+      Home
+    </a>
+  </lg-breadcrumb-item>
 
-## Dos and Don'ts
+  <lg-breadcrumb-item-ellipsis></lg-breadcrumb-item-ellipsis>
+
+  <lg-breadcrumb-item>
+    <a href="#">Products</a>
+  </lg-breadcrumb-item>
+  <lg-breadcrumb-item>
+    <span aria-current="page">Pension Annuity</span>
+  </lg-breadcrumb-item>
+</lg-breadcrumb>
+```
+
+## Do and don’t
 
 ### Do
 
+![Do](docs/breadcrumb/do.png)
+
 1. **Do** make the first breadcrumb a link to the homepage.
+
 2. **Do** reflect the user's position in the hierarchical structure.
+
 3. **Do** include the current page in the breadcrumb trail.
 
-### Don't
+4. **Do** ensure the breadcrumb labels closely match the H1 of the destination pages.
 
-1. **Don't** reflect the user's session history.
-2. **Don't** make the current page's breadcrumb a link.
-3. **Don't** use for websites with a shallow or flat structure.
-4. **Don't** duplicate main menu or secondary navigation options.
+5. **Do** use `aria-current="page"` for the current page item to aid screen readers.
 
-## Additional development details
+### Don’t
+
+![Don t](docs/breadcrumb/don-t.png)
+
+1. **Don’t** reflect the user's session history; use the browser's back button for this purpose.
+
+2. **Don’t** make the current page's breadcrumb a link.
+
+3. **Don’t** use breadcrumbs for websites with a shallow or flat structure.
+
+4. **Don’t** duplicate main menu or secondary navigation options.
+
+5. **Don’t** allow breadcrumb links to wrap to multiple lines; the trail must remain on a single line.
+
+## Developer reference
 
 ### LgBreadcrumbComponent inputs
 
-| Name      | Description                                       | Type     | Default | Required |
-| --------- | ------------------------------------------------- | -------- | ------- | -------- |
-| `variant` | The layout variants available: `page`, `embedded` | `string` | `page`  | No       |
+| Name    | Description                                   | Type   | Default | Required |
+| ------- | --------------------------------------------- | ------ | ------- | -------- |
+| variant | The layout variants available: page, embedded | string | page    | No       |
 
----
+## Related components
 
-## Research on this pattern
+* [**Link**](./?path=/docs/components-link-guide--docs) - For standard navigational links used outside of a hierarchical trail.
 
-This component is based on best practice and has not had specific usability testing.
+## References
 
-## Further reading
-
-<a href="https://www.nngroup.com/articles/breadcrumbs/" target="_blank">
-  Breadcrumbs: 11 Design Guidelines for Desktop and Mobile
-</a>
+* **NNGroup** – [Breadcrumbs: 11 Design Guidelines for Desktop and Mobile](https://www.nngroup.com/articles/breadcrumbs/ "https://www.nngroup.com/articles/breadcrumbs/")
 
 <Markdown>{Feedback}</Markdown>
