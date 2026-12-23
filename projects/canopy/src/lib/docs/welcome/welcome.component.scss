@@ -1,12 +1,22 @@
 @use '../../../styles/mixins';
 
+:host {
+  display: block;
+}
+
 .bottom-section {
   display: flex;
   column-gap: var(--space-8);
   flex-wrap: wrap;
   row-gap: var(--space-7);
+  margin-top: var(--content-gap-row-xl);
 
   @include mixins.lg-breakpoint('md') {
     flex-wrap: nowrap;
   }
+}
+
+.welcome-benefits,
+.welcome-inside {
+  margin-top: var(--content-gap-row-xl);
 }
