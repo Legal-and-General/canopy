@@ -147,7 +147,7 @@ export const TabsInCard = {
   args: {
     tabs: getDefaultTabsContent(),
     mode: 'blue',
-    theme: 'neutral-inverse',
+    theme: 'neutral',
   },
   argTypes: {
     mode: {
@@ -163,9 +163,6 @@ export const TabsInCard = {
   },
   globals: {
     backgrounds: { value: 'off-white' },
-  },
-  parameters: {
-    backgrounds: { disable: true },
   },
 };
 

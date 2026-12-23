@@ -156,7 +156,7 @@ export const TabNavBarInCard = {
     ],
     selectedTabNavIndex: 1,
     mode: 'blue',
-    theme: 'neutral-inverse',
+    theme: 'neutral',
   },
   argTypes: {
     mode: {
@@ -172,8 +172,5 @@ export const TabNavBarInCard = {
   },
   globals: {
     backgrounds: { value: 'off-white' },
-  },
-  parameters: {
-    backgrounds: { disable: true },
   },
 };

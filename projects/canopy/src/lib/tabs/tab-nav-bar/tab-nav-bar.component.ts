@@ -106,6 +106,7 @@ implements AfterContentChecked, AfterViewInit, OnDestroy {
   ngAfterViewInit() {
     this.updateScrollControls();
     this.cd.detectChanges();
+    this.scrollSelectedTabIntoView();
 
     if (typeof ResizeObserver === 'undefined') {
       return;
@@ -149,6 +150,7 @@ implements AfterContentChecked, AfterViewInit, OnDestroy {
     });
 
     this.selectedIndex = index;
+    this.scrollSelectedTabIntoView();
   }
 
   updateScrollControls() {
@@ -209,6 +211,27 @@ implements AfterContentChecked, AfterViewInit, OnDestroy {
         : targetRect.left - viewportRect.left;
 
     viewport.scrollLeft += scrollDelta;
+    this.updateScrollControls();
+  }
+
+  private scrollSelectedTabIntoView() {
+    const viewport = this.tabViewport?.nativeElement;
+    const selectedTab = this.tabList?.nativeElement.children[this.selectedIndex] as
+      HTMLElement | undefined;
+
+    if (!viewport || !selectedTab) {
+      return;
+    }
+
+    const viewportRect = viewport.getBoundingClientRect();
+    const tabRect = selectedTab.getBoundingClientRect();
+
+    if (tabRect.left < viewportRect.left) {
+      viewport.scrollLeft += tabRect.left - viewportRect.left;
+    } else if (tabRect.right > viewportRect.right) {
+      viewport.scrollLeft += tabRect.right - viewportRect.right;
+    }
+
     this.updateScrollControls();
   }
 }

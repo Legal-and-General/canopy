@@ -34,6 +34,8 @@
     border-radius: var(--tab-common-indicator-border-radius);
     background-color: var(--tab-rest-indicator-colour);
     transform-origin: center;
+    transform: scaleX(0);
+    transition: transform 180ms ease-out;
 
     @if $grid-hover-indicator {
       align-self: end;
@@ -54,13 +56,12 @@
 
     &::after {
       background-color: var(--tab-active-indicator-colour);
+      transform: scaleX(1);
 
       @if $grid-hover-indicator {
         grid-column: 1 / span 3;
         animation: tab-indicator-expand 180ms ease-out;
       } @else {
-        width: 100%;
-        left: 0;
         animation: tab-indicator-expand 180ms ease-out;
       }
     }
@@ -79,13 +80,12 @@
 
     &::after {
       background-color: var(--tab-hover-indicator-colour);
+      transform: scaleX(1);
 
       @if $grid-hover-indicator {
         grid-column: 2 / span 1;
       } @else {
-        width: 33.333%;
-        left: 50%;
-        transform: translateX(-50%);
+        transform: scaleX(0.3333);
       }
     }
   }
@@ -99,9 +99,7 @@
       @if $grid-hover-indicator {
         grid-column: 1 / span 3;
       } @else {
-        width: 100%;
-        left: 0;
-        transform: none;
+        transform: scaleX(1);
       }
     }
   }

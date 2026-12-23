@@ -37,11 +37,15 @@
   min-width: 0;
   padding-top: var(--tab-focus-focus-border-width);
   padding-bottom: var(--tab-focus-focus-border-width);
-  margin-top: calc(-1 * var(--tab-focus-focus-border-width));
   margin-bottom: calc(-1 * var(--tab-focus-focus-border-width));
   overflow-x: auto;
   overflow-y: hidden;
+  scroll-behavior: smooth;
   scrollbar-width: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 
   &::-webkit-scrollbar {
     display: none;
@@ -84,28 +88,41 @@
   display: flex;
   flex: 0;
   justify-content: center;
-  padding: 0;
+  padding: 0 0 var(--tab-common-padding-x);
   position: relative;
   z-index: 1;
+
+  > .lg-icon {
+    height: var(--tab-common-icon-size);
+    min-width: var(--tab-common-icon-size);
+    transform: translateY(calc(-1 * var(--tab-common-indicator-size)));
+    width: var(--tab-common-icon-size);
+  }
 
   &::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 50%;
-    width: 0;
+    width: 33.333%;
     height: var(--tab-common-indicator-size);
     border-radius: var(--tab-common-indicator-border-radius);
     background-color: transparent;
-    transform: translateX(-50%);
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform 180ms ease-out;
     pointer-events: none;
   }
 
   &:hover:not([aria-disabled='true']) {
     color: var(--tab-hover-colour);
 
+    > .lg-icon {
+      color: var(--tab-hover-colour);
+    }
+
     &::after {
-      width: 33.333%;
+      transform: translateX(-50%) scaleX(1);
       background-color: var(--tab-hover-indicator-colour);
     }
   }
@@ -113,11 +130,13 @@
   &:active:not([aria-disabled='true']) {
     color: var(--tab-active-colour);
 
+    > .lg-icon {
+      color: var(--tab-active-colour);
+    }
+
     &::after {
-      left: 50%;
-      width: 33.333%;
       background-color: var(--tab-active-indicator-colour);
-      transform: translateX(-50%);
+      transform: translateX(-50%) scaleX(1);
     }
   }
 
@@ -143,17 +162,10 @@
 .lg-tabs__list-item-toggle {
   @include tab-item.lg-tab-item();
 
+  padding-top: 0;
   z-index: 1;
 }
 
 .lg-tabs__content-section {
-  padding: var(--space-4);
-
-  @include mixins.lg-breakpoint('md') {
-    padding: var(--space-5);
-  }
-
-  @include mixins.lg-breakpoint('lg') {
-    padding: var(--space-6);
-  }
+  padding: var(--space-4) 0;
 }

@@ -1,14 +1,6 @@
 @use '../../../styles/mixins';
 
 .lg-tab-nav-content {
-  padding: var(--space-4);
+  padding: var(--space-4) 0;
   display: block;
-
-  @include mixins.lg-breakpoint('md') {
-    padding: var(--space-5);
-  }
-
-  @include mixins.lg-breakpoint('lg') {
-    padding: var(--space-6);
-  }
 }

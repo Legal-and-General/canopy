@@ -168,6 +168,19 @@ describe('LgTabNavBarComponent', () => {
       expect(component.tabs[0].isActive).toBe(true);
     });
 
+    it('scrolls a partially hidden selected tab to the viewport edge', () => {
+      setScrollMetrics(100, 240);
+      vi.spyOn(viewport, 'getBoundingClientRect').mockReturnValue(createRect(0, 100));
+
+      const selectedTab = el.querySelectorAll<HTMLElement>('.lg-tab-nav-bar-link')[1];
+
+      vi.spyOn(selectedTab, 'getBoundingClientRect').mockReturnValue(createRect(80, 120));
+
+      component.updateSelectedTab(1);
+
+      expect(viewport.scrollLeft).toBe(20);
+    });
+
     it('does not select a tab when a scroll control receives an arrow key', () => {
       setScrollMetrics(100, 240);
       viewport.dispatchEvent(new Event('scroll'));
